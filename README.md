@@ -29,12 +29,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="32 Commits, 0 PRs, 0 Issues, 3 Stars, 4 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="33 Commits, 0 PRs, 0 Issues, 3 Stars, 4 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 78%, CSS 13%, HTML 8%, Python 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 36 14 Dec 25 - 15 Dec 26. Current streak 2 14 Dec 26 - 15 Dec 26. Longest streak 2 14 Dec 26 - 15 Dec 26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 37 14 Dec 25 - 15 Dec 26. Current streak 2 14 Dec 26 - 15 Dec 26. Longest streak 2 14 Dec 26 - 15 Dec 26"></picture>
 </p>
 
 <p align="center">
