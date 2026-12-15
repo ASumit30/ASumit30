@@ -11,7 +11,10 @@ for (const f of files) {
   assert.equal(XMLValidator.validate(s), true, f)
   assert.match(s, /data:font\/woff2;base64,/)
   assert.match(s, /prefers-reduced-motion:no-preference/)
-  assert.doesNotMatch(s, /<script|:hover|href=|NaN|undefined|url\(http/)
+  assert.doesNotMatch(
+    s.replace(/base64,[^)]+/, ''),
+    /<script|:hover|href=|NaN|undefined|url\(http/,
+  )
   assert(md.includes('profile/cards/' + f))
 }
 assert.equal(

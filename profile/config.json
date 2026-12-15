@@ -2,39 +2,18 @@
   "username": "ASumit30",
   "name": "SUMIT",
   "fullName": "A Sumit Ranjan",
-  "role": "EEE at VSSUT · Building music and engineering tools",
+  "role": "Electrical & Electronics Engineering at VSSUT",
   "location": "Sambalpur, India",
   "photo": {
-    "file": "avatar.jpg",
-    "crop": [99, 99, 246, 246],
-    "outline": [
-      [0, 32],
-      [5, 28],
-      [12, 26],
-      [11, 24],
-      [9, 22],
-      [9, 17],
-      [11, 17],
-      [9, 13],
-      [10, 9],
-      [13, 6],
-      [17, 4],
-      [23, 4],
-      [28, 6],
-      [30, 10],
-      [29, 16],
-      [29, 24],
-      [35, 26],
-      [39, 33],
-      [40, 40],
-      [0, 40]
-    ]
+    "file": "portrait.png",
+    "crop": [0, 0, 88, 88]
   },
   "about": [
-    ["Dec 2026", "feat: bring Audexify to audexify.in"],
-    ["Dec 2026", "learn: graph algorithms and data structures"],
+    ["Dec 2026", "feat: take Audexify live at audexify.in"],
+    ["Dec 2026", "learn: work through data structures and algorithms"],
     ["Dec 2026", "ship: turn substation audit sheets into dashboards"],
-    ["May 2026", "docs: share how Nav2School tracks school vans"],
+    ["Dec 2026", "win: take 1st solo at VSSUT ILLUMINATE with Nav2School"],
+    ["May 2026", "docs: share how Nav2School tracks vans in Sambalpur"],
     ["Aug 2022", "init: join GitHub as ASumit30"]
   ],
   "stack": [
@@ -59,30 +38,38 @@
     {
       "name": "Audexify",
       "link": "https://github.com/ASumit30/Audexify",
-      "description": "Explore your Spotify history without uploading your listening data.",
+      "description": "Explore your Spotify listening history right in your browser.",
       "language": "JavaScript",
-      "tags": ["Music", "Privacy"]
+      "tags": ["Music", "Privacy"],
+      "title": "Audexify",
+      "art": "spectrum"
     },
     {
       "name": "Nav2School-Public",
       "link": "https://github.com/ASumit30/Nav2School-Public",
-      "description": "See how families in Sambalpur can track school vans in real time.",
+      "description": "Track school vans in Sambalpur so families know when to expect them.",
       "language": "Dart (app)",
-      "tags": ["Flutter", "Public docs"]
+      "tags": ["Flutter", "Public docs"],
+      "title": "Nav2School",
+      "art": "route"
     },
     {
       "name": "grid-substation-audit-visualizer",
       "link": "https://github.com/ASumit30/grid-substation-audit-visualizer",
-      "description": "Turn electrical audit spreadsheets into interactive dashboards.",
+      "description": "Turn electrical audit sheets into interactive dashboards.",
       "language": "HTML",
-      "tags": ["EEE", "Data viz"]
+      "tags": ["EEE", "Data viz"],
+      "title": "Grid Substation Audit",
+      "art": "grid"
     },
     {
       "name": "ASumit30",
       "link": "https://github.com/ASumit30/ASumit30",
-      "description": "Draw this profile from GitHub activity with animated SVG squares.",
+      "description": "Turn GitHub activity into the animated cards you see here.",
       "language": "JavaScript",
-      "tags": ["SVG", "Actions"]
+      "tags": ["SVG", "Actions"],
+      "title": "ASumit30",
+      "art": "pixels"
     }
   ],
   "links": {
@@ -90,5 +77,6 @@
     "GitHub": "https://github.com/ASumit30",
     "LinkedIn": "https://www.linkedin.com/in/a-sumit-ranjan-338206442",
     "Email": "mailto:sumitworkcode@gmail.com"
-  }
+  },
+  "tagline": "I build tools for music, mobility and power systems."
 }

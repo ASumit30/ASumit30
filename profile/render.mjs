@@ -1,3 +1,4 @@
+import { artwork } from './scenes.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import sharp from 'sharp'
@@ -13,20 +14,13 @@ const font = await readFile(
 const {
   file,
   crop: [left, top, width, height],
-  outline,
 } = cfg.photo
 const pixels = await sharp('profile/' + file)
   .extract({ left, top, width, height })
-  .resize(40, 40)
-  .greyscale()
+  .resize(88, 88)
+  .ensureAlpha()
   .raw()
   .toBuffer()
-const inside = (x, y) =>
-  !outline?.length ||
-  outline.reduce((hit, [a, b], i) => {
-    const [c, d] = outline[(i + 1) % outline.length]
-    return b > y != d > y && x < ((c - a) * (y - b)) / (d - b) + a ? !hit : hit
-  }, false)
 const alphabet = {
   A: '0e11111f111111',
   B: '1e11111e11111e',
@@ -65,26 +59,26 @@ if (
   throw Error('Check name, stack or projects in config.json')
 const themes = {
   light: [
-    '#FBF3EC',
-    '#EAD3CC',
-    '#1E0B0C',
-    '#7A5E5A',
-    '#F1E2DD',
-    '#F7C6BF',
-    '#F08A80',
-    '#E1141A',
-    '#9A0B10',
+    '#F6FAFF',
+    '#D0E1F8',
+    '#071C3C',
+    '#415F81',
+    '#E4EEFF',
+    '#B4D5FF',
+    '#65B6FF',
+    '#2576F6',
+    '#064BCD',
   ],
   dark: [
-    '#140A0B',
-    '#2E1A1C',
-    '#FBF3EC',
-    '#A98F8B',
-    '#24100F',
-    '#5A0D12',
-    '#9A1218',
-    '#E1141A',
-    '#FF5A5E',
+    '#071328',
+    '#193251',
+    '#EDF6FF',
+    '#A1B9D9',
+    '#102747',
+    '#194678',
+    '#236BD5',
+    '#3797FF',
+    '#66D9FF',
   ],
 }
 const esc = (s) =>
@@ -105,22 +99,33 @@ const wrap = (s, n) =>
   )
 const css = `
 text{font-family:JB,monospace;font-weight:600}
-@keyframes pop{0%,2%,99%,100%{opacity:0;transform:scale(.12)}6%{opacity:1;transform:scale(1.08)}8%,96%{opacity:1;transform:scale(1)}}
-@keyframes flip{0%,2%,99%,100%{opacity:0;transform:scaleX(0)}7%,96%{opacity:1;transform:scaleX(1)}}
-@keyframes drop{0%,2%,99%,100%{opacity:0;transform:translateY(-33px)}7%,96%{opacity:1;transform:translateY(0)}}
-@keyframes draw{0%,99%,100%{transform:scaleY(0)}13%,96%{transform:scaleY(1)}}
-@keyframes shine{0%,10%,19%,100%{opacity:0}14%{opacity:.75}}
-@keyframes highlight{0%,12%,96%,100%{opacity:0}15%,93%{opacity:1}}
+@keyframes pop{0%,100%{transform:scale(.18);opacity:.1}5%{transform:scale(1.08);opacity:1}7%,97%{transform:scale(1);opacity:1}}
+@keyframes flip{0%,100%{transform:scaleX(.05);opacity:.25}6%,97%{transform:scaleX(1);opacity:1}}
+@keyframes drop{0%,100%{opacity:0;transform:translateY(-22px)}5%,97%{opacity:1;transform:none}}
+@keyframes draw{0%,100%{transform:scaleY(0)}12%,96%{transform:scaleY(1)}}
+@keyframes shine{0%,8%,17%,100%{opacity:0}12%{opacity:.86}}
+@keyframes highlight{0%,12%,99%,100%{opacity:0}15%,96%{opacity:1}}
+@keyframes scan{0%,95%,100%{opacity:1;transform:none}98%{opacity:.26;transform:translateX(9px)}}
+@keyframes beat{0%,100%{transform:scaleY(.12)}7%,28%,52%,77%,96%{transform:scaleY(1)}12%,34%,68%,82%{transform:scaleY(.5)}20%,39%,64%,74%,91%{transform:scaleY(.88)}}
+@keyframes drive{0%{transform:translateX(-400px)}27%,54%{transform:translateX(-20px)}100%{transform:translateX(430px)}}
+@keyframes flow{to{stroke-dashoffset:-280}}
+@keyframes spark{0%,4%,22%,26%,44%,48%,66%,70%,88%,92%,100%{opacity:0}2%,24%,46%,68%,90%{opacity:1}}
+@keyframes float{0%,100%{opacity:.4;transform:translateY(-9px)}7%,96%{opacity:1;transform:none}28%,76%{transform:translateY(-6px)}52%{transform:translateY(2px)}}
+@keyframes pulse{0%,50%,100%{opacity:1}25%,75%{opacity:.25}}
+@keyframes rise{0%,100%{opacity:.25;transform:translateY(7px)}6%,97%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  .a{transform-box:fill-box;transform-origin:center;animation:var(--k,pop) 12s ease-in-out var(--d,0ms) infinite both}
  .draw{transform-origin:top}
-}`
+ .flow,.spark{animation-timing-function:linear}
+ .drive{animation-delay:-5s}
+}
+@media(prefers-reduced-motion:reduce){.a{animation:none!important}}`
 // A negative offset puts the first paint in the fully built hold phase.
 const anim = (ms, k = 'pop') =>
   'class="a ' +
   k +
   '" style="--d:' +
-  Math.round(ms - 10500) +
+  Math.round(ms - 9250) +
   'ms;--k:' +
   k +
   '"'
@@ -132,7 +137,7 @@ const sq = (x, y, s, c, d, k) =>
 const cards = []
 await mkdir('profile/cards', { recursive: true })
 for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
-  const red = q[4],
+  const blue = q[4],
     dark = mode === 'dark'
   let used = ''
   const txt = (
@@ -148,12 +153,20 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     return `<text x="${x}" y="${y}" font-size="${Math.min(size, max / (String(s).length * 0.61)).toFixed(2)}" fill="${color}" text-anchor="${anchor}">${esc(s)}</text>`
   }
   const title = (s, sample = false, w = 1280) =>
-    many(4, (i) =>
-      sq(32 + (i % 2) * 12, 27 + Math.floor(i / 2) * 12, 10, q[1 + i], i * 60),
+    many(3, (i) =>
+      box(
+        32 + i * 9,
+        39 - [8, 16, 11][i],
+        6,
+        [16, 32, 22][i],
+        q[i + 2],
+        1,
+        anim(i * 130, 'beat'),
+      ),
     ) +
-    txt(68, 48, s, 25) +
+    txt(73, 49, s, 27) +
     (sample && data.sample
-      ? txt(w - 30, 47, 'Sample data', 18, red, 'end')
+      ? txt(w - 30, 47, 'Sample data', 18, blue, 'end')
       : '')
   const icon = (label, x, y, size) => {
     const slug =
@@ -175,7 +188,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     )
   }
   const arrow = (x, y) =>
-    `<path transform="translate(${x} ${y})" d="M0 18L18 0M2 0H18V16" stroke="${red}" stroke-width="3" fill="none"/>`
+    `<path transform="translate(${x} ${y})" d="M0 18L18 0M2 0H18V16" stroke="${blue}" stroke-width="3" fill="none"/>`
   async function save(id, w, h, body, alt, url = '', percent = 100) {
     const bytes = await subset(font, [...new Set(used)].join(''), {
       targetFormat: 'woff2',
@@ -185,111 +198,207 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     await writeFile('profile/cards/' + id + '-' + mode + '.svg', svg)
     if (!dark) cards.push({ id, percent, alt, url })
   }
-  const shades = dark
-    ? [
-        '#ff9291',
-        '#ff696b',
-        '#ff4048',
-        '#e1141a',
-        '#b4141c',
-        '#891116',
-        '#570d12',
-      ]
-    : [
-        '#69080c',
-        '#9a0b10',
-        '#c81116',
-        '#e1141a',
-        '#ef655e',
-        '#f08a80',
-        '#f7b9b1',
-      ]
-  const portrait = many(1600, (i) => {
-    const x = i % 40,
-      y = Math.floor(i / 40)
-    const tone = Math.min(6, Math.max(0, Math.floor((pixels[i] - 20) / 31)))
-    return sq(
-      37 + x * 8.7,
-      37 + y * 8.7,
-      7.4,
-      inside(x + 0.5, y + 0.5) ? shades[tone] : q[0],
-      (x + y) * 13,
+  // Group portrait pixels by row and tone to keep the SVG lightweight.
+  const tones = [
+    '#031432',
+    '#072761',
+    '#0f47ae',
+    '#1464e5',
+    '#258cf9',
+    '#67beff',
+    '#b1e6ff',
+    '#f2fcff',
+  ]
+  const portrait = many(88, (y) => {
+    const paths = tones.map(() => '')
+    for (let x = 0; x < 88; x++) {
+      const i = 4 * (y * 88 + x)
+      if (pixels[i + 3] < 120) continue
+      const edge = Math.min(x, 87 - x)
+      if (edge < 9 && (x * 43 + y * 17) % 11 > edge + 1) continue
+      const level = Math.max(0, Math.min(7, Math.floor((pixels[i] - 11) / 30)))
+      paths[level] += 'M' + x * 5 + ' 0h4.85v4.85h-4.85Z'
+    }
+    const row = paths
+      .map((d, i) => (d ? '<path fill="' + tones[i] + '" d="' + d + '"/>' : ''))
+      .join('')
+    return row
+      ? '<g transform="translate(814 ' +
+          (y * 5 - 5) +
+          ')">' +
+          group(y * 14, row, 'scan') +
+          '</g>'
+      : ''
+  })
+  const ring = many(3, (i) =>
+    many(128, (j) => {
+      const a = (j * Math.PI) / 64,
+        r = 163 + 15 * i
+      if (i === 2 && j % 4) return ''
+      const x = Math.round(1031 + Math.cos(a) * r),
+        y = Math.round(205 + Math.sin(a) * r)
+      return sq(x, y, i === 0 ? 6 : 4, i === 0 ? blue : q[2])
+    }),
+  )
+  const grid =
+    '<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="' +
+    line +
+    '"/></pattern><linearGradient id="type" gradientUnits="userSpaceOnUse" x1="50" y1="102" x2="717" y2="270"><stop stop-color="' +
+    (dark ? '#effaff' : '#082c8b') +
+    '"/><stop offset=".6" stop-color="' +
+    (dark ? '#69d8ff' : '#0655e5') +
+    '"/><stop offset="1" stop-color="' +
+    (dark ? '#3583ff' : '#078adf') +
+    '"/></linearGradient><clipPath id="hero"><rect x="2" y="2" width="1276" height="416" rx="17"/></clipPath></defs>' +
+    box(764, 14, 500, 390, 'url(#dots)')
+  const columns = 6 * name.length - 1,
+    pitch = Math.min(23, 690 / columns)
+  const letters = many(columns, (x) => {
+    const letter = alphabet[name[Math.floor(x / 6)]]
+    const blocks = many(7, (y) => {
+      const lit =
+        x % 6 < 5 &&
+        parseInt(letter.slice(y * 2, y * 2 + 2), 16) & (16 >> (x % 6))
+      const px = 50 + x * pitch,
+        py = 181 + (y - 3.5) * pitch
+      if (!lit)
+        return sq(px, py, pitch - 3, (x * 31 + y * 73) % 23 === 0 ? q[1] : q[0])
+      return box(px, py, pitch - 1.8, pitch - 1.8, 'url(#type)', 2)
+    })
+    return group(x * 33, blocks, 'pop')
+  })
+  // An animated square-wave trace connects the name and portrait.
+  const trace = many(67, (i) => {
+    const h = Math.round(
+      1 + 7 * Math.sin(i * 0.43) ** 2 * Math.sin(i * 0.12) ** 2,
+    )
+    return group(
+      i * 33,
+      many(2 * h - 1, (j) =>
+        sq(731 + i * 8, 208 + (j - h + 1) * 8, 6, q[2 + (j % 2)]),
+      ),
+      'beat',
     )
   })
-  const columns = Math.max(35, 6 * name.length + 1),
-    pitch = Math.floor(799 / columns)
-  const offset = Math.floor((columns - 6 * name.length + 1) / 2)
-  const letters = many(columns * 9, (i) => {
-    const x = i % columns,
-      y = Math.floor(i / columns),
-      j = x - offset
-    const row = alphabet[name[Math.floor(j / 6)]]?.slice((y - 1) * 2, y * 2)
-    const on = j >= 0 && y > 0 && y < 8 && parseInt(row, 16) & (16 >> (j % 6))
-    const a = 436 + x * pitch,
-      b = 176 + (y - 4.5) * pitch
-    return (
-      sq(
-        a,
-        b,
-        pitch - 3,
-        q[Math.floor(Math.abs(Math.sin(i * 33.1)) ** 13 * 2.12)],
-      ) +
-      (on
-        ? sq(a, b, pitch - 3, red, (x * 1100) / columns) +
-          box(
-            a,
-            b,
-            pitch - 3,
-            pitch - 3,
-            ink,
-            3,
-            'opacity="0" ' + anim((x * 1200) / columns, 'shine'),
-          )
-        : '')
-    )
-  })
-  const role = wrap(cfg.role, 51)
+  const sweep = many(columns, (x) =>
+    many(7, (y) => {
+      const bits = alphabet[name[Math.floor(x / 6)]]
+      if (
+        x % 6 === 5 ||
+        !(parseInt(bits.slice(2 * y, 2 * y + 2), 16) & (16 >> (x % 6)))
+      )
+        return ''
+      return box(
+        50 + x * pitch,
+        181 + (y - 3.5) * pitch,
+        pitch - 2,
+        pitch - 2,
+        dark ? '#fff' : '#62d5ff',
+        2,
+        'opacity="0" ' + anim(x * 45, 'shine'),
+      )
+    }),
+  )
+  const mark = many(5, (i) =>
+    box(
+      51 + i * 8,
+      55 - [6, 12, 18, 10, 6][i],
+      5,
+      [12, 24, 36, 20, 12][i],
+      blue,
+      1,
+      anim(i * 170, 'beat'),
+    ),
+  )
   await save(
     'header',
     1280,
     420,
-    portrait +
+    grid +
+      ring +
+      trace +
+      '<g clip-path="url(#hero)">' +
+      portrait +
+      '</g>' +
+      mark +
+      txt(106, 63, cfg.fullName, 26) +
+      txt(721, 62, '@' + cfg.username, 22, blue, 'end') +
       letters +
-      txt(436, 51, '@' + cfg.username, 22, red) +
-      txt(1238, 51, cfg.fullName, 21, muted, 'end') +
-      role
-        .map((s, i) =>
-          txt(
-            436,
-            (role.length === 1 ? 326 : 311) + 31 * i,
-            s,
-            25,
-            ink,
-            'start',
-            795,
-          ),
-        )
-        .join('') +
-      sq(437, 370, 13, q[3], 920) +
-      txt(465, 384, cfg.location, 21, muted),
-    cfg.fullName +
-      ' (@' +
-      cfg.username +
-      ') • ' +
-      cfg.role +
-      ' • ' +
+      sweep +
+      txt(50, 313, cfg.role, 25, ink, 'start', 735) +
+      txt(50, 350, cfg.tagline, 22, muted, 'start', 750) +
+      sq(52, 379, 12, blue, 90, 'pulse') +
+      txt(78, 392, cfg.location, 20, blue),
+    [
+      cfg.fullName,
+      '@' + cfg.username,
+      cfg.role,
+      cfg.tagline,
       cfg.location,
+    ].join(' · '),
   )
+  await save(
+    'projects',
+    1280,
+    82,
+    title('Selected projects') +
+      many(60, (i) => {
+        const h =
+          2 +
+          Math.floor(13 * Math.sin(i * 0.29) ** 2 * Math.sin(i * 0.075) ** 2)
+        return box(
+          826 + i * 7,
+          40 - h,
+          4,
+          2 * h,
+          q[2 + (i % 3)],
+          1,
+          anim(i * 45, 'beat'),
+        )
+      }),
+    'Selected projects',
+  )
+  for (const [i, p] of cfg.projects.entries()) {
+    let x = 30
+    const tags = p.tags
+      .map((s, j) => {
+        const w = 24 + s.length * 11
+        const chip = group(
+          420 + j * 110,
+          box(x, 306, w, 34, q[0], 6) + txt(x + 12, 329, s, 17, blue),
+          'rise',
+        )
+        x += w + 10
+        return chip
+      })
+      .join('')
+    const desc = wrap(p.description, 42)
+    await save(
+      'project-' + (i + 1),
+      630,
+      366,
+      artwork(p.art, dark, group, anim) +
+        txt(30, 199, p.title || p.name, 31, ink, 'start', 512) +
+        arrow(577, 177) +
+        desc.map((s, j) => txt(30, 240 + 29 * j, s, 22, muted)).join('') +
+        tags +
+        sq(578 - 12 * p.language.length, 316, 13, q[3], 620) +
+        txt(600, 331, p.language, 20, ink, 'end'),
+      p.name + ' · ' + p.description + ' ' + p.language,
+      p.link,
+      49,
+    )
+  }
   const log = cfg.about
     .map(([date, msg], i) => {
       const y = 108 + i * 55
       const hash = createHash('sha1').update(msg).digest('hex').slice(0, 7)
       return group(
         i * 220,
-        sq(47, y - 15, 18, i ? q[2] : red) +
-          txt(92, y, hash, 21, red) +
-          txt(213, y, msg, 22, ink, 'start', i ? 815 : 625) +
-          (!i ? txt(870, y, '(HEAD -> main)', 20, red) : '') +
+        sq(47, y - 15, 18, i ? q[2] : blue) +
+          txt(92, y, hash, 21, blue) +
+          txt(213, y, msg, 23, i === 2 ? blue : ink, 'start', i ? 835 : 625) +
+          (!i ? txt(870, y, '(HEAD -> main)', 20, blue) : '') +
           txt(1240, y, date, 20, muted, 'end'),
       )
     })
@@ -299,6 +408,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     1280,
     150 + 55 * (cfg.about.length - 1),
     title('git log --graph') +
+      txt(1242, 48, 'Personal milestones', 19, muted, 'end') +
       box(54, 102, 4, (cfg.about.length - 1) * 55, q[2], 0, anim(0, 'draw')) +
       log,
     cfg.about.map(([d, m]) => d + ' ' + m).join('. '),
@@ -307,7 +417,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     'stack',
     1280,
     90 + 152 * Math.ceil(cfg.stack.length / 8),
-    title('Stack') +
+    title('Tools & languages') +
       cfg.stack
         .map((s, i) => {
           const x = 33 + (i % 8) * 153,
@@ -315,6 +425,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
           return group(
             i * 75,
             box(x, y, 141, 141, q[0], 12) +
+              sq(x + 12, y + 12, 7, q[2 + (i % 3)], i * 110, 'pulse') +
               icon(s, x + 46, y + 26, 49) +
               txt(x + 70.5, y + 112, s, 19, ink, 'middle', 130),
             'flip',
@@ -337,6 +448,9 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       const x = 85 + i * 115,
         rows = n ? Math.max(1, Math.round((10 * Math.log1p(n)) / peak)) : 0
       return (
+        many(30, (j) =>
+          sq(x - 31 + (j % 3) * 22, 298 - Math.floor(j / 3) * 22, 19, q[0]),
+        ) +
         many(rows * 3, (j) => {
           const r = Math.floor(j / 3)
           return sq(
@@ -350,7 +464,8 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
         }) +
         group(
           i * 105 + rows * 80,
-          txt(x, 303 - rows * 22, n, 24, ink, 'middle', 106),
+          box(x - 41, 274 - rows * 22, 82, 34, bg, 6) +
+            txt(x, 300 - rows * 22, n, 27, ink, 'middle', 106),
         ) +
         txt(x, 349, key, 20, muted, 'middle')
       )
@@ -375,7 +490,13 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     49,
   )
   const rows = breakdown(data.languages),
-    colors = [red, q[3], q[2], q[1], muted]
+    colors = [
+      dark ? '#2675FE' : '#1255DC',
+      dark ? '#67E3FF' : '#079ECF',
+      dark ? '#AAA5FF' : '#6A56C4',
+      dark ? '#F4FBFF' : '#122F62',
+      muted,
+    ]
   const cells = rows.flatMap(({ pct }, i) => Array(pct).fill(colors[i]))
   await save(
     'languages',
@@ -448,7 +569,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
               y,
               13,
               13,
-              red,
+              blue,
               3,
               'stroke="' +
                 ink +
@@ -479,66 +600,20 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
         .map(
           ([key, n, d], i) =>
             txt(940, 61 + i * 89, key, 20) +
-            txt(1248, 61 + i * 89, n + (i ? 'd' : ''), 26, red, 'end') +
+            txt(1248, 61 + i * 89, n + (i ? 'd' : ''), 26, blue, 'end') +
             txt(940, 91 + i * 89, d, 18, muted),
         )
         .join(''),
     label + metricsList.map((row) => row.join(' ')).join('. '),
   )
-  await save(
-    'projects',
-    1280,
-    78,
-    title('Selected projects') +
-      many(12, (i) =>
-        sq(968 + i * 23, 30, 18, q[Math.floor(i / 3) + 1], i * 80),
-      ),
-    'Selected projects',
-  )
-  for (const [i, p] of cfg.projects.entries()) {
-    let x = 30
-    const tags = p.tags
-      .map((s, j) => {
-        const w = 24 + s.length * 11
-        const chip = group(
-          420 + j * 110,
-          box(x, 186, w, 34, q[0], 6) + txt(x + 12, 209, s, 17, muted),
-        )
-        x += w + 10
-        return chip
-      })
-      .join('')
-    await save(
-      'project-' + (i + 1),
-      630,
-      250,
-      group(
-        80,
-        sq(31, 34, 19, red) +
-          txt(65, 53, p.name, 26, ink, 'start', 477) +
-          arrow(580, 34),
-      ) +
-        wrap(p.description, 42)
-          .map((s, j) =>
-            group(200 + j * 115, txt(31, 105 + 30 * j, s, 22, muted)),
-          )
-          .join('') +
-        tags +
-        sq(578 - 12 * p.language.length, 196, 13, q[3], 620) +
-        txt(600, 211, p.language, 20, ink, 'end'),
-      p.name + ' • ' + p.description + ' ' + p.language,
-      p.link,
-      49,
-    )
-  }
   for (const [key, url] of Object.entries(cfg.links)) {
     await save(
       key.toLowerCase(),
       294,
       92,
       group(30, icon(key, 25, 29, 34), 'flip') +
-        group(175, txt(78, 54, key, 24)) +
-        group(340, arrow(250, 36)),
+        group(175, txt(78, 54, key, 24), 'rise') +
+        group(340, arrow(250, 36), 'float'),
       key,
       url,
       23,
@@ -548,14 +623,18 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     'footer',
     1280,
     100,
-    group(0, txt(33, 58, '$ git push origin main', 22)) +
+    group(0, txt(33, 58, '$ git push origin main', 22), 'rise') +
       many(
         30,
         (i) =>
           sq(365 + 20 * i, 42, 16, q[0]) +
           sq(365 + 20 * i, 42, 16, q[2 + Math.floor(i / 10)], i * 57),
       ) +
-      group(1840, txt(1245, 58, 'Everything up-to-date', 20, red, 'end')),
+      group(
+        1840,
+        txt(1245, 58, 'Everything up-to-date', 20, blue, 'end'),
+        'rise',
+      ),
     'git push origin main — Everything up-to-date',
   )
 }
@@ -564,7 +643,7 @@ const lines = cards.map(({ id, percent, alt, url }) => {
   const picture = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}dark.svg"><img src="${prefix}light.svg" width="${percent}%" alt="${esc(alt)}"></picture>`
   return url ? `<a href="${esc(url)}">${picture}</a>` : picture
 })
-const layout = [1, 1, 1, 2, 1, 1, 2, 2, 4, 1]
+const layout = [1, 1, 2, 2, 1, 1, 2, 1, 4, 1]
 const readme = layout
   .map((n) => '<p align="center">\n' + lines.splice(0, n).join('\n') + '\n</p>')
   .join('\n\n')
