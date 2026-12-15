@@ -6,85 +6,36 @@
   "location": "Sambalpur, Odisha, India",
   "photo": {
     "file": "portrait.png",
-    "crop": [0, 0, 88, 88]
+    "crop": [
+      0,
+      0,
+      88,
+      88
+    ]
   },
-  "about": [
-    ["Dec 2026", "feat: launch Audexify at audexify.in"],
-    ["Dec 2026", "learn: practice data structures and algorithms"],
-    ["Dec 2026", "ship: build a substation audit dashboard"],
-    ["Dec 2026", "win: 1st solo at VSSUT ILLUMINATE with Nav2School"],
-    ["May 2026", "docs: share how Nav2School tracks school vans"],
-    ["Aug 2022", "init: join GitHub as ASumit30"]
-  ],
-  "stack": [
-    "Python",
-    "C",
-    "C++",
-    "JavaScript",
-    "HTML5",
-    "CSS",
-    "Node.js",
-    "MATLAB",
-    "Flutter",
-    "Dart",
-    "Firebase",
-    "Git",
-    "GitHub",
-    "Vercel",
-    "Spotify",
-    "Arduino"
-  ],
   "projects": [
     {
-      "name": "Audexify",
-      "link": "https://github.com/ASumit30/Audexify",
-      "description": "Explore your Spotify history locally in your browser.",
-      "language": "JavaScript",
-      "tags": ["Spotify", "Privacy"],
       "title": "Audexify",
-      "art": "spectrum"
+      "link": "https://github.com/ASumit30/Audexify",
+      "description": "Explore your Spotify history in your browser.",
+      "demo": "https://www.audexify.in/"
     },
     {
-      "name": "Nav2School-Public",
-      "link": "https://github.com/ASumit30/Nav2School-Public",
-      "description": "Help families in Sambalpur see when their school van will arrive.",
-      "language": "Dart (app)",
-      "tags": ["Flutter", "Public docs"],
       "title": "Nav2School",
-      "art": "route"
+      "link": "https://github.com/ASumit30/Nav2School-Public",
+      "description": "School van tracking for families in Sambalpur."
     },
     {
-      "name": "grid-substation-audit-visualizer",
-      "link": "https://github.com/ASumit30/grid-substation-audit-visualizer",
-      "description": "Turn substation audit sheets into interactive dashboards.",
-      "language": "HTML",
-      "tags": ["EEE", "Data viz"],
       "title": "Grid Substation Audit",
-      "art": "grid"
-    },
-    {
-      "name": "ASumit30",
-      "link": "https://github.com/ASumit30/ASumit30",
-      "description": "My GitHub activity becomes a new vinyl pattern every day.",
-      "language": "JavaScript",
-      "tags": ["SVG", "Actions"],
-      "title": "ASumit30",
-      "art": "pixels"
+      "link": "https://github.com/ASumit30/grid-substation-audit-visualizer",
+      "description": "Visual reports from electrical audit spreadsheets."
     }
   ],
   "links": {
-    "Instagram": "https://www.instagram.com/asumit_30/",
-    "GitHub": "https://github.com/ASumit30",
     "LinkedIn": "https://www.linkedin.com/in/a-sumit-ranjan-338206442",
-    "Email": "mailto:sumitworkcode@gmail.com"
+    "Email": "mailto:sumitworkcode@gmail.com",
+    "Instagram": "https://www.instagram.com/asumit_30/"
   },
   "tagline": "I study circuits, ship code and make music.",
-  "artist": "ASUMIT",
-  "scene": "A train crosses the Mahanadi in pixel art.",
-  "demo": {
-    "name": "Try Audexify",
-    "tagline": "Your music, decoded.",
-    "label": "audexify.in",
-    "url": "https://www.audexify.in/"
-  }
+  "scene": "A train crosses the Mahanadi in pixel art."
 }

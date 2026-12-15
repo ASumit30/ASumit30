@@ -1,35 +1,32 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { loop } from './loop.mjs'
 
-// Export the exact cards and music grid from the last render, even without a token.
 async function html() {
-  let md = await readFile('README.md', 'utf8')
-  const template = await readFile('profile/preview.html', 'utf8')
-  const assets = {}
-  let steps
-  for (const [match, link, id, width, alt] of md.matchAll(
-    /(?:<a href="([^"]+)">)?<picture>.*?<img src="profile\/cards\/([\w-]+)-light.svg" width="(\d+)%" alt="([^"]*)"><\/picture>(?:<\/a>)?/g,
-  )) {
-    for (const mode of ['light', 'dark']) {
-      const b = await readFile('profile/cards/' + id + '-' + mode + '.svg')
-      if (id === 'score') steps = JSON.parse(b.toString().match(/<metadata id="steps">([^<]+)/)[1])
-      assets[id + mode] = b.toString('base64')
-    }
-    const image = `<img alt="${alt}" data-card="${id}">`
-    const style = `style="width:${width}%"`
-    const tag = link ? `<a ${style} href="${link}">${image}</a>` : `<span ${style}>${image}</span>`
-    md = md.replace(match, () => tag)
+  let body = await readFile('README.md', 'utf8')
+  for (const mode of ['light', 'dark']) {
+    const path = 'profile/cards/header-' + mode + '.svg'
+    const data = await readFile(path)
+    body = body.replace(path, 'data:image/svg+xml;base64,' + data.toString('base64'))
   }
-  const wav = await readFile('profile/cards/mahanadi.wav')
-  if (!wav.equals(loop(steps))) throw Error('Render the cards before exporting.')
-  md = md.replace(/<p><a href="[^"]+mahanadi.wav".*?<\/p>/g,
-    '<audio controls loop preload="none" aria-label="Mahanadi loop" src="data:audio/wav;base64,' +
-    wav.toString('base64') + '"></audio>')
-  return template.replace('<!--profile-->', () => md)
-    .replace('/*assets*/', () => 'const assets = ' + JSON.stringify(assets))
-    .replace('/*music*/', () => loop.toString() + '\nconst original = ' + JSON.stringify(steps))
+  return `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Sumit Ranjan · Selected work</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--text:#1f2328;--link:#0969da;--line:#d1d9e0}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0d1117;--text:#f0f6fc;--link:#58a6ff;--line:#30363d}
 }
+body{margin:0 auto;padding:clamp(16px,4vw,42px) 16px;max-width:840px;
+  background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+img{display:block}p{margin:0 0 16px}h3{font-size:20px;margin:24px 0 16px}
+a{color:var(--link);text-underline-offset:3px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0 18px}
+</style>
+</head><body><main>${body}</main></body></html>`
+}
+
 if (process.argv.includes('--export')) {
   await mkdir('profile/data', { recursive: true })
   await writeFile('profile/data/preview.html', await html())
