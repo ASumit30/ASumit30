@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make music. · Sambalpur, India · A train crosses the Mahanadi in pixel art."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make music. · Sambalpur, India · A train crosses the Mahanadi in pixel art. · night · 17°C · Clear"></picture>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Dec 2026 feat: launch Audexify at audexify.in. Dec 2026 learn: practice data structures and algorithms. Dec 2026 ship: build a substation audit dashboard. Dec 2026 win: 1st solo at VSSUT ILLUMINATE with Nav2School. May 2026 docs: share how Nav2School tracks school vans. Aug 2022 init: join GitHub as ASumit30"></picture>
+<a href="https://github.com/ASumit30/ASumit30/commit/3f33fc9f92a5b3c6540582214c0eb4dd95384294"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 / Bring Sambalpur daylight, weather, celebrations and latest commi.... Dec 2026 feat: launch Audexify at audexify.in. Dec 2026 learn: practice data structures and algorithms. Dec 2026 ship: build a substation audit dashboard. Dec 2026 win: 1st solo at VSSUT ILLUMINATE with Nav2School. May 2026 docs: share how Nav2School tracks school vans. Aug 2022 init: join GitHub as ASumit30"></picture></a>
 </p>
 
 <p align="center">
@@ -29,12 +29,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="34 Commits, 0 PRs, 0 Issues, 3 Stars, 4 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="35 Commits, 0 PRs, 0 Issues, 3 Stars, 4 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 78%, CSS 13%, HTML 8%, Python 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 38 14 Dec 25 - 15 Dec 26. Current streak 2 14 Dec 26 - 15 Dec 26. Longest streak 2 14 Dec 26 - 15 Dec 26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 39 14 Dec 25 - 15 Dec 26. Current streak 2 14 Dec 26 - 15 Dec 26. Longest streak 2 14 Dec 26 - 15 Dec 26"></picture>
 </p>
 
 <p align="center">
