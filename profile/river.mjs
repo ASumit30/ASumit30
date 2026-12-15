@@ -1,6 +1,8 @@
+import { moonArt } from './moon.mjs'
+
 // A fictional riverside view inspired by Sambalpur. All geometry is drawn
 // on a 320-column pixel grid. Layers animate as units, including reflections.
-export function river(dark, bg, txt, location) {
+export function river(dark, bg, txt, location, moon) {
   const sky = dark
     ? ['#071328', '#0c2562', '#345ac6', '#69d4ff']
     : ['#F6FAFF', '#c5eaff', '#78c6ff', '#ffecbc']
@@ -37,23 +39,6 @@ export function river(dark, bg, txt, location) {
         ([fill, d]) => '<path fill="' + fill + '" d="' + d + '"/>',
       ).join('')
     return { rect, dot, draw }
-  }
-  const ellipse = (x, y, r, c) => {
-    let d = ''
-    for (let i = -r; i <= r; i++) {
-      const w = Math.round(Math.sqrt(r * r - i * i))
-      d +=
-        'M' +
-        (x - w) +
-        ' ' +
-        (y + i) +
-        'h' +
-        (w * 2 + 1) +
-        'v1h-' +
-        (w * 2 + 1) +
-        'Z'
-    }
-    return '<path fill="' + c + '" d="' + d + '"/>'
   }
   // Keep the four large stars in clear sky between the lettering and hills.
   const points = [
@@ -180,18 +165,30 @@ export function river(dark, bg, txt, location) {
   windows.rect(129, 34, 3, 2, glass)
   windows.rect(120, 38, 15, 1, shine)
   windows.rect(134, 37, 2, 1, '#fff')
-  const shimmer = [layer(), layer(), layer()]
-  for (let i = 0; i < 235; i++) {
-    const x = random(i + 710) * 320,
-      y = 49 + random(i + 1000) * 16
-    const bright = Math.abs(x - 174) < (y - 46) * 0.85
-    shimmer[i % 3].rect(
-      x,
-      y,
-      Math.floor(random(i + 75) * 8) + 1,
-      1,
-      bright ? shine : random(i + 32) > 0.75 ? glass : sky[2],
-    )
+  // Three depths drift at different speeds. Each 160-pixel pattern starts
+  // one tile upstream so its final frame matches the first at both edges.
+  const currents = [0, 1, 2].map(depth => {
+    const water = layer()
+    for (let i = 0; i < 36; i++) {
+      const seed = depth * 113 + i
+      const x = Math.floor(random(seed + 710) * 160)
+      const y = 49 + 5 * depth + Math.floor(random(seed + 1000) * 5)
+      const w = 1 + Math.floor(random(seed + 75) * (6 + depth))
+      const color = random(seed + 32) > .76 ? glass : sky[2]
+      for (let left = x - 320; left < 320; left += 160) {
+        if (left + w > -160) water.rect(left, y, w, 1, color)
+      }
+    }
+    return `<g class="current depth-${depth}"><g class="glint" style="animation-delay:-${depth * 4}s">${water.draw()}</g></g>`
+  }).join('')
+  // Broken highlights remain directly below the moon as the current passes.
+  const reflection = [layer(), layer(), layer()]
+  for (let i = 0; i < 28; i++) {
+    const y = 49 + Math.floor(random(i + 420) * 15)
+    const spread = 2 + (y - 48) * .86
+    const x = 174 + (random(i + 300) * 2 - 1) * spread
+    const w = 1 + Math.floor(random(i + 580) * 7)
+    reflection[i % 3].rect(x - w / 2, y, w, 1, i % 4 ? shine : glass)
   }
   const twinkle = (parts) =>
     parts
@@ -210,7 +207,7 @@ export function river(dark, bg, txt, location) {
     '<path d="M136 37L149 35V40L136 38Z" fill="' +
     shine +
     '" opacity=".35"/>'
-  const disc = ellipse(174, 22, 11, dark ? '#c2f6ff' : '#fff9cc')
+
   return (
     `<defs>
  <clipPath id="land"><rect x="2" y="2" width="1276" height="606" rx="17"/></clipPath>
@@ -220,22 +217,30 @@ export function river(dark, bg, txt, location) {
  <style>
  .rail{transform:translateX(90px)}
  @keyframes rail{from{transform:translateX(-155px)}to{transform:translateX(330px)}}
+ @keyframes downstream{to{transform:translateX(160px)}}
+ @keyframes ripple{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
  @keyframes glint{0%,100%{opacity:.28}45%{opacity:.96}70%{opacity:.46}}
  @keyframes starlight{0%,100%{opacity:.55;transform:scale(.72)}34%{opacity:1;transform:scale(1.14)}65%{opacity:.8;transform:scale(.93)}}
  @media(prefers-reduced-motion:no-preference){
  .sparkle{transform-box:fill-box;transform-origin:center;animation:starlight 5.2s ease-in-out infinite}
  .rail{animation:rail 14s linear -7s infinite}
+ .current{animation:downstream 27s linear infinite}
+ .depth-1{animation-duration:18s}
+ .depth-2{animation-duration:12s}
  .glint{animation:glint 12s ease-in-out infinite}
+ .reflection .glint{animation:glint 3.7s ease-in-out infinite,ripple 2.6s ease-in-out infinite}
  }
  </style>
  <g clip-path="url(#land)"><g transform="translate(0 350) scale(4)" shape-rendering="crispEdges">
  <rect width="320" height="48" fill="url(#sky)"/>
  ${twinkle(stars)}${sparkles}
- ${ellipse(174, 22, 14, sky[2] + '44')}${disc}
+ ${moonArt(moon, dark)}
  ${hills[0].draw()}${hills[1].draw()}${wire.draw()}${skyline.draw()}${lights.draw()}
  <rect y="48" width="320" height="18" fill="url(#water)"/>
  <g opacity=".23" transform="translate(0 80) scale(1 -.65)"><g class="rail">${loco}</g></g>
- ${twinkle(shimmer)}${bridge.draw()}
+ ${currents}
+ <g class="reflection" opacity="${Math.sqrt(moon.light).toFixed(3)}">${twinkle(reflection)}</g>
+ ${bridge.draw()}
  <g class="rail">${loco}</g>
  </g></g>` + txt(80, 393, location, 22, dark ? '#9beeff' : '#064bcd')
   )

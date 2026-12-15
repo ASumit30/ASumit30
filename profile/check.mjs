@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { XMLValidator } from 'fast-xml-parser'
 import { breakdown, streaks } from './metrics.mjs'
+import { phaseAt, eveningMoon, moonArt } from './moon.mjs'
 import cfg from './config.json' with { type: 'json' }
 const files = await readdir('profile/cards')
 assert.equal(files.length, 34)
@@ -47,16 +48,56 @@ for (const theme of ['light', 'dark']) {
   assert.equal(header.match(/class="sparkle"/g)?.length, 4)
   assert.match(header, /animation:starlight/)
   if (cfg.photo.file === 'portrait.png' && cfg.photo.crop.join() === '0,0,88,88') {
-    assert.match(header, /@keyframes lidClosed/)
-    assert.match(header, /@keyframes lidHalf/)
-    for (const frame of ['half', 'closed']) {
-      const rows = header.split('class="lid-' + frame + '" opacity="0"').length - 1
-      assert.equal(rows, 6)
+    for (const side of ['lid', 'wink']) {
+      for (const frame of ['half', 'closed']) {
+        const rows = header.split('class="' + side + '-' + frame + '" opacity="0"').length - 1
+        assert.equal(rows, 5)
+      }
     }
-    assert.match(header, /animation:lidHalf 12s step-end infinite/)
-    assert.match(header, /animation:lidClosed 12s step-end infinite/)
+    // The first three closures must affect both eyes. Only the last
+    // closure should line up with the star, with one eye left open.
+    const starts = name => [...header.split('@keyframes ' + name + '{')[1]
+      .split('}}')[0].matchAll(/([0-9.]+)%\{opacity:1/g)].map(m => Number(m[1]))
+    const normal = starts('lidClosed')
+    const wink = starts('winkClosed')
+    assert.equal(normal.length, 3)
+    assert.equal(wink.length, 4)
+    assert.deepEqual(normal, wink.slice(0, 3))
+    assert(wink[3] > normal[2] && wink[3] < 83.5)
+    assert.match(header, /class="wink-star" opacity="0"/)
+    assert.match(header, /animation:winkFlash 16s/)
   }
+  assert.equal(header.match(/class="current depth-/g)?.length, 3)
+  assert.match(header, /animation:downstream/)
+  assert.match(header, /class="moon"/)
+  assert(header.includes(cfg.location) && md.includes(cfg.location))
+  for (const key of Object.keys(cfg.links)) {
+    const card = await readFile('profile/cards/' + key.toLowerCase() + '-' + theme + '.svg', 'utf8')
+    assert.match(card, /animation:streak/)
+  }
+  const footer = await readFile('profile/cards/footer-' + theme + '.svg', 'utf8')
+  assert.equal(footer.match(/class="block"/g)?.length, 30)
+  assert.match(footer, /animation:confirm/)
   const vinyl = await readFile('profile/cards/streak-' + theme + '.svg', 'utf8')
   assert.match(vinyl, /class="vinyl"/)
   assert.equal(header.includes('Sample data'), false)
 }
+
+// Reference phase times in UTC, rounded to the minute (Swiss Ephemeris).
+for (const [when, target] of [
+  ['09T00:52', 0], ['17T05:43', 90], ['24T01:28', 180], ['30T18:59', 270],
+]) {
+  const phase = phaseAt(Date.parse('2026-12-' + when + 'Z'))
+  assert(Math.abs((phase - target + 540) % 360 - 180) < .5)
+}
+assert.equal(eveningMoon(Date.parse('2026-12-15T18:29:59Z')).day, '2026-12-15')
+assert.equal(eveningMoon(Date.parse('2026-12-15T18:30:00Z')).day, '2026-12-16')
+let previous
+for (let i = 0; i < 366; i++) {
+  const moon = eveningMoon(Date.UTC(2026, 11, 1 + i))
+  assert(moon.light >= 0 && moon.light <= 1)
+  const shape = moonArt(moon, true).split('shape-rendering')[0].split('d="').at(-1)
+  assert.notEqual(shape, previous)
+  previous = shape
+}
+console.log('Wink, star, moon, currents, contacts and footer passed.')

@@ -1,4 +1,6 @@
-import { blinkStyle, eyelids } from './blink.mjs'
+import { eveningMoon } from './moon.mjs'
+import { contact, footer } from './signoff.mjs'
+import { blinkStyle, eyelids, winkStar } from './blink.mjs'
 import { weave, player } from './motifs.mjs'
 import { river } from './river.mjs'
 import { record } from './record.mjs'
@@ -12,6 +14,7 @@ import cfg from './config.json' with { type: 'json' }
 import { metrics, breakdown, streaks } from './metrics.mjs'
 
 const data = await metrics(cfg.username)
+const moon = eveningMoon()
 const font = await readFile(
   'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2',
 )
@@ -352,6 +355,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       trace +
       '<g clip-path="url(#hero)">' +
       portrait +
+      (blink ? winkStar(dark) : '') +
       '</g>' +
       mark +
       txt(106, 55, cfg.fullName, 24) +
@@ -359,7 +363,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       letters +
       txt(50, 304, cfg.role, 29, ink, 'start', 733) +
       txt(50, 347, cfg.tagline, 25, muted, 'start', 750) +
-      river(dark, bg, txt, cfg.location) +
+      river(dark, bg, txt, cfg.location, moon) +
       sq(52, 379, 12, blue, 90, 'pulse'),
     [
       name,
@@ -672,14 +676,12 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       'My year on vinyl. Each ring shows one weekday. ' +
       metricsList.map((row) => row.join(' ')).join('. '),
   )
-  for (const [key, url] of Object.entries(cfg.links)) {
+  for (const [index, [key, url]] of Object.entries(cfg.links).entries()) {
     await save(
       key.toLowerCase(),
       294,
       92,
-      group(30, icon(key, 25, 29, 34), 'flip') +
-        group(175, txt(78, 54, key, 24), 'rise') +
-        group(340, arrow(250, 36), 'float'),
+      contact({ index, key, icon, txt, arrow, blue, q }),
       key,
       url,
       23,
@@ -689,21 +691,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     'footer',
     1280,
     140,
-    '<g transform="translate(32 84)">' +
-      weave(q, 304) +
-      '</g>' +
-      group(0, txt(33, 58, '$ git push origin main', 22), 'rise') +
-      many(
-        30,
-        (i) =>
-          sq(365 + 20 * i, 42, 16, q[0]) +
-          sq(365 + 20 * i, 42, 16, q[2 + Math.floor(i / 10)], i * 57),
-      ) +
-      group(
-        1840,
-        txt(1245, 58, 'Everything up-to-date', 20, blue, 'end'),
-        'rise',
-      ),
+    footer({ txt, box, blue, q, ink }),
     'git push origin main — Everything up-to-date',
   )
 }
