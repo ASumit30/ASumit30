@@ -20,4 +20,19 @@ text{font-family:JB,monospace;font-weight:600}
  .flow,.spark{animation-timing-function:linear}
  .drive{animation-delay:-5s}
 }
-@media(prefers-reduced-motion:reduce){.a{animation:none!important}}</style><rect x="1" y="1" width="292" height="90" rx="20" fill="#071328" stroke="#193251" stroke-width="2"/><g class="a flip" style="--d:-9220ms;--k:flip"><g transform="translate(25 29) scale(1.4166666666666667)"><path fill="none" stroke="#EDF6FF" stroke-linecap="round" stroke-width="2" d="M4 9V21 M4 4v1 M10 21V9 M10 14Q11 9 16 9T21 14V21"/></g></g><g class="a rise" style="--d:-9075ms;--k:rise"><text x="78" y="54" font-size="24.00" fill="#EDF6FF" text-anchor="start">LinkedIn</text></g><g class="a float" style="--d:-8910ms;--k:float"><path transform="translate(250 36)" d="M0 18L18 0M2 0H18V16" stroke="#66D9FF" stroke-width="3" fill="none"/></g></svg>
+@media(prefers-reduced-motion:reduce){.a{animation:none!important}}</style><rect x="1" y="1" width="292" height="90" rx="20" fill="#071328" stroke="#193251" stroke-width="2"/><style>
+    @keyframes lift{0%,24%,100%{transform:none}9%{transform:translateY(-4px)}16%{transform:translateY(1px)}}
+    @keyframes launch{0%,24%,100%{transform:none}10%{transform:translate(6px,-6px)}}
+    @keyframes streak{0%{opacity:0;transform:translateX(0)}4%{opacity:1}19%{opacity:1}24%,100%{opacity:0;transform:translateX(196px)}}
+    @media(prefers-reduced-motion:no-preference){
+      .symbol{animation:lift 6s ease-in-out -3s infinite}
+      .send{animation:launch 6s ease-in-out -3s infinite}
+      .trail{animation:streak 6s ease-in-out -3s infinite}
+    }</style>
+    <g class="symbol"><g transform="translate(25 28) scale(1.4166666666666667)"><path fill="none" stroke="#EDF6FF" stroke-linecap="round" stroke-width="2" d="M4 9V21 M4 4v1 M10 21V9 M10 14Q11 9 16 9T21 14V21"/></g></g>
+    <text x="78" y="53" font-size="24.00" fill="#EDF6FF" text-anchor="start">LinkedIn</text>
+    <g class="send"><path transform="translate(250 35)" d="M0 18L18 0M2 0H18V16" stroke="#66D9FF" stroke-width="3" fill="none"/></g>
+    <rect x="25" y="76" width="244" height="3" rx="1.5" fill="#102747"/>
+    <g class="trail" opacity="0" fill="#66D9FF">
+      <path d="M25 76h4v3h-4zM33 76h8v3h-8zM45 76h28v3H45z"/>
+    </g></svg>
