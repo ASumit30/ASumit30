@@ -4,6 +4,7 @@
   "fullName": "A Sumit Ranjan",
   "role": "Founder @ Nav2School / EEE @ VSSUT",
   "location": "Sambalpur, India",
+  "semesterStarts": ["2026-08-18", "2027-01-04"],
   "photo": {
     "file": "portrait.png",
     "crop": [0, 0, 88, 88]
@@ -12,7 +13,11 @@
     ["Dec 2026", "feat: launch Audexify at audexify.in"],
     ["Dec 2026", "learn: practice data structures and algorithms"],
     ["Dec 2026", "ship: build a substation audit dashboard"],
-    ["Dec 2026", "win: 1st solo at VSSUT ILLUMINATE with Nav2School"],
+    ["Nov 2026", "serve: attend the NSS state camp"],
+    ["Oct 2026", "win: 1st solo at VSSUT ILLUMINATE with Nav2School"],
+    ["Oct 2026", "learn: complete the ILLUMINATE entrepreneurship bootcamp"],
+    ["Sep 2026", "finalist: reach the RE:GEN Top 12 with SAWiS"],
+    ["Aug 2026", "start: study electrical and electronics engineering at VSSUT"],
     ["May 2026", "docs: share how Nav2School tracks school vans"],
     ["Aug 2022", "init: join GitHub as ASumit30"]
   ],
@@ -37,6 +42,7 @@
   "projects": [
     {
       "name": "Audexify",
+      "readmeVersion": true,
       "link": "https://github.com/ASumit30/Audexify",
       "description": "Explore your Spotify history locally in your browser.",
       "language": "JavaScript",

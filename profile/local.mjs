@@ -1,17 +1,48 @@
 // City-level forecast only. No GitHub credentials are sent to the weather service.
-export async function forecast() {
-  const url = 'https://api.open-meteo.com/v1/forecast?latitude=21.47&longitude=83.97&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=Asia%2FKolkata&forecast_days=1'
+async function openMeteo() {
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=21.47&longitude=83.97&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=kmh&daily=sunrise,sunset&timezone=Asia%2FKolkata&forecast_days=1'
   const res = await fetch(url, {signal: AbortSignal.timeout(12000)})
   if (!res.ok) throw Error('Forecast HTTP ' + res.status)
   const {current, daily} = await res.json()
-  return {time:current.time, temp:current.temperature_2m, code:current.weather_code,
-    rise:daily.sunrise[0], set:daily.sunset[0]}
+  return {source:'Open-Meteo', time:current.time, temp:current.temperature_2m, code:current.weather_code,
+    wind:current.wind_speed_10m, rise:daily.sunrise[0], set:daily.sunset[0]}
+}
+
+// MET Norway hourly UTC forecasts are an independent fallback for shared
+// runners hitting Open-Meteo's quota. Use the forecast for the current hour.
+export function metReading(series, now) {
+  const hour = series.find(({time}) => now >= Date.parse(time) && now - Date.parse(time) < 3600000)
+  const reading = hour?.data?.instant?.details
+  const symbol = hour?.data?.next_1_hours?.summary?.symbol_code
+  if (!symbol || !Number.isFinite(reading?.air_temperature)) throw Error('No current MET forecast')
+  const code = symbol.includes('thunder') ? 95 : /snow|sleet/.test(symbol) ? 71 :
+    symbol.includes('showers') ? 80 : symbol.includes('lightrain') ? 51 :
+    symbol.includes('rain') ? 61 : symbol.includes('fog') ? 45 : symbol.includes('cloudy') ? 3 : 0
+  const time = new Date(Date.parse(hour.time)+330*60000).toISOString().slice(0,16)
+  const wind = Number.isFinite(reading.wind_speed) ? reading.wind_speed*3.6 : null
+  return {source:'MET Norway',time,temp:reading.air_temperature,code,wind}
+}
+
+export async function forecast() {
+  try {
+    const reading = await openMeteo()
+    if (sceneAt(Date.now(), reading).reading) return reading
+  } catch (error) {
+    console.warn('Open-Meteo unavailable, trying MET Norway',error.message)
+  }
+  const res = await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=21.47&lon=83.97',{
+    signal:AbortSignal.timeout(12000),
+    headers:{'User-Agent':'ASumit30-Profile/1.0 https://github.com/ASumit30/ASumit30'},
+  })
+  if (!res.ok) throw Error('MET Norway HTTP ' + res.status)
+  return metReading((await res.json()).properties.timeseries, Date.now())
 }
 
 const holidays = {
   '01-01':'Happy New Year', '01-26':'Republic Day', '04-01':'Utkal Divas',
   '05-30':'Happy birthday, Sumit!', '08-15':'Independence Day',
-  '12-25':'Merry Christmas', '2027-03-22':'Happy Holi', '2027-10-29':'Happy Diwali',
+  '12-25':'Merry Christmas', '2026-11-08':'Happy Diwali',
+  '2027-03-22':'Happy Holi', '2027-10-29':'Happy Diwali',
 }
 
 export function sceneAt(now, weather) {
@@ -22,7 +53,7 @@ export function sceneAt(now, weather) {
   const season = month <= 2 || month === 12 ? 'winter' : month <= 5 ? 'summer' :
     month <= 9 ? 'monsoon' : 'autumn'
   const age = now - Date.parse(weather?.time + ':00+05:30')
-  const valid = age >= -900000 && age < 5400000 && weather?.time?.startsWith(day) &&
+  const valid = age >= -900000 && age < 5400000 &&
     Number.isFinite(weather.temp) && Number.isInteger(weather.code)
   // Fallback solar declination and equation of time for Sambalpur.
   const n = (Date.parse(day)-Date.UTC(local.getUTCFullYear(),0,0))/86400000
@@ -41,11 +72,20 @@ export function sceneAt(now, weather) {
   const sky = !valid ? '' : c>=95 ? 'Storm' : c>=80 ? 'Showers' : c>=71 ? 'Snow' :
     c>=61 ? 'Rain' : c>=51 ? 'Drizzle' : c>=45 ? 'Fog' : c>=2 ? 'Cloudy' : 'Clear'
   const event = holidays[day] || holidays[day.slice(5)] || ''
-  return {stage, season, event, sky, reading: valid ? Math.round(weather.temp)+'°C · '+sky : ''}
+  const wind = valid && Number.isFinite(weather.wind) && weather.wind >= 0 ? weather.wind : null
+  // Keep a stable set of windows and let more of them light up as dusk falls.
+  const dusk = minutes >= noon ? minutes - set : rise - minutes
+  const lit = Math.max(0, Math.min(1, (dusk + 15) / 105))
+  const train = (Math.floor(Date.parse(day)/86400000) + Math.floor(minutes/360)) % 3
+  const credit = valid && weather.source ? 'Weather adapted from ' +
+    (weather.source === 'MET Norway' ? 'MET Norway' : 'Open-Meteo') +
+    ', CC BY 4.0 https://creativecommons.org/licenses/by/4.0/' : ''
+  return {day, stage, season, event, sky, wind, lit, train, credit,
+    reading: valid ? Math.round(weather.temp)+'°C · '+sky : ''}
 }
 
 // Work in the river's existing 320-column pixel coordinates.
-export function scenery({stage, season, event, sky}) {
+export function scenery({stage, season, event, sky, wind}) {
   const night = stage === 'night'
   const rain = ['Storm','Showers','Rain','Drizzle'].includes(sky)
   const cloud = rain || sky === 'Cloudy'
@@ -68,7 +108,7 @@ export function scenery({stage, season, event, sky}) {
     event === 'Merry Christmas' ? ['#fd626b','#fff','#53f6ba'] :
     event === 'Happy Diwali' ? ['#ffbd54','#fff6a5','#ff9055'] :
     ['#ffd05a','#ff8bca','#6efaff','#fff']
-  const confetti = event && !tricolor && event !== 'Happy Diwali'
+  const confetti = event && !tricolor && event !== 'Happy Diwali' && !(night && event === 'Happy New Year')
   const accents = {winter:'#c3f6ff',summer:'#ffdf78',monsoon:'#56f3cd',autumn:'#ffae65'}
   const lights = Array.from({length:event?36:12},(_,i)=>{
     const color = event ? palette[i%palette.length] : accents[season]
@@ -83,6 +123,7 @@ export function scenery({stage, season, event, sky}) {
       season === 'monsoon' ? 'M0 0h2v1H0ZM2 -1h2v1H2Z' : 'M0 0h2v1H0ZM1 1h2v1H1Z'
     return `<g transform="translate(${x} ${y})"><path class="season" style="animation-delay:-${i*.83}s" d="${path}" fill="${accents[season]}"/></g>`
   }).join('')
+  const drift = Number.isFinite(wind) ? Math.max(3, 26/(1 + wind/6)).toFixed(1) : 10
   const effects = `<style>
     @keyframes driftLeaf{0%,100%{opacity:0}30%,60%{opacity:.85}100%{transform:translate(14px,9px)}}
     @keyframes rainFall{from{transform:translate(4px,-11px)}to{transform:translate(-4px,11px)}}
@@ -91,7 +132,7 @@ export function scenery({stage, season, event, sky}) {
     @media(prefers-reduced-motion:no-preference){
       .season{animation:driftLeaf 7s linear infinite}
       .rain{animation:rainFall .85s linear infinite}
-      .clouds{animation:cloudDrift 10s ease-in-out infinite alternate}
+      .clouds{animation:cloudDrift ${drift}s ease-in-out infinite alternate}
       .party{transform-box:fill-box;transform-origin:center;animation:celebrate 3.8s linear infinite}
     }</style>`
   return {night,colors,sun,lights:lights+details,showers:effects+`<g clip-path="url(#rainArea)">${showers}</g>`,

@@ -1,5 +1,5 @@
 import { forecast } from './local.mjs'
-import { latestCommit } from './latest.mjs'
+import { latestCommit, projectDetails } from './latest.mjs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import config from './config.json' with { type: 'json' }
 
@@ -69,7 +69,9 @@ do {
     `query($login:String!,$after:String){
     user(login:$login){repositories(first:50,after:$after,privacy:PUBLIC,ownerAffiliations:[OWNER]){
       pageInfo{hasNextPage endCursor}
-      nodes{id nameWithOwner pushedAt isFork stargazerCount languages(first:100){pageInfo{hasNextPage endCursor} edges{size node{name}}}}
+      nodes{id nameWithOwner pushedAt isFork stargazerCount forkCount
+        latestRelease { tagName publishedAt isDraft isPrerelease }
+        languages(first:100){pageInfo{hasNextPage endCursor} edges{size node{name}}}}
     }}}`,
     { login, after },
   )
@@ -96,7 +98,9 @@ do {
   }
   after = r.pageInfo.hasNextPage ? r.pageInfo.endCursor : null
 } while (after)
-result.latest = await latestCommit(login, publicRepos)
+const activity = await latestCommit(login, publicRepos, config.projects)
+result.latest = activity.latest
+result.projects = await projectDetails(login, publicRepos, config.projects, activity.updates)
 result.weather = await forecast().catch(e => { console.warn("Weather unavailable",e.message) })
 await mkdir('profile/data', { recursive: true })
 await writeFile(

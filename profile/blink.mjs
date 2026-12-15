@@ -55,6 +55,11 @@ export const blinkStyle = `
   ${sequence('lidClosed', true, false)}
   ${sequence('winkHalf', false, true)}
   ${sequence('winkClosed', true, true)}
+  @keyframes lensSweep{
+    0%,20%{opacity:0;transform:translateX(0)}
+    21%,23%{opacity:.65}
+    24%,100%{opacity:0;transform:translateX(200px)}
+  }
   @keyframes winkFlash{
     0%,82%{opacity:0;transform:translate(0,0) scale(.2)}
     83.5%{opacity:1;transform:translate(24px,-14px) scale(1.12)}
@@ -67,7 +72,15 @@ export const blinkStyle = `
     .wink-half{animation:winkHalf 16s step-end infinite}
     .wink-closed{animation:winkClosed 16s step-end infinite}
     .wink-star{animation:winkFlash 16s ease-out infinite}
+    .lens-sheen{animation:lensSweep 32s linear infinite}
   }`
+
+export const glint = `<defs><clipPath id="lenses">
+  <path d="M967 146L980 141H1024L1033 150L1027 172L1014 181H988L970 166Z
+    M1063 150H1114L1119 156L1113 186H1074L1062 174Z"/>
+  </clipPath></defs><g clip-path="url(#lenses)">
+  <path class="lens-sheen" opacity="0" fill="#c7feff"
+    d="M939 138h11l-28 56h-11zM956 138h4l-28 56h-4z"/></g>`
 
 export function winkStar(dark) {
   const rim = dark ? '#47dfff' : '#0654d8'

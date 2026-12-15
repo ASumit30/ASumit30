@@ -1,9 +1,10 @@
 import { scenery } from './local.mjs'
 import { moonArt } from './moon.mjs'
+import { skyDetails, fireflies, currentOnWires, inscription, station } from './effects.mjs'
 
 // A fictional riverside view inspired by Sambalpur. All geometry is drawn
 // on a 320-column pixel grid. Layers animate as units, including reflections.
-export function river(dark, bg, txt, location, moon, local) {
+export function river(dark, bg, txt, location, moon, local, power = 0) {
   const scene = scenery(local)
   const sky = [bg, ...scene.colors]
   const [far, mid, near, black, shine, glass] = scene.night || dark
@@ -96,7 +97,7 @@ export function river(dark, bg, txt, location, moon, local) {
     const w = 2 + Math.floor(random(98 + i) * 7)
     skyline.rect(x, y, w, 48 - y, near)
     for (let j = 1; j < w - 1; j += 2)
-      if (random(i + j) > 0.39)
+      if (random(i + j) > 0.39 && random(823 + i * 11 + j) < local.lit)
         lights.dot(x + j, y + 1, random(i + j + 63) > 0.5 ? shine : glass)
   }
   // Stepped spires and two transmission towers.
@@ -147,24 +148,52 @@ export function river(dark, bg, txt, location, moon, local) {
     bridge.rect(x + 6, 45, 2, 2, black)
     bridge.rect(x - 1, 45, 2, 2, black)
   }
+  const variant = local.train
+  const [stripe, roof] = [
+    ['#438cff', glass], ['#16c5bb', '#b7ffef'], ['#e55c78', '#b8d6ff'],
+  ][variant]
   const train = layer(),
     windows = layer()
+  let riders = ''
   for (let i = 0; i < 5; i++) {
     const x = i * 24
     train.rect(x, 34, 23, 7, black)
-    train.rect(x + 1, 33, 21, 1, glass)
-    train.rect(x, 39, 23, 1, sky[2])
-    train.rect(x + 1, 41, 21, 1, black)
-    for (let j = 2; j < 21; j += 3)
-      windows.rect(x + j, 35, 2, 2, (i + j) % 4 === 0 ? glass : shine)
+    train.rect(x + 1, 33, 21, 1, roof)
+    train.rect(x, 39, 23, 1, stripe)
+    for (const k of [2, 16]) train.rect(x + k, 41, 5, 1, black)
+    for (let j = 2; j < 21; j += 3) {
+      windows.rect(x + j, 35, 2, 3, (i + j) % 4 === 0 ? glass : shine)
+      if ((i*7+j+variant)%8 === 2) {
+        riders += `<g transform="translate(${x+j} 35)"><path class="passenger" opacity="0"
+          fill="${black}" style="animation-delay:-${6+i*4}s"
+          shape-rendering="geometricPrecision" d="M.5 .6h1v1h-1zM.25 1.6h1.5V3H.25z"/></g>`
+      }
+    }
     train.rect(x + 10, 32, 5, 1, black)
   }
-  train.rect(120, 33, 13, 8, black)
-  train.rect(133, 35, 2, 6, black)
-  train.rect(121, 41, 11, 1, black)
-  windows.rect(129, 34, 3, 2, glass)
-  windows.rect(120, 38, 15, 1, shine)
-  windows.rect(134, 37, 2, 1, '#fff')
+  train.rect(120, 33, 19, 8, black)
+  train.rect(139, 36, 3, 5, black)
+  train.rect(121, 41, 5, 1, black)
+  train.rect(135, 41, 5, 1, black)
+  if (variant === 0) {
+    train.rect(121, 32, 18, 1, roof)
+    train.rect(140, 34, 2, 2, black)
+    train.rect(138, 33, 3, 1, black)
+    train.rect(127, 31, 3, 1, black)
+    train.rect(129, 30, 4, 1, black)
+  } else if (variant === 1) {
+    train.rect(133, 31, 6, 2, black)
+    train.rect(124, 31, 3, 2, black)
+    train.rect(132, 30, 8, 1, roof)
+  } else {
+    train.rect(120, 32, 13, 1, roof)
+    train.rect(134, 32, 4, 1, black)
+    train.rect(139, 34, 1, 2, black)
+    train.rect(140, 35, 1, 1, black)
+  }
+  windows.rect(135, variant === 1 ? 32 : 34, 3, 2, glass)
+  windows.rect(120, 39, 22, 1, stripe)
+  windows.rect(141, 37, 2, 1, '#fff')
   // Three depths drift at different speeds. Each 160-pixel pattern starts
   // one tile upstream so its final frame matches the first at both edges.
   const currents = [0, 1, 2].map(depth => {
@@ -204,7 +233,8 @@ export function river(dark, bg, txt, location, moon, local) {
   const loco =
     train.draw() +
     windows.draw() +
-    '<path d="M136 37L149 35V40L136 38Z" fill="' +
+    riders + inscription('ASUMIT',121,34.5,roof,.55) +
+    '<path d="M143 37L154 35V40L143 38Z" fill="' +
     shine +
     '" opacity=".35"/>'
 
@@ -233,18 +263,19 @@ export function river(dark, bg, txt, location, moon, local) {
  }
  </style>
  <g clip-path="url(#land)"><g transform="translate(0 350) scale(4)" shape-rendering="crispEdges">
+ ${local.credit ? '<desc>' + local.credit + '</desc>' : ''}
  <rect y="10" width="320" height="38" fill="url(#sky)"/>
  <g opacity="${scene.night ? 1 : .14}">${twinkle(stars)}${sparkles}</g>
  ${scene.night ? moonArt(moon, true) : scene.sun}
- ${scene.cloudLayer}
- ${hills[0].draw()}${hills[1].draw()}${wire.draw()}${skyline.draw()}${lights.draw()}
+ ${scene.cloudLayer}${skyDetails(local)}
+ ${hills[0].draw()}${hills[1].draw()}${wire.draw()}${currentOnWires(power)}${skyline.draw()}${lights.draw()}
  <rect y="48" width="320" height="18" fill="url(#water)"/>
  <g opacity=".23" transform="translate(0 80) scale(1 -.65)"><g class="rail">${loco}</g></g>
  ${currents}
  <g class="reflection" opacity="${(scene.night ? Math.sqrt(moon.light) : .8).toFixed(3)}">${twinkle(reflection)}</g>
- ${bridge.draw()}
- <g class="rail">${loco}</g>
- ${scene.lights}${scene.showers}
+ ${bridge.draw()}${station(black)}
+ <g class="rail" data-engine="${variant}">${loco}</g>
+ ${scene.lights}${fireflies(local)}${scene.showers}
  </g></g>` + txt(80, 393, location, 22, dark ? '#9beeff' : '#064bcd') +
     txt(320, 393, local.event || local.reading, 20, dark ? '#eef8ff' : '#143d76', 'start', 270)
   )

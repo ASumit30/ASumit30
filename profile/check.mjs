@@ -118,3 +118,76 @@ for (const date of ['2027-05-30','2027-10-29','2027-03-22','2026-12-25']) {
   assert(scenery(scene).lights.length > 0)
 }
 console.log('Daylight, weather fallback and calendar checks passed.')
+
+const { metReading } = await import('./local.mjs')
+const { river } = await import('./river.mjs')
+const { skyDetails, fireflies, currentOnWires } = await import('./effects.mjs')
+const { activity, semester, circuit } = await import('./activity.mjs')
+const { currentProject, documentedVersion, projectDetails } = await import('./latest.mjs')
+
+const metHour = [{time:'2026-12-15T18:00:00Z',data:{
+  instant:{details:{wind_speed:5,air_temperature:19}},
+  next_1_hours:{summary:{symbol_code:'heavyrainandthunder_night'}},
+}}]
+const afterMidnight = localAt('2026-12-16T00:17')
+const fallback = metReading(metHour,afterMidnight)
+assert.equal(fallback.wind,18)
+assert.equal(sceneAt(afterMidnight,fallback).reading,'19°C · Storm')
+assert.throws(() => metReading(metHour,afterMidnight+3600000))
+const city = (clock, code=0, wind=3, date='2026-12-15') => {
+  const time = date+'T'+clock
+  return sceneAt(localAt(time),{time,code,wind,temp:24,rise:date+'T06:00',set:date+'T17:15'})
+}
+const night = city('22:00')
+assert.match(skyDetails(night),/class="satellite"/)
+assert.match(skyDetails(night),/class="golden"/)
+assert.match(skyDetails(night),/class="meteor"/)
+assert.match(fireflies(night),/class="firefly"/)
+assert.equal(fireflies(city('12:00')), '')
+for (const clock of ['06:00','17:15']) assert.match(skyDetails(city(clock)), /class="flock"/)
+assert.match(skyDetails(city('13:00',95)), /class="lightning"/)
+assert.doesNotMatch(skyDetails(city('13:00',63)), /class="lightning"/)
+assert.doesNotMatch(skyDetails(night), /class="burst"/)
+for (const day of ['2027-10-29','2027-01-01'])
+  assert.match(skyDetails(city('22:00',0,0,day)),/class="burst"/)
+assert(city('17:15').lit < city('18:15').lit && city('18:15').lit < night.lit)
+const drift = speed => Number(scenery(city('13:00',2,speed)).showers.match(/cloudDrift ([\d.]+)s/)[1])
+assert(drift(20) < drift(1))
+assert.equal(new Set(['03:00','09:00','15:00'].map(t=>city(t).train)).size,3)
+for (const mode of [true,false]) {
+  for (const s of [night,city('06:00'),city('12:00'),city('17:15'),city('18:15',95),
+    city('22:00',0,0,'2027-10-29'),city('22:00',0,0,'2027-05-30')]) {
+    const body = river(mode, '#234',()=>'',cfg.location,eveningMoon(afterMidnight),s,.75)
+    assert.equal(XMLValidator.validate('<svg>'+body+'</svg>'),true)
+    assert.doesNotMatch(body,/NaN|undefined/)
+    for (const role of ['electric','passenger']) assert(body.includes('class="'+role+'"'))
+    for (const word of ['SAMBALPUR','ASUMIT']) assert(body.includes('aria-label="'+word+'"'))
+  }
+}
+assert.equal(semester('2027-01-03',cfg.semesterStarts),'EEE at VSSUT · Semester 1')
+assert.equal(semester('2027-01-04',cfg.semesterStarts),'EEE at VSSUT · Semester 2')
+assert.equal(semester('2026-08-17',cfg.semesterStarts),'')
+const tick = counts => activity(counts.map((v,i)=>['2026-12-'+(10+i),v,v ? 2 : 0]))
+const board = a => circuit(a,{txt:()=>'',blue:'#00f',bg:'#fff',q:['#000','#111','#222','#333','#444']}).body
+for (const goal of [100,500,1000]) {
+  const hit = tick([goal-1,0,2])
+  assert.deepEqual(hit.crossed,[goal])
+  assert.match(board(hit),/class="beacon"/)
+  assert.deepEqual(tick([goal,0,2]).crossed,[])
+}
+assert.match(board(tick([0,1])), /class="ignite"/)
+assert(tick([1,1,0,1,1,1]).best)
+assert.doesNotMatch(board(tick([1,1,0])), /class="ignite"/)
+assert.equal(currentOnWires(tick([5,0,0,0,0,0,0,0]).power),'')
+assert(tick([2,2]).power < tick([15]).power)
+assert.equal(documentedVersion('# App\n\n`v3.2` · Local-first'),'v3.2')
+assert.equal(documentedVersion('compare `v4.0`'),undefined)
+const details = await projectDetails('a',[{
+  nameWithOwner:'a/test',stargazerCount:2,forkCount:1,latestRelease:{publishedAt:'2026-12-14',tagName:'v2.0'},
+}],[{name:'test'}],new Map())
+assert.equal(details.test.release,'v2.0')
+const example = {username:'user',projects:[{name:'user'},{name:'app'}]}
+const history = {user:{authored:'2026-12-15'},app:{authored:'2026-12-09'}}
+assert.equal(currentProject(example,history,afterMidnight).name,'app')
+assert.equal(currentProject(example,history,afterMidnight+31*86400000),undefined)
+console.log('Weather, trains, Easter eggs, milestones, circuit and project tracking passed.')

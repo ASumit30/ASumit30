@@ -1,7 +1,10 @@
 import { sceneAt } from './local.mjs'
 import { eveningMoon } from './moon.mjs'
 import { contact, footer } from './signoff.mjs'
-import { blinkStyle, eyelids, winkStar } from './blink.mjs'
+import { blinkStyle, eyelids, winkStar, glint } from './blink.mjs'
+import { birthdayCake } from './effects.mjs'
+import { currentProject } from './latest.mjs'
+import { activity, circuit, projectLine, semester } from './activity.mjs'
 import { weave, player } from './motifs.mjs'
 import { river } from './river.mjs'
 import { record } from './record.mjs'
@@ -18,6 +21,10 @@ const data = await metrics(cfg.username)
 const now = Date.now()
 const moon = eveningMoon(now)
 const local = sceneAt(now, data.weather)
+const state = activity(data.days)
+const term = semester(local.day, cfg.semesterStarts)
+const active = currentProject(cfg, data.projects, now)
+const building = active ? 'Currently building · ' + (active.title || active.name) : ''
 const font = await readFile(
   'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2',
 )
@@ -191,6 +198,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
   }
   const arrow = (x, y) =>
     `<path transform="translate(${x} ${y})" d="M0 18L18 0M2 0H18V16" stroke="${blue}" stroke-width="3" fill="none"/>`
+  const theme = {txt,blue,ink,muted,line,bg,q,dark}
   async function save(id, w, h, body, alt, url = '', percent = 100) {
     const bytes = await subset(font, [...new Set(used)].join(''), {
       targetFormat: 'woff2',
@@ -358,7 +366,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       trace +
       '<g clip-path="url(#hero)">' +
       portrait +
-      (blink ? winkStar(dark) : '') +
+      (blink ? glint + winkStar(dark) : '') +
       '</g>' +
       mark +
       txt(106, 55, cfg.fullName, 24) +
@@ -366,8 +374,8 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       letters +
       txt(50, 304, cfg.role, 29, ink, 'start', 733) +
       txt(50, 347, cfg.tagline, 25, muted, 'start', 750) +
-      river(dark, bg, txt, cfg.location, moon, local) +
-      sq(52, 379, 12, blue, 90, 'pulse'),
+      river(dark, bg, txt, cfg.location, moon, local, state.power) +
+      (local.day.endsWith('-05-30') ? birthdayCake(blue) : sq(52, 379, 12, blue, 90, 'pulse')),
     [
       name,
       cfg.fullName,
@@ -384,10 +392,11 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     1280,
     82,
     title('Selected projects') +
-      '<g transform="translate(600 18)">' +
-      weave(q, 160) +
-      '</g>',
-    'Selected projects',
+      (building
+        ? '<g transform="translate(475 18)">' + weave(q, 48) + '</g>' +
+          sq(710,34,13,blue,0,'pulse') + txt(740,49,building,23,blue,'start',504)
+        : '<g transform="translate(600 18)">' + weave(q, 160) + '</g>'),
+    ['Selected projects',building].filter(Boolean).join(' · '),
   )
   for (const [i, p] of cfg.projects.entries()) {
     let x = 30
@@ -404,18 +413,19 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       })
       .join('')
     const desc = wrap(p.description, 36)
+    const meta = projectLine(data.projects?.[p.name],theme)
     await save(
       'project-' + (i + 1),
       630,
-      366,
+      data.projects ? 418 : 366,
       artwork(p.art, dark, group, anim) +
         txt(30, 199, p.title || p.name, 34, ink, 'start', 512) +
         arrow(577, 177) +
         desc.map((s, j) => txt(30, 240 + 31 * j, s, 25, muted)).join('') +
         tags +
         sq(578 - 12 * p.language.length, 316, 13, q[3], 620) +
-        txt(600, 331, p.language, 20, ink, 'end'),
-      p.name + ' · ' + p.description + ' ' + p.language,
+        txt(600, 331, p.language, 20, ink, 'end') + meta.body,
+      [p.name,p.description,p.language,meta.alt].filter(Boolean).join(' · '),
       p.link,
       49,
     )
@@ -455,7 +465,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
             y,
             msg,
             24,
-            msg.startsWith('win:') ? blue : ink,
+            /^(win|finalist):/.test(msg) ? blue : ink,
             'start',
             i ? 835 : 625,
           ) +
@@ -469,6 +479,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     1280,
     150 + offset + 55 * (cfg.about.length - 1),
     title('git log --graph') +
+      txt(677,49,term,21,blue,'middle',490) +
       txt(1242, 48, 'Personal milestones', 19, muted, 'end') +
       recent + `<g transform="translate(0 ${offset})">` +
       box(46, 102, 4, (cfg.about.length - 1) * 55, q[2], 0, anim(0, 'draw')) +
@@ -482,7 +493,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
           )
         : '') +
       log + '</g>',
-    (latest ? 'Latest commit · ' + headline + ' · ' : '') +
+    (term ? term + ' · ' : '') + (latest ? 'Latest commit · ' + headline + ' · ' : '') +
       cfg.about.map(([d, m]) => d + ' ' + m).join('. '),
     latest ? 'https://github.com/' + cfg.username + '/' + latest.repo + '/commit/' + latest.sha : '',
   )
@@ -662,10 +673,11 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     ['Longest streak', longest, range(end, longest)],
   ]
   const disc = record(days, first, dark, cfg.artist, txt)
+  const board = circuit(state, theme)
   await save(
     'streak',
     1280,
-    434,
+    544,
     disc +
       txt(196, 406, 'One ring per weekday', 18, muted, 'middle') +
       txt(440, 55, 'My year on vinyl', 32) +
@@ -691,10 +703,10 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
             txt(x, 399, d, 17, ink, 'start', 247)
           )
         })
-        .join(''),
+        .join('') + board.body,
     label +
       'My year on vinyl. Each ring shows one weekday. ' +
-      metricsList.map((row) => row.join(' ')).join('. '),
+      metricsList.map((row) => row.join(' ')).join('. ') + '. ' + board.alt,
   )
   for (const [index, [key, url]] of Object.entries(cfg.links).entries()) {
     await save(
