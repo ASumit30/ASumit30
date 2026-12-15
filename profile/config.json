@@ -1,8 +1,8 @@
 {
   "username": "ASumit30",
-  "name": "SUMIT",
+  "name": "A SUMIT",
   "fullName": "A Sumit Ranjan",
-  "role": "Electrical & Electronics Engineering at VSSUT",
+  "role": "Founder of Nav2School  /  EEE at VSSUT",
   "location": "Sambalpur, India",
   "photo": {
     "file": "portrait.png",
@@ -78,5 +78,5 @@
     "LinkedIn": "https://www.linkedin.com/in/a-sumit-ranjan-338206442",
     "Email": "mailto:sumitworkcode@gmail.com"
   },
-  "tagline": "I build tools for music, mobility and power systems."
+  "tagline": "I build apps for the ride to school and its soundtrack."
 }

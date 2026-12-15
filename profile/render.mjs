@@ -251,22 +251,55 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     (dark ? '#3583ff' : '#078adf') +
     '"/></linearGradient><clipPath id="hero"><rect x="2" y="2" width="1276" height="416" rx="17"/></clipPath></defs>' +
     box(764, 14, 500, 390, 'url(#dots)')
-  const columns = 6 * name.length - 1,
-    pitch = Math.min(23, 690 / columns)
-  const letters = many(columns, (x) => {
-    const letter = alphabet[name[Math.floor(x / 6)]]
-    const blocks = many(7, (y) => {
-      const lit =
-        x % 6 < 5 &&
-        parseInt(letter.slice(y * 2, y * 2 + 2), 16) & (16 >> (x % 6))
-      const px = 50 + x * pitch,
-        py = 181 + (y - 3.5) * pitch
-      if (!lit)
-        return sq(px, py, pitch - 3, (x * 31 + y * 73) % 23 === 0 ? q[1] : q[0])
-      return box(px, py, pitch - 1.8, pitch - 1.8, 'url(#type)', 2)
-    })
-    return group(x * 33, blocks, 'pop')
-  })
+  // An initial gets a three-cell word gap. Letter spacing stays at one.
+  const glyphs = [...name].flatMap((c, i) =>
+    c === ' '
+      ? [0, 0]
+      : [
+          ...Array.from({ length: 5 }, (_, x) =>
+            Array.from({ length: 7 }, (_, y) =>
+              Boolean(
+                parseInt(alphabet[c].slice(y * 2, y * 2 + 2), 16) & (16 >> x),
+              ),
+            ),
+          ),
+          ...(i === name.length - 1 ? [] : [0]),
+        ],
+  )
+  const pitch = Math.min(23, 672 / glyphs.length)
+  const letters =
+    '<g transform="translate(19 0) skewX(-6)">' +
+    glyphs
+      .map((col, x) => {
+        const blocks = many(7, (y) => {
+          const px = 50 + x * pitch,
+            py = 158 + (y - 3.5) * pitch
+          if (!col?.[y])
+            return box(
+              px + pitch * 0.32,
+              py + pitch * 0.32,
+              pitch * 0.24,
+              pitch * 0.24,
+              q[1],
+              1,
+            )
+          return (
+            box(px, py, pitch - 1.6, pitch - 1.6, 'url(#type)', 1.6) +
+            box(
+              px,
+              py,
+              pitch - 1.6,
+              pitch - 1.6,
+              dark ? '#fff' : '#64ebff',
+              2,
+              'opacity="0" ' + anim(x * 41 + y * 12, 'shine'),
+            )
+          )
+        })
+        return group(x * 27, blocks, 'rise')
+      })
+      .join('') +
+    '</g>'
   // An animated square-wave trace connects the name and portrait.
   const trace = many(67, (i) => {
     const h = Math.round(
@@ -280,29 +313,25 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       'beat',
     )
   })
-  const sweep = many(columns, (x) =>
-    many(7, (y) => {
-      const bits = alphabet[name[Math.floor(x / 6)]]
-      if (
-        x % 6 === 5 ||
-        !(parseInt(bits.slice(2 * y, 2 * y + 2), 16) & (16 >> (x % 6)))
-      )
-        return ''
-      return box(
-        50 + x * pitch,
-        181 + (y - 3.5) * pitch,
-        pitch - 2,
-        pitch - 2,
-        dark ? '#fff' : '#62d5ff',
-        2,
-        'opacity="0" ' + anim(x * 45, 'shine'),
-      )
-    }),
-  )
+  const instruments = `<style>
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @keyframes sync{0%,100%{transform:translateX(0)}50%{transform:translateX(605px)}}
+    @media(prefers-reduced-motion:no-preference){
+      .orbit{transform-origin:1034px 207px;animation:orbit 24s linear infinite}
+      .reverse{animation-direction:reverse;animation-duration:36s}
+      .sync{animation:sync 12s ease-in-out infinite}
+    }</style>
+    <g fill="none" stroke="${q[3]}">
+      <circle class="orbit" cx="1034" cy="207" r="187" stroke-width="4" stroke-dasharray="82 16 9 10 32 145"/>
+      <circle class="orbit reverse" cx="1034" cy="207" r="198" stroke-width="2" stroke-dasharray="2 7 2 7 2 7 2 7 86 33"/>
+      <path d="M802 74V49L823 28H863 M1208 28H1247V74 M802 297V325L822 345" stroke-width="3"/>
+      <path d="M50 253H690L706 237H745" stroke-width="2" opacity=".6"/>
+    </g>
+    <g class="sync" fill="${blue}"><path d="M50 250h32v6H50zM85 250h6v6h-6zM94 250h4v6h-4z"/></g>`
   const mark = many(5, (i) =>
     box(
       51 + i * 8,
-      55 - [6, 12, 18, 10, 6][i],
+      47 - [6, 12, 18, 10, 6][i],
       5,
       [12, 24, 36, 20, 12][i],
       blue,
@@ -315,21 +344,22 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     1280,
     420,
     grid +
+      instruments +
       ring +
       trace +
       '<g clip-path="url(#hero)">' +
       portrait +
       '</g>' +
       mark +
-      txt(106, 63, cfg.fullName, 26) +
-      txt(721, 62, '@' + cfg.username, 22, blue, 'end') +
+      txt(106, 55, cfg.fullName, 24) +
+      txt(721, 54, '@' + cfg.username, 22, blue, 'end') +
       letters +
-      sweep +
-      txt(50, 313, cfg.role, 25, ink, 'start', 735) +
-      txt(50, 350, cfg.tagline, 22, muted, 'start', 750) +
+      txt(50, 304, cfg.role, 29, ink, 'start', 733) +
+      txt(50, 347, cfg.tagline, 22, muted, 'start', 750) +
       sq(52, 379, 12, blue, 90, 'pulse') +
       txt(78, 392, cfg.location, 20, blue),
     [
+      name,
       cfg.fullName,
       '@' + cfg.username,
       cfg.role,

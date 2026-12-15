@@ -14,7 +14,7 @@ async function html() {
       const still = Buffer.from(
         b
           .toString()
-          .replace('</style>', '.a{animation:none!important}</style>'),
+          .replace('</style>', '.a,.orbit,.sync{animation:none!important}</style>'),
       ).toString('base64')
       const tag = link ? 'a' : 'span'
       page = page.replace(

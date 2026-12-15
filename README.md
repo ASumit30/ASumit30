@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A Sumit Ranjan · @ASumit30 · Electrical &amp; Electronics Engineering at VSSUT · I build tools for music, mobility and power systems. · Sambalpur, India"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder of Nav2School  /  EEE at VSSUT · I build apps for the ride to school and its soundtrack. · Sambalpur, India"></picture>
 </p>
 
 <p align="center">
