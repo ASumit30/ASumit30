@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { XMLValidator } from 'fast-xml-parser'
 import { breakdown, streaks } from './metrics.mjs'
+import cfg from './config.json' with { type: 'json' }
 const files = await readdir('profile/cards')
 assert.equal(files.length, 34)
 const md = await readFile('README.md', 'utf8')
@@ -43,6 +44,18 @@ for (const theme of ['light', 'dark']) {
     'utf8',
   )
   assert.match(header, /@keyframes rail/)
+  assert.equal(header.match(/class="sparkle"/g)?.length, 4)
+  assert.match(header, /animation:starlight/)
+  if (cfg.photo.file === 'portrait.png' && cfg.photo.crop.join() === '0,0,88,88') {
+    assert.match(header, /@keyframes lidClosed/)
+    assert.match(header, /@keyframes lidHalf/)
+    for (const frame of ['half', 'closed']) {
+      const rows = header.split('class="lid-' + frame + '" opacity="0"').length - 1
+      assert.equal(rows, 6)
+    }
+    assert.match(header, /animation:lidHalf 12s step-end infinite/)
+    assert.match(header, /animation:lidClosed 12s step-end infinite/)
+  }
   const vinyl = await readFile('profile/cards/streak-' + theme + '.svg', 'utf8')
   assert.match(vinyl, /class="vinyl"/)
   assert.equal(header.includes('Sample data'), false)

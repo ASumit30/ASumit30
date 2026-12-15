@@ -1,3 +1,4 @@
+import { blinkStyle, eyelids } from './blink.mjs'
 import { weave, player } from './motifs.mjs'
 import { river } from './river.mjs'
 import { record } from './record.mjs'
@@ -204,6 +205,8 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     '#b1e6ff',
     '#f2fcff',
   ]
+  const blink =
+    file === 'portrait.png' && left === 0 && top === 0 && width === 88 && height === 88
   const portrait = many(88, (y) => {
     const paths = tones.map(() => '')
     for (let x = 0; x < 88; x++) {
@@ -224,7 +227,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
           ('<g opacity="' +
             Math.min(1, Math.max(0, (85 - y) / 14)) +
             '">' +
-            group(y * 14, row, 'scan') +
+            group(y * 14, row + (blink ? eyelids(y, tones) : ''), 'scan') +
             '</g>') +
           '</g>'
       : ''
@@ -313,6 +316,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     )
   })
   const instruments = `<style>
+    ${blink ? blinkStyle : ''}
     @keyframes orbit{to{transform:rotate(360deg)}}
     @keyframes sync{0%,100%{transform:translateX(0)}50%{transform:translateX(605px)}}
     @media(prefers-reduced-motion:no-preference){

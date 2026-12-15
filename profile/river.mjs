@@ -55,11 +55,32 @@ export function river(dark, bg, txt, location) {
     }
     return '<path fill="' + c + '" d="' + d + '"/>'
   }
+  // Keep the four large stars in clear sky between the lettering and hills.
+  const points = [
+    [54, 15, 2],
+    [116, 9, 3],
+    [148, 16, 2],
+    [196, 11, 3],
+  ]
+  const sparkles = points.map(([x, y, r], i) => {
+    const tint = dark ? '#7edfff' : '#236bd5'
+    const core = dark ? '#fff8d6' : '#f7fcff'
+    const cross = (n, color) =>
+      `<path fill="${color}" d="M-${n} 0h${n * 2 + 1}v1H-${n}ZM0 -${n}h1v${n * 2 + 1}H0Z"/>`
+    return `<g transform="translate(${x} ${y})">
+      <g class="sparkle" style="animation-delay:-${i * 1.3}s">
+        <path fill="${tint}" opacity=".17" d="M-1 -2h3v5h-3ZM-2 -1h5v3h-5Z"/>
+        <path fill="${tint}" opacity=".52" d="M-1 -1h3v3h-3Z"/>
+        ${cross(r, tint)}${cross(r - 1, core)}
+      </g>
+    </g>`
+  }).join('')
   const stars = [layer(), layer(), layer()]
   for (let i = 0; i < 95; i++) {
     const x = 3 + random(i) * 314,
       y = 2 + random(i + 729) * 24
     if ((x < 125 && y < 19) || (x > 201 && y < 20)) continue
+    if (points.some(([px, py]) => Math.hypot(x - px, y - py) < 6)) continue
     const s = stars[i % 3],
       color = dark ? '#c9f9ff' : '#fff'
     if (i % 14 === 0) {
@@ -200,14 +221,16 @@ export function river(dark, bg, txt, location) {
  .rail{transform:translateX(90px)}
  @keyframes rail{from{transform:translateX(-155px)}to{transform:translateX(330px)}}
  @keyframes glint{0%,100%{opacity:.28}45%{opacity:.96}70%{opacity:.46}}
+ @keyframes starlight{0%,100%{opacity:.55;transform:scale(.72)}34%{opacity:1;transform:scale(1.14)}65%{opacity:.8;transform:scale(.93)}}
  @media(prefers-reduced-motion:no-preference){
+ .sparkle{transform-box:fill-box;transform-origin:center;animation:starlight 5.2s ease-in-out infinite}
  .rail{animation:rail 14s linear -7s infinite}
  .glint{animation:glint 12s ease-in-out infinite}
  }
  </style>
  <g clip-path="url(#land)"><g transform="translate(0 350) scale(4)" shape-rendering="crispEdges">
  <rect width="320" height="48" fill="url(#sky)"/>
- ${twinkle(stars)}
+ ${twinkle(stars)}${sparkles}
  ${ellipse(174, 22, 14, sky[2] + '44')}${disc}
  ${hills[0].draw()}${hills[1].draw()}${wire.draw()}${skyline.draw()}${lights.draw()}
  <rect y="48" width="320" height="18" fill="url(#water)"/>
