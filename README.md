@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder of Nav2School  /  EEE at VSSUT · I build apps for the ride to school and its soundtrack. · Sambalpur, India"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make music. · Sambalpur, India"></picture>
 </p>
 
 <p align="center">
@@ -25,12 +25,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="27 Commits, 0 PRs, 0 Issues, 2 Stars, 4 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="28 Commits, 0 PRs, 0 Issues, 3 Stars, 4 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 77%, CSS 13%, HTML 9%, Python 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 31 14 Dec 25 - 15 Dec 26. Current streak 2 14 Dec 26 - 15 Dec 26. Longest streak 2 14 Dec 26 - 15 Dec 26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 32 14 Dec 25 - 15 Dec 26. Current streak 2 14 Dec 26 - 15 Dec 26. Longest streak 2 14 Dec 26 - 15 Dec 26"></picture>
 </p>
 
 <p align="center">
