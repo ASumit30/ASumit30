@@ -1,3 +1,4 @@
+import { sceneAt } from './local.mjs'
 import { eveningMoon } from './moon.mjs'
 import { contact, footer } from './signoff.mjs'
 import { blinkStyle, eyelids, winkStar } from './blink.mjs'
@@ -14,7 +15,9 @@ import cfg from './config.json' with { type: 'json' }
 import { metrics, breakdown, streaks } from './metrics.mjs'
 
 const data = await metrics(cfg.username)
-const moon = eveningMoon()
+const now = Date.now()
+const moon = eveningMoon(now)
+const local = sceneAt(now, data.weather)
 const font = await readFile(
   'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2',
 )
@@ -363,7 +366,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       letters +
       txt(50, 304, cfg.role, 29, ink, 'start', 733) +
       txt(50, 347, cfg.tagline, 25, muted, 'start', 750) +
-      river(dark, bg, txt, cfg.location, moon) +
+      river(dark, bg, txt, cfg.location, moon, local) +
       sq(52, 379, 12, blue, 90, 'pulse'),
     [
       name,
@@ -373,6 +376,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       cfg.tagline,
       cfg.location,
       cfg.scene,
+      [local.stage, local.event || local.reading].filter(Boolean).join(' · '),
     ].join(' · '),
   )
   await save(
@@ -425,6 +429,13 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     link.name + ' · ' + link.tagline + ' · ' + link.label,
     link.url,
   )
+  const latest = data.latest
+  const shorten = (value, limit) => value.length > limit ? value.slice(0,limit - 3) + '...' : value
+  const headline = latest ? shorten(latest.repo, 26) + ' / ' + shorten(latest.title, 67) : ''
+  const recent = latest ? box(24, 69, 1232, 54, q[0], 9) +
+    txt(42,104,'Latest',21,blue) + txt(144,104,latest.sha.slice(0,7),20,blue) +
+    txt(256,104,headline,21,ink,'start',970) : ''
+  const offset = latest ? 67 : 0
   const log = cfg.about
     .map(([date, msg], i) => {
       const y = 108 + i * 55
@@ -450,9 +461,10 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
   await save(
     'about',
     1280,
-    150 + 55 * (cfg.about.length - 1),
+    150 + offset + 55 * (cfg.about.length - 1),
     title('git log --graph') +
       txt(1242, 48, 'Personal milestones', 19, muted, 'end') +
+      recent + `<g transform="translate(0 ${offset})">` +
       box(46, 102, 4, (cfg.about.length - 1) * 55, q[2], 0, anim(0, 'draw')) +
       (cfg.about.length >= 5
         ? group(
@@ -463,8 +475,10 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
             'draw',
           )
         : '') +
-      log,
-    cfg.about.map(([d, m]) => d + ' ' + m).join('. '),
+      log + '</g>',
+    (latest ? 'Latest commit · ' + headline + '. ' : '') +
+      cfg.about.map(([d, m]) => d + ' ' + m).join('. '),
+    latest ? 'https://github.com/' + cfg.username + '/' + latest.repo + '/commit/' + latest.sha : '',
   )
   await save(
     'stack',

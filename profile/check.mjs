@@ -38,7 +38,7 @@ for (const first of [0, 1, 6]) {
   assert.equal(cells.length, days.length)
   assert.equal(new Set(cells).size, days.length)
 }
-assert.equal(md.match(/<a href="/g).length, 9)
+assert.equal(md.match(/<a href="/g).length, md.includes('Latest commit · ') ? 10 : 9)
 for (const theme of ['light', 'dark']) {
   const header = await readFile(
     'profile/cards/header-' + theme + '.svg',
@@ -69,7 +69,7 @@ for (const theme of ['light', 'dark']) {
   }
   assert.equal(header.match(/class="current depth-/g)?.length, 3)
   assert.match(header, /animation:downstream/)
-  assert.match(header, /class="moon"/)
+  assert.match(header, /class="moon"|class="sun"/)
   assert(header.includes(cfg.location) && md.includes(cfg.location))
   for (const key of Object.keys(cfg.links)) {
     const card = await readFile('profile/cards/' + key.toLowerCase() + '-' + theme + '.svg', 'utf8')
@@ -101,3 +101,20 @@ for (let i = 0; i < 366; i++) {
   previous = shape
 }
 console.log('Wink, star, moon, currents, contacts and footer passed.')
+
+const {sceneAt, scenery} = await import('./local.mjs')
+const localAt = time => Date.parse(time + ':00+05:30')
+for (const [clock, expected] of [['06:00','sunrise'],['12:00','day'],['17:15','sunset'],['22:00','night']]) {
+  assert.equal(sceneAt(localAt('2026-12-15T'+clock)).stage,expected)
+}
+const weather = {time:'2026-12-15T14:00',temp:26.7,code:63}
+const wet = sceneAt(localAt(weather.time),weather)
+assert.equal(wet.reading,'27°C · Rain')
+assert.match(scenery(wet).showers,/class="rain"/)
+assert.equal(sceneAt(localAt('2026-12-15T16:00'),weather).reading,'')
+for (const date of ['2027-05-30','2027-10-29','2027-03-22','2026-12-25']) {
+  const scene = sceneAt(localAt(date+'T12:00'))
+  assert(scene.event)
+  assert(scenery(scene).lights.length > 0)
+}
+console.log('Daylight, weather fallback and calendar checks passed.')

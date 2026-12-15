@@ -1,3 +1,5 @@
+import { forecast } from './local.mjs'
+import { latestCommit } from './latest.mjs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import config from './config.json' with { type: 'json' }
 
@@ -58,6 +60,7 @@ const result = {
     ]),
   ),
 }
+const publicRepos = []
 let after = null
 do {
   const {
@@ -66,7 +69,7 @@ do {
     `query($login:String!,$after:String){
     user(login:$login){repositories(first:50,after:$after,privacy:PUBLIC,ownerAffiliations:[OWNER]){
       pageInfo{hasNextPage endCursor}
-      nodes{id isFork stargazerCount languages(first:100){pageInfo{hasNextPage endCursor} edges{size node{name}}}}
+      nodes{id nameWithOwner pushedAt isFork stargazerCount languages(first:100){pageInfo{hasNextPage endCursor} edges{size node{name}}}}
     }}}`,
     { login, after },
   )
@@ -74,6 +77,7 @@ do {
     result.repos++
     result.stars += repo.stargazerCount
     if (repo.isFork) continue
+    publicRepos.push(repo)
     let page = repo.languages
     while (page) {
       for (const {
@@ -92,6 +96,8 @@ do {
   }
   after = r.pageInfo.hasNextPage ? r.pageInfo.endCursor : null
 } while (after)
+result.latest = await latestCommit(login, publicRepos)
+result.weather = await forecast().catch(e => { console.warn("Weather unavailable",e.message) })
 await mkdir('profile/data', { recursive: true })
 await writeFile(
   'profile/data/github.json',
