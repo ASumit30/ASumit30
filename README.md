@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Sample data. 624 Commits, 38 PRs, 12 Issues, 47 Stars, 16 Repos"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Sample data. Language bytes: JavaScript 39%, Python 25%, Dart 19%, HTML 11%, CSS 6%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="25 Commits, 0 PRs, 0 Issues, 2 Stars, 4 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 77%, CSS 13%, HTML 9%, Python 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Sample data. Contributions 874 1 Jan 26 - 31 Dec 26. Current streak 6 26 Dec 26 - 31 Dec 26. Longest streak 11 28 May 26 - 7 Jun 26"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 29 14 Dec 25 - 15 Dec 26. Current streak 2 14 Dec 26 - 15 Dec 26. Longest streak 2 14 Dec 26 - 15 Dec 26"></picture>
 </p>
 
 <p align="center">
