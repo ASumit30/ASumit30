@@ -1,6 +1,6 @@
 // A fictional riverside view inspired by Sambalpur. All geometry is drawn
 // on a 320-column pixel grid. Layers animate as units, including reflections.
-export function river(dark, bg) {
+export function river(dark, bg, txt, location) {
   const sky = dark
     ? ['#071328', '#0c2562', '#345ac6', '#69d4ff']
     : ['#F6FAFF', '#c5eaff', '#78c6ff', '#ffecbc']
@@ -56,7 +56,7 @@ export function river(dark, bg) {
     return '<path fill="' + c + '" d="' + d + '"/>'
   }
   const stars = [layer(), layer(), layer()]
-  for (let i = 0; i < 44; i++) {
+  for (let i = 0; i < 95; i++) {
     const x = 3 + random(i) * 314,
       y = 2 + random(i + 729) * 24
     if ((x < 125 && y < 19) || (x > 201 && y < 20)) continue
@@ -160,7 +160,7 @@ export function river(dark, bg) {
   windows.rect(120, 38, 15, 1, shine)
   windows.rect(134, 37, 2, 1, '#fff')
   const shimmer = [layer(), layer(), layer()]
-  for (let i = 0; i < 156; i++) {
+  for (let i = 0; i < 235; i++) {
     const x = random(i + 710) * 320,
       y = 49 + random(i + 1000) * 16
     const bright = Math.abs(x - 174) < (y - 46) * 0.85
@@ -192,7 +192,7 @@ export function river(dark, bg) {
   const disc = ellipse(174, 22, 11, dark ? '#c2f6ff' : '#fff9cc')
   return (
     `<defs>
- <clipPath id="land"><rect x="2" y="2" width="1276" height="536" rx="17"/></clipPath>
+ <clipPath id="land"><rect x="2" y="2" width="1276" height="606" rx="17"/></clipPath>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${bg}" stop-opacity="0"/><stop offset=".35" stop-color="${sky[1]}"/><stop offset=".76" stop-color="${sky[2]}"/><stop offset="1" stop-color="${sky[3]}"/></linearGradient>
  <linearGradient id="water" x2="0" y2="1"><stop stop-color="${mid}"/><stop offset="1" stop-color="${black}"/></linearGradient>
  </defs>
@@ -201,11 +201,11 @@ export function river(dark, bg) {
  @keyframes rail{from{transform:translateX(-155px)}to{transform:translateX(330px)}}
  @keyframes glint{0%,100%{opacity:.28}45%{opacity:.96}70%{opacity:.46}}
  @media(prefers-reduced-motion:no-preference){
- .rail{animation:rail 22s linear -11s infinite}
+ .rail{animation:rail 14s linear -7s infinite}
  .glint{animation:glint 12s ease-in-out infinite}
  }
  </style>
- <g clip-path="url(#land)"><g transform="translate(0 280) scale(4)" shape-rendering="crispEdges">
+ <g clip-path="url(#land)"><g transform="translate(0 350) scale(4)" shape-rendering="crispEdges">
  <rect width="320" height="48" fill="url(#sky)"/>
  ${twinkle(stars)}
  ${ellipse(174, 22, 14, sky[2] + '44')}${disc}
@@ -214,6 +214,6 @@ export function river(dark, bg) {
  <g opacity=".23" transform="translate(0 80) scale(1 -.65)"><g class="rail">${loco}</g></g>
  ${twinkle(shimmer)}${bridge.draw()}
  <g class="rail">${loco}</g>
- </g></g>`
+ </g></g>` + txt(80, 393, location, 22, dark ? '#9beeff' : '#064bcd')
   )
 }

@@ -1,13 +1,16 @@
 # ASumit30 profile
 
-The README shows one pixel-art banner, three projects and contact links. The light and dark versions use the same portrait and an imagined view of the Mahanadi. The train and reflections stay still when the viewer prefers reduced motion.
-
-## Update the profile
-
-Use Node.js 24. Edit `profile/config.json` for the bio, project descriptions and links. The wordmark supports up to eight uppercase letters including spaces. Portrait crop values are left, top, width and height in pixels.
+Use Node.js 24. Put the contents of this folder at the root of the public ASumit30/ASumit30 repository on main. Include the hidden .github directory and .gitignore. Never add a token to config.json.
 
 1. Run `npm ci`.
-2. Run `npm run render` and `npm test`.
-3. Run `npm run preview` and open http://127.0.0.1:4173. For a standalone copy, run `node profile/preview.mjs --export` and open `profile/data/preview.html`.
+2. Run `npm run fetch` to refresh the local cache when GITHUB_TOKEN is available.
+3. Run `npm run render` and `npm test`.
+4. Run `npm run preview` and open http://127.0.0.1:4173. Use `node profile/preview.mjs --export` for an offline copy in profile/data/preview.html.
 
-The workflow rebuilds the README and both banners on changes to the profile source, dependencies or workflow on main. You can also run it manually. The renderer uses local assets. The JetBrains Mono license is in `profile/FONT-LICENSE.txt`.
+Edit profile/config.json for personal details. Use A–Z for the short name. The photo crop is [left, top, width, height] in source pixels. The portrait is sampled on an 88×88 grid. Use a transparent background to show the waveform behind the subject. Project art options are spectrum, route, grid and pixels. Keep messages short and project descriptions within three lines. The log hashes summarize the text and do not identify repository commits.
+
+GitHub Actions refreshes the cards on main when profile files change, daily at 03:23 UTC or via Run workflow. It needs permission to write to main. The first successful run replaces the sample cards. Without a token, rendering uses a matching local cache or a clearly labeled sample fixture. The fourth project links back to the profile repository.
+
+Activity uses the GitHub contributions collection for the rolling year. Streaks count consecutive active dates in that calendar, ending on its last date for the current run. Stars received and repository counts cover owned public repos. Language shares use non-fork public repository bytes, rounded to 100 tiles. Font license is in profile/FONT-LICENSE.txt. Logos come from Simple Icons with custom line art for missing marks.
+
+The illustrated header combines an imaginary Mahanadi crossing with a pixel portrait. The demo card links directly to the live app. Set its title, tagline, label and URL under `demo`. The record label uses `artist`. The record is a visual encoding of the same days as the calendar. Sunday is the innermost ring and Saturday the outermost. Each week has one angular position starting at the index mark, with time advancing clockwise. Unfilled days have a dim square and missing days in partial weeks have no square. The record has no audio or playback controls.
