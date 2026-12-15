@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Sumit Ranjan · Midnight Express</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#030b17;--fg:#edf6ff;--muted:#acc5e4;--accent:#66d9ff;--plate:#071328;--line:#193251;--pad:#133362}
+:root.light{color-scheme:light;--bg:#fff;--fg:#071c3c;--muted:#415f81;--accent:#064bcd;--plate:#f6faff;--line:#d0e1f8;--pad:#dceaff}
+body{margin:0;font:15px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main,nav{max-width:910px;margin:auto;padding:0 14px 20px}
+nav,.controls,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{padding-block:14px;color:var(--accent);font:bold 14px monospace}
+nav b{margin-right:auto}
+nav b:before{content:'◈';margin-right:8px}
+button, .controls a{font:600 14px system-ui;cursor:pointer;display:inline-block;border-radius:8px;border:1px solid var(--line);background:var(--plate);color:var(--accent);padding:10px 14px;text-decoration:none}
+button:hover,summary:hover,.controls a:hover{color:var(--fg);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+p,details{margin:0 0 12px}
+p[align]{display:flex;align-items:center;justify-content:space-between;gap:1%}
+img{display:block;width:100%}
+p[align] a:hover{outline:2px solid var(--accent);border-radius:10px}
+details{border:1px solid var(--line);background:var(--plate);border-radius:12px}
+details[open]{padding:0 14px 4px}
+summary{cursor:pointer;padding:14px;color:var(--muted)}
+details[open]>summary{padding-inline:0}
+summary::marker,code{color:var(--accent)}
+summary strong{color:var(--fg)}
+details details{background:var(--bg)}
+code{letter-spacing:.15em;font-size:1.2em}
+audio{width:100%;margin:0 0 10px}
+#studio{padding:12px 0;border-top:1px solid var(--line)}
+h2{font-size:20px;margin:0}
+#studio p{color:var(--muted);margin:5px 0 15px}
+#pads{display:grid;grid-template-columns:32px repeat(16,1fr);gap:4px;align-items:center;margin:14px 0}
+#pads span{font:14px monospace;color:var(--muted)}
+#pads button{height:35px;padding:0;border:0;border-radius:4px;background:var(--pad)}
+#pads button[aria-pressed=true],#play{background:var(--accent);color:var(--bg)}
+#pads button.active{box-shadow:inset 0 -5px #ffac47}
+#pads button:hover{outline:2px solid var(--accent)}
+.controls a{margin-left:auto}
+.pair{display:none}
+@media(max-width:640px){
+ main,nav{padding-inline:9px}
+ nav{gap:5px}button,.controls a{padding:10px;font-size:13px}
+ details[open]{padding-inline:8px}
+ summary{padding:12px}
+ p[align]:has(img[data-card^="project-"]),p[align]:has(img[data-card=stats]){display:grid;gap:10px}
+ p[align]:has(img[data-card^="project-"]) a,p[align]:has(img[data-card=stats]) span{width:100%!important}
+ #pads{grid-template-columns:26px repeat(8,1fr)}
+ .pair{display:flex}
+ .pair button[aria-pressed=true]{border-color:var(--accent)}
+}
+</style>
+</head>
+<body>
+<nav><b>@ASumit30</b><button id="theme">Light mode</button><button id="motion">Pause motion</button></nav>
+<main><!--profile--></main>
+<template id="editor">
+<section id="studio">
+<h2>Remix Mahanadi</h2>
+<p>Tap a pad to add or remove a note. Press play to loop your mix. The bass and drums stay on.</p>
+<div class="pair"><button aria-pressed="true">Steps 1–8</button><button aria-pressed="false">Steps 9–16</button></div>
+<div id="pads"></div>
+<div class="controls"><button id="play">Play mix</button><button id="reset">Reset</button><button id="clear">Clear notes</button><a id="download" download="Mahanadi-remix.wav">Save WAV</a></div>
+</section>
+</template>
+<script>
+/*assets*/
+/*music*/
+const $ = selector => document.querySelector(selector)
+let light = location.hash === '#light'
+let paused = matchMedia('(prefers-reduced-motion:reduce)').matches
+function refresh(){
+  document.documentElement.classList.toggle('light',light)
+  $('#theme').textContent = light ? 'Dark mode' : 'Light mode'
+  $('#motion').textContent = paused ? 'Enable motion' : 'Pause motion'
+  for(const img of document.querySelectorAll('[data-card]')){
+    const text = atob(assets[img.dataset.card + (light ? 'light' : 'dark')])
+    const body = paused ? text.replace('</svg>','<style>*{animation:none!important}</style></svg>') :
+      text.replaceAll('prefers-reduced-motion:no-preference','min-width:0px').replaceAll('prefers-reduced-motion:reduce','max-width:0px')
+    img.src = 'data:image/svg+xml;base64,' + btoa(body)
+  }
+}
+refresh()
+$('#theme').onclick = () => { light = !light; refresh() }
+$('#motion').onclick = () => { paused = !paused; refresh() }
+const side = $('[data-card=score]').closest('details')
+side.append($('#editor').content.cloneNode(true))
+const narrow = matchMedia('(max-width:640px)')
+const names = ['D4','F4','G4','A4','C5','D5','F5']
+let pattern = original.map(row => row.slice()), bank = 0
+let context, source, start, frame, current = -1, url
+function renderPads(){
+  const grid = $('#pads')
+  grid.replaceChildren()
+  for(let d=6;d>=0;d--){
+    const label = document.createElement('span')
+    label.textContent = names[d]
+    grid.append(label)
+    for(let s=0;s<16;s++){
+      if(narrow.matches && Math.floor(s/8)!==bank) continue
+      const pad = document.createElement('button')
+      pad.setAttribute('aria-label',names[d]+' step '+(s+1))
+      pad.setAttribute('aria-pressed',!!pattern[s][d])
+      pad.dataset.step=s
+      pad.onclick=()=>{
+        pattern[s][d] = pattern[s][d] ? 0 : original[s][d] || 5
+        pad.setAttribute('aria-pressed',!!pattern[s][d])
+        update()
+      }
+      grid.append(pad)
+    }
+  }
+}
+document.querySelectorAll('.pair button').forEach((btn,i)=>btn.onclick=()=>{
+  bank=i
+  document.querySelectorAll('.pair button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  renderPads()
+})
+narrow.onchange=renderPads
+function highlight(step){
+  if(step===current) return
+  current=step
+  for(const pad of document.querySelectorAll('[data-step]'))
+    pad.classList.toggle('active', Number(pad.dataset.step)===step)
+}
+function tick(){
+  if(!source) return
+  highlight(paused ? -1 : Math.floor((context.currentTime-start)*4)%16)
+  frame=requestAnimationFrame(tick)
+}
+function stop(){
+  if(source) source.stop()
+  source=null
+  cancelAnimationFrame(frame)
+  highlight(-1)
+  $('#play').textContent='Play mix'
+}
+let bytes
+function startLoop(offset=0){
+  stop()
+  document.querySelectorAll('audio').forEach(a=>a.pause())
+  const buf=context.createBuffer(1,64000,16000)
+  const channel=buf.getChannelData(0)
+  for(let i=0;i<channel.length;i++) channel[i]=(bytes[44+i]-128)/128
+  source=context.createBufferSource()
+  source.buffer=buf
+  source.loop=true
+  source.connect(context.destination)
+  start=context.currentTime-offset
+  source.start(0,offset)
+  $('#play').textContent='Stop mix'
+  tick()
+}
+function update(){
+  bytes=loop(pattern)
+  if(url) URL.revokeObjectURL(url)
+  url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}))
+  $('#download').href=url
+  if(source) startLoop((context.currentTime-start)%4)
+}
+$('#play').onclick=async()=>{
+  if(source) return stop()
+  try {
+    context ||= new AudioContext()
+    await context.resume()
+    if(side.open) startLoop()
+  } catch { $('#play').textContent='Audio unavailable' }
+}
+function reset(clear){
+  pattern=original.map(row=>clear ? row.map(()=>0) : row.slice())
+  renderPads()
+  update()
+}
+$('#clear').onclick=()=>reset(true)
+$('#reset').onclick=()=>reset(false)
+document.querySelectorAll('audio').forEach(a=>a.onplay=()=>{
+  stop()
+  document.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()})
+})
+document.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{
+  if(d.open) return
+  if(d===side) stop()
+  d.querySelectorAll('audio').forEach(a=>a.pause())
+})
+renderPads()
+update()
+</script>
+</body>
+</html>

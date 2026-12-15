@@ -1,3 +1,5 @@
+import { route, drawExpress, game, reveal } from './express.mjs'
+import { score, loop, drawScore } from './loop.mjs'
 import { weave, player } from './motifs.mjs'
 import { river } from './river.mjs'
 import { record } from './record.mjs'
@@ -11,6 +13,9 @@ import cfg from './config.json' with { type: 'json' }
 import { metrics, breakdown, streaks } from './metrics.mjs'
 
 const data = await metrics(cfg.username)
+const date = data.days.at(-1)[0]
+const rounds = route(date)
+const steps = score(data.days)
 const font = await readFile(
   'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2',
 )
@@ -668,6 +673,8 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       'My year on vinyl. Each ring shows one weekday. ' +
       metricsList.map((row) => row.join(' ')).join('. '),
   )
+  await drawExpress({rounds, date, txt, box, save, ink, muted, blue, q, bg, dark, anim})
+  await drawScore({steps, txt, box, save, q, ink, blue, muted, anim, label})
   for (const [key, url] of Object.entries(cfg.links)) {
     await save(
       key.toLowerCase(),
@@ -703,15 +710,34 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     'git push origin main — Everything up-to-date',
   )
 }
-const lines = cards.map(({ id, percent, alt, url }) => {
+await writeFile('profile/cards/mahanadi.wav', loop(steps))
+const lines = new Map(cards.map(({ id, percent, alt, url }) => {
   const prefix = 'profile/cards/' + id + '-'
   const picture = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}dark.svg"><img src="${prefix}light.svg" width="${percent}%" alt="${esc(alt)}"></picture>`
-  return url ? `<a href="${esc(url)}">${picture}</a>` : picture
-})
-const layout = [1, 1, 2, 2, 1, 1, 1, 2, 1, 4, 1]
-const readme = layout
-  .map((n) => '<p align="center">\n' + lines.splice(0, n).join('\n') + '\n</p>')
-  .join('\n\n')
+  return [id, url ? `<a href="${esc(url)}">${picture}</a>` : picture]
+}))
+const row = (...ids) =>
+  '<p align="center">\n' + ids.map(id => lines.get(id)).join('\n') + '\n</p>'
+const audio = `https://github.com/${cfg.username}/${cfg.username}/raw/refs/heads/main/profile/cards/mahanadi.wav`
+const listen = '<p><a href="' + audio + '"><strong>Listen to Mahanadi</strong></a> · 4-second loop · WAV · 64 KB</p>'
+const notes = reveal('<strong>Flip the record</strong> · Hear my GitHub activity',
+  [row('score'), listen,
+   '<p>I mapped each weekday to a note. Active dates land on a repeating 16-step grid. The strongest colours mark the busiest pads. I added bass and drums underneath.</p>',
+   '<p>On the vinyl, Sunday starts at the centre. Each ring moves one day outward, ending with Saturday. Follow the white marker clockwise to read the weeks.</p>'].join('\n\n'))
+const readme = [
+  row('header'),
+  game(rounds, row, date, listen),
+  row('projects'),
+  row('project-1', 'project-2'),
+  row('project-3', 'project-4'),
+  row('demo'),
+  row('streak'),
+  notes,
+  reveal('<strong>Behind the projects</strong> · Milestones and tools', row('about') + '\n\n' + row('stack')),
+  reveal('<strong>GitHub stats</strong> · Activity and languages', row('stats', 'languages')),
+  row('instagram', 'github', 'linkedin', 'email'),
+  row('footer'),
+].join('\n\n')
 await writeFile('README.md', readme + '\n')
 console.log(
   'Rendered',

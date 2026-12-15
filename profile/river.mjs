@@ -199,8 +199,11 @@ export function river(dark, bg, txt, location) {
  <style>
  .rail{transform:translateX(90px)}
  @keyframes rail{from{transform:translateX(-155px)}to{transform:translateX(330px)}}
+ @keyframes meteor{0%,78%,89%,100%{opacity:0}78%{transform:translate(0,0)}81%{opacity:1}89%,100%{transform:translate(-47px,16px)}}
+ .meteor{opacity:0}
  @keyframes glint{0%,100%{opacity:.28}45%{opacity:.96}70%{opacity:.46}}
  @media(prefers-reduced-motion:no-preference){
+ .meteor{animation:meteor 11s linear -6s infinite}
  .rail{animation:rail 14s linear -7s infinite}
  .glint{animation:glint 12s ease-in-out infinite}
  }
@@ -208,6 +211,10 @@ export function river(dark, bg, txt, location) {
  <g clip-path="url(#land)"><g transform="translate(0 350) scale(4)" shape-rendering="crispEdges">
  <rect width="320" height="48" fill="url(#sky)"/>
  ${twinkle(stars)}
+ <g transform="translate(198 1)"><g class="meteor" fill="#f5ffff">
+ <path d="M0 0h2v2H0zM2 0h3v1H2zM5 -1h3v1H5z"/>
+ <path opacity=".55" d="M8 -2h3v1H8zM11 -3h3v1h-3zM14 -4h3v1h-3z"/>
+ </g></g>
  ${ellipse(174, 22, 14, sky[2] + '44')}${disc}
  ${hills[0].draw()}${hills[1].draw()}${wire.draw()}${skyline.draw()}${lights.draw()}
  <rect y="48" width="320" height="18" fill="url(#water)"/>
