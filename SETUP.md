@@ -1,0 +1,14 @@
+# ASumit30 profile
+
+Use Node.js 24. Put the contents of this folder at the root of the public ASumit30/ASumit30 repository on main. Include the hidden .github directory and .gitignore. Never add a token to config.json.
+
+1. Run `npm ci`.
+2. Run `npm run fetch` to refresh the local cache when GITHUB_TOKEN is available.
+3. Run `npm run render` and `npm test`.
+4. Run `npm run preview` and open http://127.0.0.1:4173. Use `node profile/preview.mjs --export` for an offline copy in profile/data/preview.html.
+
+Edit profile/config.json for personal details. Use A–Z for the short name. The photo crop is [left, top, width, height] in source pixels. The optional outline masks the background in 40×40 coordinates. Keep messages short and project descriptions within three lines. The log hashes summarize the text and do not identify repository commits.
+
+GitHub Actions refreshes the cards on main when profile files change, daily at 03:23 UTC or via Run workflow. It needs permission to write to main. The first successful run replaces the sample cards. Without a token, rendering uses a matching local cache or a clearly labeled sample fixture. The fourth project link starts working once the profile repository exists.
+
+Activity uses the GitHub contributions collection for the rolling year. Streaks count consecutive active dates in that calendar, ending on its last date for the current run. Stars received and repository counts cover owned public repos. Language shares use non-fork public repository bytes, rounded to 100 tiles. Font license is in profile/FONT-LICENSE.txt. Logos come from Simple Icons with custom line art for missing marks.

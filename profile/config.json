@@ -1,0 +1,94 @@
+{
+  "username": "ASumit30",
+  "name": "SUMIT",
+  "fullName": "A Sumit Ranjan",
+  "role": "EEE at VSSUT · Building music and engineering tools",
+  "location": "Sambalpur, India",
+  "photo": {
+    "file": "avatar.jpg",
+    "crop": [99, 99, 246, 246],
+    "outline": [
+      [0, 32],
+      [5, 28],
+      [12, 26],
+      [11, 24],
+      [9, 22],
+      [9, 17],
+      [11, 17],
+      [9, 13],
+      [10, 9],
+      [13, 6],
+      [17, 4],
+      [23, 4],
+      [28, 6],
+      [30, 10],
+      [29, 16],
+      [29, 24],
+      [35, 26],
+      [39, 33],
+      [40, 40],
+      [0, 40]
+    ]
+  },
+  "about": [
+    ["Dec 2026", "feat: bring Audexify to audexify.in"],
+    ["Dec 2026", "learn: graph algorithms and data structures"],
+    ["Dec 2026", "ship: turn substation audit sheets into dashboards"],
+    ["May 2026", "docs: share how Nav2School tracks school vans"],
+    ["Aug 2022", "init: join GitHub as ASumit30"]
+  ],
+  "stack": [
+    "Python",
+    "C",
+    "C++",
+    "JavaScript",
+    "HTML5",
+    "CSS",
+    "Node.js",
+    "MATLAB",
+    "Flutter",
+    "Dart",
+    "Firebase",
+    "Git",
+    "GitHub",
+    "Vercel",
+    "Spotify",
+    "Arduino"
+  ],
+  "projects": [
+    {
+      "name": "Audexify",
+      "link": "https://github.com/ASumit30/Audexify",
+      "description": "Explore your Spotify history without uploading your listening data.",
+      "language": "JavaScript",
+      "tags": ["Music", "Privacy"]
+    },
+    {
+      "name": "Nav2School-Public",
+      "link": "https://github.com/ASumit30/Nav2School-Public",
+      "description": "See how families in Sambalpur can track school vans in real time.",
+      "language": "Dart (app)",
+      "tags": ["Flutter", "Public docs"]
+    },
+    {
+      "name": "grid-substation-audit-visualizer",
+      "link": "https://github.com/ASumit30/grid-substation-audit-visualizer",
+      "description": "Turn electrical audit spreadsheets into interactive dashboards.",
+      "language": "HTML",
+      "tags": ["EEE", "Data viz"]
+    },
+    {
+      "name": "ASumit30",
+      "link": "https://github.com/ASumit30/ASumit30",
+      "description": "Draw this profile from GitHub activity with animated SVG squares.",
+      "language": "JavaScript",
+      "tags": ["SVG", "Actions"]
+    }
+  ],
+  "links": {
+    "Instagram": "https://www.instagram.com/asumit_30/",
+    "GitHub": "https://github.com/ASumit30",
+    "LinkedIn": "https://www.linkedin.com/in/a-sumit-ranjan-338206442",
+    "Email": "mailto:sumitworkcode@gmail.com"
+  }
+}
