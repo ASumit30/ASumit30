@@ -1,0 +1,219 @@
+// A fictional riverside view inspired by Sambalpur. All geometry is drawn
+// on a 320-column pixel grid. Layers animate as units, including reflections.
+export function river(dark, bg, txt, location) {
+  const sky = dark
+    ? ['#071328', '#0c2562', '#345ac6', '#69d4ff']
+    : ['#F6FAFF', '#c5eaff', '#78c6ff', '#ffecbc']
+  const [far, mid, near, black, shine, glass] = dark
+    ? ['#3459aa', '#193d8c', '#0a2150', '#04122e', '#ffce76', '#72edff']
+    : ['#6bafe0', '#427bc2', '#154394', '#072759', '#fff7bb', '#8ffaff']
+  const random = (i) => {
+    const n = Math.sin(i * 341.4 + 548.9) * 4993
+    return n - Math.floor(n)
+  }
+  function layer() {
+    const paths = new Map()
+    function rect(x, y, w, h, c) {
+      paths.set(
+        c,
+        (paths.get(c) || '') +
+          'M' +
+          Math.round(x) +
+          ' ' +
+          Math.round(y) +
+          'h' +
+          w +
+          'v' +
+          h +
+          'h-' +
+          w +
+          'Z',
+      )
+    }
+    const dot = (x, y, c) => rect(x, y, 1, 1, c)
+    const draw = () =>
+      Array.from(
+        paths,
+        ([fill, d]) => '<path fill="' + fill + '" d="' + d + '"/>',
+      ).join('')
+    return { rect, dot, draw }
+  }
+  const ellipse = (x, y, r, c) => {
+    let d = ''
+    for (let i = -r; i <= r; i++) {
+      const w = Math.round(Math.sqrt(r * r - i * i))
+      d +=
+        'M' +
+        (x - w) +
+        ' ' +
+        (y + i) +
+        'h' +
+        (w * 2 + 1) +
+        'v1h-' +
+        (w * 2 + 1) +
+        'Z'
+    }
+    return '<path fill="' + c + '" d="' + d + '"/>'
+  }
+  const stars = [layer(), layer(), layer()]
+  for (let i = 0; i < 95; i++) {
+    const x = 3 + random(i) * 314,
+      y = 2 + random(i + 729) * 24
+    if ((x < 125 && y < 19) || (x > 201 && y < 20)) continue
+    const s = stars[i % 3],
+      color = dark ? '#c9f9ff' : '#fff'
+    if (i % 14 === 0) {
+      s.rect(x - 1, y, 3, 1, color)
+      s.rect(x, y - 1, 1, 3, color)
+    } else s.dot(x, y, color)
+  }
+  const hills = [layer(), layer()]
+  for (let x = 0; x < 320; x++) {
+    const h = Math.round(
+      26 +
+        6 * Math.sin(x * 0.033 + 2) +
+        2 * Math.sin(x * 0.15) +
+        random(x) * 1.5,
+    )
+    hills[0].rect(x, h, 1, 49 - h, far)
+    const k = Math.round(
+      33 + 4 * Math.sin(x * 0.059) + Math.sin(x * 0.28) + random(x + 86) * 2,
+    )
+    hills[1].rect(x, k, 1, 48 - k, mid)
+  }
+  const skyline = layer(),
+    lights = layer(),
+    wire = layer()
+  for (let i = 0; i < 90; i++) {
+    const x = Math.floor(random(i + 489) * 320),
+      y = Math.floor(34 + random(i + 478) * 12)
+    const w = 2 + Math.floor(random(98 + i) * 7)
+    skyline.rect(x, y, w, 48 - y, near)
+    for (let j = 1; j < w - 1; j += 2)
+      if (random(i + j) > 0.39)
+        lights.dot(x + j, y + 1, random(i + j + 63) > 0.5 ? shine : glass)
+  }
+  // Stepped spires and two transmission towers.
+  for (const [x, h] of [
+    [17, 11],
+    [30, 18],
+    [42, 14],
+    [52, 9],
+  ]) {
+    for (let i = 0; i < h; i++) {
+      const w = Math.floor(i * 0.25) + (i % 3 === 0 ? 1 : 0)
+      skyline.rect(x - w, 41 - h + i, 2 * w + 1, 1, near)
+    }
+    skyline.rect(x, 35 - h, 1, 7, near)
+    skyline.rect(x + 1, 35 - h, 3, 2, shine)
+    lights.rect(x, 39 - h, 1, 2, shine)
+  }
+  for (const x of [245, 294]) {
+    for (let i = 0; i < 33; i++) {
+      const w = Math.floor(i * 0.17)
+      for (const dir of [-1, 1]) {
+        wire.dot(x + w * dir, 11 + i, near)
+        if (i > 6) wire.dot(x + dir * Math.cos(i * 0.38) * w, 11 + i, near)
+      }
+    }
+    for (let j = 0; j < 3; j++) {
+      const y = 15 + 6 * j,
+        w = 5 + j * 2
+      wire.rect(x - w, y, w * 2 + 1, 1, near)
+      wire.rect(x - w + 2, y - 1, w * 2 - 3, 1, near)
+      for (let k = -24; k < 25; k++) {
+        const t = Math.abs(k)
+        wire.dot(x + k, y + Math.sin((t * Math.PI) / 49) * 5, mid)
+      }
+    }
+    lights.dot(x, 10, shine)
+  }
+  const bridge = layer()
+  bridge.rect(0, 42, 320, 3, black)
+  bridge.rect(0, 42, 320, 1, glass)
+  for (let x = 1; x < 320; x += 24) {
+    bridge.rect(x, 43, 7, 3, black)
+    bridge.rect(x + 1, 46, 5, 7, black)
+    bridge.rect(x, 52, 7, 2, black)
+    bridge.rect(x + 2, 35, 1, 7, black)
+    bridge.rect(x + 2, 35, 3, 1, black)
+    bridge.dot(x + 4, 36, shine)
+    bridge.rect(x + 6, 45, 2, 2, black)
+    bridge.rect(x - 1, 45, 2, 2, black)
+  }
+  const train = layer(),
+    windows = layer()
+  for (let i = 0; i < 5; i++) {
+    const x = i * 24
+    train.rect(x, 34, 23, 7, black)
+    train.rect(x + 1, 33, 21, 1, glass)
+    train.rect(x, 39, 23, 1, sky[2])
+    train.rect(x + 1, 41, 21, 1, black)
+    for (let j = 2; j < 21; j += 3)
+      windows.rect(x + j, 35, 2, 2, (i + j) % 4 === 0 ? glass : shine)
+    train.rect(x + 10, 32, 5, 1, black)
+  }
+  train.rect(120, 33, 13, 8, black)
+  train.rect(133, 35, 2, 6, black)
+  train.rect(121, 41, 11, 1, black)
+  windows.rect(129, 34, 3, 2, glass)
+  windows.rect(120, 38, 15, 1, shine)
+  windows.rect(134, 37, 2, 1, '#fff')
+  const shimmer = [layer(), layer(), layer()]
+  for (let i = 0; i < 235; i++) {
+    const x = random(i + 710) * 320,
+      y = 49 + random(i + 1000) * 16
+    const bright = Math.abs(x - 174) < (y - 46) * 0.85
+    shimmer[i % 3].rect(
+      x,
+      y,
+      Math.floor(random(i + 75) * 8) + 1,
+      1,
+      bright ? shine : random(i + 32) > 0.75 ? glass : sky[2],
+    )
+  }
+  const twinkle = (parts) =>
+    parts
+      .map(
+        (l, i) =>
+          '<g class="glint" style="animation-delay:-' +
+          4 * i +
+          's">' +
+          l.draw() +
+          '</g>',
+      )
+      .join('')
+  const loco =
+    train.draw() +
+    windows.draw() +
+    '<path d="M136 37L149 35V40L136 38Z" fill="' +
+    shine +
+    '" opacity=".35"/>'
+  const disc = ellipse(174, 22, 11, dark ? '#c2f6ff' : '#fff9cc')
+  return (
+    `<defs>
+ <clipPath id="land"><rect x="2" y="2" width="1276" height="606" rx="17"/></clipPath>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${bg}" stop-opacity="0"/><stop offset=".35" stop-color="${sky[1]}"/><stop offset=".76" stop-color="${sky[2]}"/><stop offset="1" stop-color="${sky[3]}"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="${mid}"/><stop offset="1" stop-color="${black}"/></linearGradient>
+ </defs>
+ <style>
+ .rail{transform:translateX(90px)}
+ @keyframes rail{from{transform:translateX(-155px)}to{transform:translateX(330px)}}
+ @keyframes glint{0%,100%{opacity:.28}45%{opacity:.96}70%{opacity:.46}}
+ @media(prefers-reduced-motion:no-preference){
+ .rail{animation:rail 14s linear -7s infinite}
+ .glint{animation:glint 12s ease-in-out infinite}
+ }
+ </style>
+ <g clip-path="url(#land)"><g transform="translate(0 350) scale(4)" shape-rendering="crispEdges">
+ <rect width="320" height="48" fill="url(#sky)"/>
+ ${twinkle(stars)}
+ ${ellipse(174, 22, 14, sky[2] + '44')}${disc}
+ ${hills[0].draw()}${hills[1].draw()}${wire.draw()}${skyline.draw()}${lights.draw()}
+ <rect y="48" width="320" height="18" fill="url(#water)"/>
+ <g opacity=".23" transform="translate(0 80) scale(1 -.65)"><g class="rail">${loco}</g></g>
+ ${twinkle(shimmer)}${bridge.draw()}
+ <g class="rail">${loco}</g>
+ </g></g>` + txt(80, 393, location, 22, dark ? '#9beeff' : '#064bcd')
+  )
+}

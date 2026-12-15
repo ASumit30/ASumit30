@@ -12,9 +12,7 @@ async function html() {
     )) {
       const b = await readFile('profile/cards/' + id + '-' + mode + '.svg')
       const still = Buffer.from(
-        b
-          .toString()
-          .replace('</style>', '.a,.orbit,.sync{animation:none!important}</style>'),
+        b.toString().replace('</style>', '*{animation:none!important}</style>'),
       ).toString('base64')
       const tag = link ? 'a' : 'span'
       page = page.replace(

@@ -1,3 +1,6 @@
+import { weave, player } from './motifs.mjs'
+import { river } from './river.mjs'
+import { record } from './record.mjs'
 import { artwork } from './scenes.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -153,18 +156,10 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     return `<text x="${x}" y="${y}" font-size="${Math.min(size, max / (String(s).length * 0.61)).toFixed(2)}" fill="${color}" text-anchor="${anchor}">${esc(s)}</text>`
   }
   const title = (s, sample = false, w = 1280) =>
-    many(3, (i) =>
-      box(
-        32 + i * 9,
-        39 - [8, 16, 11][i],
-        6,
-        [16, 32, 22][i],
-        q[i + 2],
-        1,
-        anim(i * 130, 'beat'),
-      ),
-    ) +
-    txt(73, 49, s, 27) +
+    '<g transform="translate(20 18)">' +
+    weave(q, 16) +
+    '</g>' +
+    txt(94, 50, s, 29) +
     (sample && data.sample
       ? txt(w - 30, 47, 'Sample data', 18, blue, 'end')
       : '')
@@ -226,7 +221,11 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       ? '<g transform="translate(814 ' +
           (y * 5 - 5) +
           ')">' +
-          group(y * 14, row, 'scan') +
+          ('<g opacity="' +
+            Math.min(1, Math.max(0, (85 - y) / 14)) +
+            '">' +
+            group(y * 14, row, 'scan') +
+            '</g>') +
           '</g>'
       : ''
   })
@@ -342,7 +341,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
   await save(
     'header',
     1280,
-    420,
+    610,
     grid +
       instruments +
       ring +
@@ -355,9 +354,9 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       txt(721, 54, '@' + cfg.username, 22, blue, 'end') +
       letters +
       txt(50, 304, cfg.role, 29, ink, 'start', 733) +
-      txt(50, 347, cfg.tagline, 22, muted, 'start', 750) +
-      sq(52, 379, 12, blue, 90, 'pulse') +
-      txt(78, 392, cfg.location, 20, blue),
+      txt(50, 347, cfg.tagline, 25, muted, 'start', 750) +
+      river(dark, bg, txt, cfg.location) +
+      sq(52, 379, 12, blue, 90, 'pulse'),
     [
       name,
       cfg.fullName,
@@ -365,6 +364,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       cfg.role,
       cfg.tagline,
       cfg.location,
+      cfg.scene,
     ].join(' · '),
   )
   await save(
@@ -372,20 +372,9 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     1280,
     82,
     title('Selected projects') +
-      many(60, (i) => {
-        const h =
-          2 +
-          Math.floor(13 * Math.sin(i * 0.29) ** 2 * Math.sin(i * 0.075) ** 2)
-        return box(
-          826 + i * 7,
-          40 - h,
-          4,
-          2 * h,
-          q[2 + (i % 3)],
-          1,
-          anim(i * 45, 'beat'),
-        )
-      }),
+      '<g transform="translate(600 18)">' +
+      weave(q, 160) +
+      '</g>',
     'Selected projects',
   )
   for (const [i, p] of cfg.projects.entries()) {
@@ -395,22 +384,22 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
         const w = 24 + s.length * 11
         const chip = group(
           420 + j * 110,
-          box(x, 306, w, 34, q[0], 6) + txt(x + 12, 329, s, 17, blue),
+          box(x, 306, w, 34, q[0], 6) + txt(x + 12, 329, s, 18, blue),
           'rise',
         )
         x += w + 10
         return chip
       })
       .join('')
-    const desc = wrap(p.description, 42)
+    const desc = wrap(p.description, 36)
     await save(
       'project-' + (i + 1),
       630,
       366,
       artwork(p.art, dark, group, anim) +
-        txt(30, 199, p.title || p.name, 31, ink, 'start', 512) +
+        txt(30, 199, p.title || p.name, 34, ink, 'start', 512) +
         arrow(577, 177) +
-        desc.map((s, j) => txt(30, 240 + 29 * j, s, 22, muted)).join('') +
+        desc.map((s, j) => txt(30, 240 + 31 * j, s, 25, muted)).join('') +
         tags +
         sq(578 - 12 * p.language.length, 316, 13, q[3], 620) +
         txt(600, 331, p.language, 20, ink, 'end'),
@@ -419,15 +408,32 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       49,
     )
   }
+  const link = cfg.demo
+  await save(
+    'demo',
+    1280,
+    130,
+    player({ txt, box, q, blue, ink, muted, anim, arrow, link }),
+    link.name + ' · ' + link.tagline + ' · ' + link.label,
+    link.url,
+  )
   const log = cfg.about
     .map(([date, msg], i) => {
       const y = 108 + i * 55
       const hash = createHash('sha1').update(msg).digest('hex').slice(0, 7)
       return group(
         i * 220,
-        sq(47, y - 15, 18, i ? q[2] : blue) +
-          txt(92, y, hash, 21, blue) +
-          txt(213, y, msg, 23, i === 2 ? blue : ink, 'start', i ? 835 : 625) +
+        sq(i === 2 || i === 3 ? 63 : 39, y - 15, 18, i ? q[2] : blue) +
+          txt(102, y, hash, 20, blue) +
+          txt(
+            213,
+            y,
+            msg,
+            24,
+            msg.startsWith('win:') ? blue : ink,
+            'start',
+            i ? 835 : 625,
+          ) +
           (!i ? txt(870, y, '(HEAD -> main)', 20, blue) : '') +
           txt(1240, y, date, 20, muted, 'end'),
       )
@@ -439,7 +445,16 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     150 + 55 * (cfg.about.length - 1),
     title('git log --graph') +
       txt(1242, 48, 'Personal milestones', 19, muted, 'end') +
-      box(54, 102, 4, (cfg.about.length - 1) * 55, q[2], 0, anim(0, 'draw')) +
+      box(46, 102, 4, (cfg.about.length - 1) * 55, q[2], 0, anim(0, 'draw')) +
+      (cfg.about.length >= 5
+        ? group(
+            200,
+            '<path stroke="' +
+              blue +
+              '" fill="none" stroke-width="4" d="M48 157L72 181V298L48 322"/>',
+            'draw',
+          )
+        : '') +
       log,
     cfg.about.map(([d, m]) => d + ' ' + m).join('. '),
   )
@@ -457,7 +472,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
             box(x, y, 141, 141, q[0], 12) +
               sq(x + 12, y + 12, 7, q[2 + (i % 3)], i * 110, 'pulse') +
               icon(s, x + 46, y + 26, 49) +
-              txt(x + 70.5, y + 112, s, 19, ink, 'middle', 130),
+              txt(x + 70.5, y + 112, s, 21, ink, 'middle', 132),
             'flip',
           )
         })
@@ -581,30 +596,33 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     n ? fmt(i - n + 1) + ' - ' + fmt(i) : 'No active days'
   const first = day(0).getUTCDay(),
     last = days.length - 1
+  const step = Math.min(15, 795 / Math.ceil((days.length + first) / 7))
   const graph = days
     .map(([, count, level], i) => {
       const col = Math.floor((i + first) / 7),
-        row = (i + first) % 7,
-        x = 36 + col * 16,
-        y = 116 + row * 16
+        row = (i + first) % 7
+      const x = 441 + col * step,
+        y = 125 + row * step
       const j = i - end + longest - 1
+      const month =
+        day(i).getUTCDate() === 1 && col < 52
+          ? txt(x, 108, fmt(i).split(' ')[1], 17, muted)
+          : ''
       return (
-        (day(i).getUTCDate() === 1 && col < 52
-          ? txt(x, 97, fmt(i).split(' ')[1], 16, muted)
-          : '') +
-        sq(x, y, 13, q[level] ?? q[0], col * 19 + row * 34) +
+        month +
+        sq(x, y, step - 2.7, q[level] ?? q[0], col * 18 + row * 29) +
         (j >= 0 && j < longest
           ? box(
               x,
               y,
-              13,
-              13,
+              step - 2.7,
+              step - 2.7,
               blue,
-              3,
+              2,
               'stroke="' +
                 ink +
                 '" stroke-width="1.5" ' +
-                anim((2200 * j) / longest, 'highlight'),
+                anim((2100 * j) / longest, 'highlight'),
             )
           : '')
       )
@@ -615,26 +633,40 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     ['Current streak', current, range(last, current)],
     ['Longest streak', longest, range(end, longest)],
   ]
+  const disc = record(days, first, dark, cfg.artist, txt)
   await save(
     'streak',
     1280,
-    310,
-    title('Contribution calendar', true, 890) +
+    434,
+    disc +
+      txt(196, 406, 'One ring per weekday', 18, muted, 'middle') +
+      txt(440, 55, 'My year on vinyl', 32) +
+      txt(
+        1240,
+        54,
+        data.sample ? 'Sample data' : 'GitHub contributions',
+        20,
+        blue,
+        'end',
+      ) +
       graph +
-      txt(36, 272, 'Less', 17, muted) +
-      many(5, (i) => sq(92 + 17 * i, 259, 14, q[i], i * 70)) +
-      txt(190, 272, 'More', 17, muted) +
-      txt(884, 272, 'Outlined squares mark the longest run', 17, muted, 'end') +
-      box(910, 28, 2, 254, line) +
+      txt(441, 263, 'Less', 16, muted) +
+      many(5, (i) => sq(491 + 17 * i, 250, 13, q[i])) +
+      txt(586, 263, 'More', 16, muted) +
+      txt(1235, 263, 'Outline = longest streak', 16, muted, 'end') +
       metricsList
-        .map(
-          ([key, n, d], i) =>
-            txt(940, 61 + i * 89, key, 20) +
-            txt(1248, 61 + i * 89, n + (i ? 'd' : ''), 26, blue, 'end') +
-            txt(940, 91 + i * 89, d, 18, muted),
-        )
+        .map(([key, n, d], i) => {
+          const x = 442 + i * 274
+          return (
+            txt(x, 317, key, 21, muted) +
+            txt(x, 363, n + (i ? 'd' : ''), 39, blue) +
+            txt(x, 399, d, 17, ink, 'start', 247)
+          )
+        })
         .join(''),
-    label + metricsList.map((row) => row.join(' ')).join('. '),
+    label +
+      'My year on vinyl. Each ring shows one weekday. ' +
+      metricsList.map((row) => row.join(' ')).join('. '),
   )
   for (const [key, url] of Object.entries(cfg.links)) {
     await save(
@@ -652,8 +684,11 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
   await save(
     'footer',
     1280,
-    100,
-    group(0, txt(33, 58, '$ git push origin main', 22), 'rise') +
+    140,
+    '<g transform="translate(32 84)">' +
+      weave(q, 304) +
+      '</g>' +
+      group(0, txt(33, 58, '$ git push origin main', 22), 'rise') +
       many(
         30,
         (i) =>
@@ -673,7 +708,7 @@ const lines = cards.map(({ id, percent, alt, url }) => {
   const picture = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}dark.svg"><img src="${prefix}light.svg" width="${percent}%" alt="${esc(alt)}"></picture>`
   return url ? `<a href="${esc(url)}">${picture}</a>` : picture
 })
-const layout = [1, 1, 2, 2, 1, 1, 2, 1, 4, 1]
+const layout = [1, 1, 2, 2, 1, 1, 1, 2, 1, 4, 1]
 const readme = layout
   .map((n) => '<p align="center">\n' + lines.splice(0, n).join('\n') + '\n</p>')
   .join('\n\n')
