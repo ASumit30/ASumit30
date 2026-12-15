@@ -430,8 +430,14 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     link.url,
   )
   const latest = data.latest
-  const shorten = (value, limit) => value.length > limit ? value.slice(0,limit - 3) + '...' : value
-  const headline = latest ? shorten(latest.repo, 26) + ' / ' + shorten(latest.title, 67) : ''
+  const shorten = (value, limit) => {
+    if (value.length <= limit) return value
+    const cut = value.slice(0, limit - 3)
+    const space = cut.lastIndexOf(' ')
+    return (space > limit / 2 ? cut.slice(0, space) : cut) + '...'
+  }
+  const repoLabel = latest ? shorten(latest.repo, 26) + ' / ' : ''
+  const headline = latest ? repoLabel + shorten(latest.title, 88 - repoLabel.length) : ''
   const recent = latest ? box(24, 69, 1232, 54, q[0], 9) +
     txt(42,104,'Latest',21,blue) + txt(144,104,latest.sha.slice(0,7),20,blue) +
     txt(256,104,headline,21,ink,'start',970) : ''
@@ -476,7 +482,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
           )
         : '') +
       log + '</g>',
-    (latest ? 'Latest commit · ' + headline + '. ' : '') +
+    (latest ? 'Latest commit · ' + headline + ' · ' : '') +
       cfg.about.map(([d, m]) => d + ' ' + m).join('. '),
     latest ? 'https://github.com/' + cfg.username + '/' + latest.repo + '/commit/' + latest.sha : '',
   )
