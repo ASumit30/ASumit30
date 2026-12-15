@@ -35,16 +35,16 @@ export function skyDetails({stage, event, sky}) {
       <path d="M222 12l-9 9h5l-8 10 15-12h-6l6-7z"/>
       <path opacity=".25" d="M213 20l-6 1-5 5 7-4 7-1z"/></g>`
   } else if (stage === 'sunrise' || stage === 'sunset') {
-    art += `<g transform="translate(0 18)"><g class="flock" fill="none" stroke="#11295d" stroke-width=".85">
+    art += `<g transform="translate(0 20)"><g class="flock" fill="none" stroke="#11295d" stroke-width=".85">
       ${repeat(5, i => `<g transform="translate(${24-i*5} ${[0,-2,2,-3,4][i]})">
       <path class="wing" style="animation-delay:-${i*.15}s" d="M-2 -1L0 0L2 -1"/></g>`)}</g></g>`
   } else if (night && !['Fog','Rain','Showers','Drizzle'].includes(sky)) {
     art += `<g transform="translate(48 19)"><g class="satellite" opacity="0">
       <path fill="#8adfff" d="M-3 0h2v1h-2zM1 0h2v1H1z"/>
       <path fill="white" d="M-1 -1h2v2h-2z"/></g></g>
-      <g transform="translate(147 11)"><g class="meteor" opacity="0">
+      <g transform="translate(147 14)"><g class="meteor" opacity="0">
       <path fill="#83dbff" d="M0 0l16 -4 -15 6z"/><circle r="1.2" fill="#fff"/></g></g>
-      <g transform="translate(67 12)"><g class="golden" opacity="0">
+      <g transform="translate(70 16)"><g class="golden" opacity="0">
       <path d="M0 0l-19 -5 18 7zM-3 0h6v1h-6zM0 -3h1v7H0z" fill="#ffbf39"/>
       <circle r="1.5" fill="#fffad9"/></g></g>`
   }

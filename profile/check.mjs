@@ -122,7 +122,7 @@ console.log('Daylight, weather fallback and calendar checks passed.')
 const { metReading } = await import('./local.mjs')
 const { river } = await import('./river.mjs')
 const { skyDetails, fireflies, currentOnWires } = await import('./effects.mjs')
-const { activity, semester, circuit } = await import('./activity.mjs')
+const { activity, semester, circuit, projectLine } = await import('./activity.mjs')
 const { currentProject, documentedVersion, projectDetails } = await import('./latest.mjs')
 
 const metHour = [{time:'2026-12-15T18:00:00Z',data:{
@@ -185,6 +185,7 @@ assert.equal(documentedVersion('compare `v4.0`'),undefined)
 const details = await projectDetails('a',[{
   nameWithOwner:'a/test',stargazerCount:2,forkCount:1,latestRelease:{publishedAt:'2026-12-14',tagName:'v2.0'},
 }],[{name:'test'}],new Map())
+assert.equal(projectLine(details.test, {txt:()=>''}).alt,'2 stars · 1 fork · Release v2.0')
 assert.equal(details.test.release,'v2.0')
 const example = {username:'user',projects:[{name:'user'},{name:'app'}]}
 const history = {user:{authored:'2026-12-15'},app:{authored:'2026-12-09'}}

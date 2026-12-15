@@ -1,6 +1,7 @@
 import { streaks } from './metrics.mjs'
 
 const goals = [100, 500, 1000]
+const countLabel = (n, noun) => n + ' ' + noun + (n === 1 ? '' : 's')
 export function activity(days) {
   const {total,current} = streaks(days)
   const today = days.at(-1)?.[1] ?? 0
@@ -27,9 +28,9 @@ export function projectLine(info, {txt,blue,ink,muted,line}) {
   if (!info) return {body:'',alt:''}
   const date = info.pushed && new Date(info.pushed).toLocaleDateString('en-GB',
     {timeZone:'Asia/Kolkata',month:'short',day:'numeric',year:'2-digit'})
-  const version = info.release ? 'Release ' + info.release : info.version ? 'Version ' + info.version : ''
+  const version = info.release ? 'Release ' + info.release : info.version ? 'Version ' + info.version.replace(/^v/,'') : ''
   const updated = date ? 'Updated ' + date : ''
-  const alt = [info.stars+' stars', info.forks+' forks',version,updated].filter(Boolean).join(' · ')
+  const alt = [countLabel(info.stars,'star'), countLabel(info.forks,'fork'),version,updated].filter(Boolean).join(' · ')
   const tag = version.length > 16 ? version.slice(0,13)+'...' : version
   const body = `<path stroke="${line}" d="M30 359H600" stroke-width="2"/>
     <g fill="none" stroke="${blue}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
@@ -44,7 +45,7 @@ export function projectLine(info, {txt,blue,ink,muted,line}) {
 export function circuit(state, {txt,blue,ink,muted,line,bg,q,dark}) {
   const {total,recent,crossed,best,fresh,power} = state
   const gold = dark ? '#ffd177' : '#945200'
-  const sum = streaks(recent).total
+  const count = countLabel(streaks(recent).total,'contribution')
   const headline = best ? 'New best streak' : fresh ? 'New streak' : ''
   const style = `<style>
     @keyframes conduct{to{stroke-dashoffset:-112}}
@@ -59,7 +60,7 @@ export function circuit(state, {txt,blue,ink,muted,line,bg,q,dark}) {
     const y = i%2 ? 13 : -13
     const c = n ? q[Math.min(4,1+level)] : q[1]
     return `<g transform="translate(${288+i*41} 490)">
-      <title>${day} · ${n} contributions</title>
+      <title>${day} · ${countLabel(n,'contribution')}</title>
       <path stroke="${c}" stroke-width="3" fill="none" d="M-14 0l8 ${y}h11"/>
       <circle cx="6" cy="${y}" r="8" stroke="${c}" stroke-width="3" fill="${bg}"/>
       ${n ? `<circle cx="6" cy="${y}" r="4" fill="${blue}"/>` : ''}</g>`
@@ -71,17 +72,15 @@ export function circuit(state, {txt,blue,ink,muted,line,bg,q,dark}) {
     const achieved = total>=n, hit = crossed.includes(n)
     const color = achieved ? gold : muted
     return `<g transform="translate(${x} 500)">
-      ${hit ? `<circle class="beacon" r="13" fill="none" opacity="0" stroke="${gold}" stroke-width="3"/>` : ''}
-      <circle r="11" stroke="${color}" fill="${achieved ? gold : bg}" stroke-width="2.5"/>
-      ${achieved ? `<path d="M-6 0l4 4 8-8" stroke="${bg}" stroke-width="3" fill="none"/>` : ''}
-    </g>` + txt(x+21,507,n===1000?'1k':n,20,color)
+      ${hit ? `<circle class="beacon" r="13" fill="none" opacity="0" stroke="${gold}" stroke-width="3"/>` : ''}<circle r="11" stroke="${color}" fill="${achieved ? gold : bg}" stroke-width="2.5"/>
+      ${achieved ? `<path d="M-6 0l4 4 8-8" stroke="${bg}" stroke-width="3" fill="none"/>` : ''}</g>` + txt(x+21,507,n===1000?'1k':n,20,color)
   }).join('')
-  const celebration = headline ? `<g transform="translate(706 351)" fill="${gold}">
+  const celebration = headline ? `<g transform="translate(842 351)" fill="${gold}">
     <path class="ignite" opacity="0" d="M0 -15L4 -4L15 0L4 4L0 15L-4 4L-15 0L-4 -4ZM15 -16h5v5h-5zM-17 11h5v5h-5z"/></g>` : ''
   const title = crossed.length ? crossed.at(-1)+' contributions reached!' : 'Yearly milestones'
-  const alt = ['14-day circuit · '+sum+' contributions', headline,
+  const alt = ['14-day circuit · '+count, headline,
     'Yearly milestones · '+goals.map(n => n+(total>=n?' reached':' pending')).join(', ')].filter(Boolean).join('. ')
   return {alt, body:style + celebration + `<path d="M34 434H1246M891 457V521" stroke="${line}" stroke-width="2"/>` +
-    txt(35,480,'14-day circuit',23,ink) + txt(35,514,sum+' contributions',19,muted,'start',215) +
+    txt(35,480,'14-day circuit',23,ink) + txt(35,514,count,19,muted,'start',215) +
     track + txt(934,472,title,21,crossed.length ? gold : ink,'start',310) + targets}
 }
