@@ -49,7 +49,7 @@ const result = {
   commits: c.totalCommitContributions,
   prs: c.totalPullRequestContributions,
   issues: c.totalIssueContributions,
-  stars: 0,
+  skyRepos: [],
   repos: 0,
   languages: {},
   days: c.contributionCalendar.weeks.flatMap((w) =>
@@ -69,7 +69,7 @@ do {
     `query($login:String!,$after:String){
     user(login:$login){repositories(first:50,after:$after,privacy:PUBLIC,ownerAffiliations:[OWNER]){
       pageInfo{hasNextPage endCursor}
-      nodes{id nameWithOwner pushedAt isFork stargazerCount forkCount
+      nodes{id nameWithOwner pushedAt isFork
         latestRelease { tagName publishedAt isDraft isPrerelease }
         languages(first:100){pageInfo{hasNextPage endCursor} edges{size node{name}}}}
     }}}`,
@@ -77,7 +77,7 @@ do {
   )
   for (const repo of r.nodes) {
     result.repos++
-    result.stars += repo.stargazerCount
+    result.skyRepos.push({name:repo.nameWithOwner.split('/')[1], pushedAt:repo.pushedAt})
     if (repo.isFork) continue
     publicRepos.push(repo)
     let page = repo.languages
@@ -100,6 +100,7 @@ do {
 } while (after)
 const activity = await latestCommit(login, publicRepos, config.projects)
 result.latest = activity.latest
+result.history = activity.history
 result.projects = await projectDetails(login, publicRepos, config.projects, activity.updates)
 result.weather = await forecast().catch(e => { console.warn("Weather unavailable",e.message) })
 await mkdir('profile/data', { recursive: true })

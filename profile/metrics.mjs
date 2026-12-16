@@ -24,7 +24,7 @@ export async function metrics(login) {
     commits: 624,
     prs: 38,
     issues: 12,
-    stars: 47,
+    skyRepos: Array.from({length:16},(_,i) => ({name:'sample-'+i})),
     repos: 16,
     followers: 32,
     languages: { JavaScript: 39, Python: 25, Dart: 19, HTML: 11, CSS: 6 },

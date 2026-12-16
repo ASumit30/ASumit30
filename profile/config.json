@@ -9,18 +9,6 @@
     "file": "portrait.png",
     "crop": [0, 0, 88, 88]
   },
-  "about": [
-    ["Dec 2026", "feat: launch Audexify at audexify.in"],
-    ["Dec 2026", "learn: practice data structures and algorithms"],
-    ["Dec 2026", "ship: build a substation audit dashboard"],
-    ["Nov 2026", "serve: attend the NSS state camp"],
-    ["Oct 2026", "win: 1st solo at VSSUT ILLUMINATE with Nav2School"],
-    ["Oct 2026", "learn: complete the ILLUMINATE entrepreneurship bootcamp"],
-    ["Sep 2026", "finalist: reach the RE:GEN Top 12 with SAWiS"],
-    ["Aug 2026", "start: study electrical and electronics engineering at VSSUT"],
-    ["May 2026", "docs: share how Nav2School tracks school vans"],
-    ["Aug 2022", "init: join GitHub as ASumit30"]
-  ],
   "stack": [
     "Python",
     "C",
@@ -86,7 +74,7 @@
   },
   "tagline": "I study circuits, ship code and make music.",
   "artist": "ASUMIT",
-  "scene": "A train crosses the Mahanadi in pixel art.",
+  "scene": "A train passes Sambalpur station and a paper boat floats on the Mahanadi.",
   "demo": {
     "name": "Try Audexify",
     "tagline": "Your music, decoded.",

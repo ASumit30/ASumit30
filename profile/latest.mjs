@@ -1,14 +1,14 @@
 // Query only owned public, non-fork repositories already returned for stats.
-export async function latestCommit(login, repos, projects) {
+export async function latestCommit(login, repos, projects, request = fetch) {
+  const byRepo = new Map()
   let best
-  const updates = new Map()
   for (const repo of repos.sort((a,b)=>Date.parse(b.pushedAt)-Date.parse(a.pushedAt))) {
     const name = repo.nameWithOwner.split('/')[1]
     if (best && Date.parse(repo.pushedAt) < Date.parse(best.date) &&
         !projects.some(p => p.name === name)) continue
     const url = 'https://api.github.com/repos/'+repo.nameWithOwner+'/commits?author='+encodeURIComponent(login)+'&per_page=5'
     try {
-      const res = await fetch(url,{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN},
+      const res = await request(url,{headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN},
         signal:AbortSignal.timeout(10000)})
       if (!res.ok) continue
       for (const item of await res.json()) {
@@ -16,14 +16,16 @@ export async function latestCommit(login, repos, projects) {
         const date = item.commit.committer.date
         if (!title || /^Refresh profile (cards|banner)$/i.test(title) ||
             !/^[a-f0-9]{40}$/.test(item.sha) || !Number.isFinite(Date.parse(date))) continue
-        if (!updates.has(name) || Date.parse(date)>Date.parse(updates.get(name)))
-          updates.set(name,date)
-        if (!best || Date.parse(date)>Date.parse(best.date))
-          best = {repo:name,sha:item.sha,date,title}
+        const entry = {repo:name,sha:item.sha,date,title}
+        if (!byRepo.has(name) || Date.parse(date)>Date.parse(byRepo.get(name).date))
+          byRepo.set(name, entry)
+        if (!best || Date.parse(date)>Date.parse(best.date)) best = entry
       }
     } catch { console.warn('Latest commit unavailable for',repo.nameWithOwner) }
   }
-  return {latest:best,updates}
+  const history = [...byRepo.values()].sort((a,b) => Date.parse(b.date) - Date.parse(a.date))
+  const updates = new Map(history.map(item => [item.repo,item.date]))
+  return {latest:history[0],updates,history:history.slice(0,6)}
 }
 
 // Only explicitly opted-in projects use a documented version as a fallback.
@@ -38,7 +40,6 @@ export async function projectDetails(login, repos, projects, updates) {
     const repo = repos.find(r => r.nameWithOwner === login + '/' + name)
     if (!repo) continue
     const item = details[name] = {
-      stars:repo.stargazerCount, forks:repo.forkCount,
       pushed:repo.pushedAt, authored:updates.get(name),
     }
     const rel = repo.latestRelease

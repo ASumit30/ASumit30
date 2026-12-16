@@ -112,3 +112,40 @@ export function eyelids(y, palette) {
     }).join('')
   }).join('')
 }
+
+// Small pixel edits, aligned with the original portrait and rendered inside
+// the same scan rows as the eyes. The expression follows the active-day run.
+export function expressionFor(current) {
+  return current >= 3 ? 'smile' : current > 0 ? 'focused' : 'rest'
+}
+
+const brows = {
+  focused: [
+    '661123345555555554444433322330',
+    '310000012344444444333210000142',
+    '334432100001222233210001122243',
+    '666655543100012120001223332213',
+  ],
+  smile: [
+    '752100000123555554444432223330',
+    '411222222012344444210000012342',
+    '334344333211222233021221100243',
+    '666655555543211121122222210013',
+  ],
+}
+const smile = [
+  '4332234776631011012333333',
+  '4353456665454110000332122',
+  '4235444454433333210122222',
+  '3451022223322222221110122',
+  '4542100011111111110011222',
+  '4534322344555443322112122',
+  '4433556677776655443321122',
+  '3334555432100012222222122',
+  '3234543322100000012222222',
+]
+export function portraitTone(expression, x, y, base) {
+  const row = brows[expression]?.[y-26] ?? (expression==='smile' ? smile[y-45] : null)
+  const tone = row?.[x-32]
+  return tone == null ? base : Number(tone)
+}

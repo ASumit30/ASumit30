@@ -80,28 +80,30 @@ export function sceneAt(now, weather) {
   const credit = valid && weather.source ? 'Weather adapted from ' +
     (weather.source === 'MET Norway' ? 'MET Norway' : 'Open-Meteo') +
     ', CC BY 4.0 https://creativecommons.org/licenses/by/4.0/' : ''
-  return {day, stage, season, event, sky, wind, lit, train, credit,
+  return {day, stage, midnight: minutes < 60, season, event, sky, wind, lit, train, credit,
     reading: valid ? Math.round(weather.temp)+'°C · '+sky : ''}
 }
 
 // Work in the river's existing 320-column pixel coordinates.
-export function scenery({stage, season, event, sky, wind}) {
+export function scenery({stage, season, event, sky, wind, midnight}) {
   const night = stage === 'night'
   const rain = ['Storm','Showers','Rain','Drizzle'].includes(sky)
   const cloud = rain || sky === 'Cloudy'
   const fog = sky === 'Fog'
-  const colors = night ? ['#0c2562','#345ac6','#69d4ff'] :
+  const colors = midnight ? ['#12154c','#452c99','#bc91ff'] :
+    night ? ['#0c2562','#345ac6','#69d4ff'] :
+    sky === 'Storm' ? ['#1c396c','#4f7096','#9cc7e5'] :
     stage === 'sunrise' ? ['#5279ca','#f5a49a','#ffe39c'] :
     stage === 'sunset' ? ['#493e98','#f57972','#ffc767'] :
     ['#529bea','#73caff','#ddf7ff']
-  const height = stage === 'day' ? 17 : 27
-  const sun = `<g class="sun" transform="translate(174 ${height})"><circle r="14" fill="#fff5c1" opacity=".25"/><circle r="10" fill="#fff6c5"/></g>`
+  const height = stage === 'day' ? 20 : 33
+  const sun = `<g class="sun" opacity="${rain ? .16 : fog ? .43 : 1}" transform="translate(174 ${height})"><circle r="14" fill="#fff5c1" opacity=".25"/><circle r="10" fill="#fff6c5"/></g>`
   const clouds = Array.from({length:cloud ? 8 : 3},(_,i)=>
-    `<path transform="translate(${(i*93+22)%300} ${19+(i*7)%11})" fill="${cloud?'#8daed9':'#ffffff'}" d="M0 0h6v-3h6v-2h8v2h4v3h7v2H0Z"/>`).join('')
+    `<path transform="translate(${(i*93+22)%300} ${24+(i*7)%14})" fill="${cloud?'#8daed9':'#ffffff'}" d="M0 0h6v-3h6v-2h8v2h4v3h7v2H0Z"/>`).join('')
   const mist = fog || season === 'winter'
-    ? `<path fill="#c8edff" opacity="${fog ? .38 : .1}" d="M0 23h140v2H0zM106 30h214v3H106zM0 36h320v2H0z"/>` : ''
+    ? `<path fill="#c8edff" opacity="${fog ? .38 : .1}" d="M0 32h140v2H0zM106 40h214v3H106zM0 46h320v2H0z"/>` : ''
   const drops = rain ? Array.from({length:sky==='Drizzle'?40:100},(_,i)=>
-    `M${(i*67)%329} ${(i*41)%58}l-1 3`).join('') : ''
+    `M${(i*67)%329} ${(i*41)%92}l-1 3`).join('') : ''
   const showers = rain ? `<path class="rain" d="${drops}" stroke="#b6eaff" opacity=".52"/>` : ''
   const tricolor = ['Utkal Divas','Independence Day','Republic Day'].includes(event)
   const palette = tricolor ? ['#ff9933','#ffffff','#36d690'] :

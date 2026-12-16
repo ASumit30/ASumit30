@@ -81,6 +81,20 @@ for (const theme of ['light', 'dark']) {
   const vinyl = await readFile('profile/cards/streak-' + theme + '.svg', 'utf8')
   assert.match(vinyl, /class="vinyl"/)
   assert.equal(header.includes('Sample data'), false)
+  assert.match(header,/class="boat"/)
+  assert.match(header,/class="station"/)
+  assert.match(header,/class="house"/)
+  assert.match(vinyl,/Constellation/)
+  assert.doesNotMatch(vinyl,/Yearly milestones|contributions reached/)
+  const log = await readFile('profile/cards/about-'+theme+'.svg','utf8')
+  assert.match(log,/Latest commit per repository/)
+  assert.doesNotMatch(log,/Personal milestones|HEAD -&gt; main/)
+  const stats = await readFile('profile/cards/stats-'+theme+'.svg','utf8')
+  assert.doesNotMatch(stats,/>Stars<|current stars/i)
+  for (let i=1;i<=4;i++) {
+    const project = await readFile('profile/cards/project-'+i+'-'+theme+'.svg','utf8')
+    assert.doesNotMatch(project,/\d+ (stars?|forks?)\b/i)
+  }
 }
 
 // Reference phase times in UTC, rounded to the minute (Swiss Ephemeris).
@@ -123,7 +137,7 @@ const { metReading } = await import('./local.mjs')
 const { river } = await import('./river.mjs')
 const { skyDetails, fireflies, currentOnWires } = await import('./effects.mjs')
 const { activity, semester, circuit, projectLine } = await import('./activity.mjs')
-const { currentProject, documentedVersion, projectDetails } = await import('./latest.mjs')
+const { currentProject, documentedVersion, projectDetails, latestCommit } = await import('./latest.mjs')
 
 const metHour = [{time:'2026-12-15T18:00:00Z',data:{
   instant:{details:{wind_speed:5,air_temperature:19}},
@@ -144,7 +158,7 @@ assert.match(skyDetails(night),/class="golden"/)
 assert.match(skyDetails(night),/class="meteor"/)
 assert.match(fireflies(night),/class="firefly"/)
 assert.equal(fireflies(city('12:00')), '')
-for (const clock of ['06:00','17:15']) assert.match(skyDetails(city(clock)), /class="flock"/)
+for (const clock of ['06:00','12:00','17:15']) assert.match(skyDetails(city(clock)), /class="flock"/)
 assert.match(skyDetails(city('13:00',95)), /class="lightning"/)
 assert.doesNotMatch(skyDetails(city('13:00',63)), /class="lightning"/)
 assert.doesNotMatch(skyDetails(night), /class="burst"/)
@@ -169,12 +183,6 @@ assert.equal(semester('2027-01-04',cfg.semesterStarts),'EEE at VSSUT · Semester
 assert.equal(semester('2026-08-17',cfg.semesterStarts),'')
 const tick = counts => activity(counts.map((v,i)=>['2026-12-'+(10+i),v,v ? 2 : 0]))
 const board = a => circuit(a,{txt:()=>'',blue:'#00f',bg:'#fff',q:['#000','#111','#222','#333','#444']}).body
-for (const goal of [100,500,1000]) {
-  const hit = tick([goal-1,0,2])
-  assert.deepEqual(hit.crossed,[goal])
-  assert.match(board(hit),/class="beacon"/)
-  assert.deepEqual(tick([goal,0,2]).crossed,[])
-}
 assert.match(board(tick([0,1])), /class="ignite"/)
 assert(tick([1,1,0,1,1,1]).best)
 assert.doesNotMatch(board(tick([1,1,0])), /class="ignite"/)
@@ -183,15 +191,15 @@ assert(tick([2,2]).power < tick([15]).power)
 assert.equal(documentedVersion('# App\n\n`v3.2` · Local-first'),'v3.2')
 assert.equal(documentedVersion('compare `v4.0`'),undefined)
 const details = await projectDetails('a',[{
-  nameWithOwner:'a/test',stargazerCount:2,forkCount:1,latestRelease:{publishedAt:'2026-12-14',tagName:'v2.0'},
+  nameWithOwner:'a/test',latestRelease:{publishedAt:'2026-12-14',tagName:'v2.0'},
 }],[{name:'test'}],new Map())
-assert.equal(projectLine(details.test, {txt:()=>''}).alt,'2 stars · 1 fork · Release v2.0')
+assert.equal(projectLine(details.test, {txt:()=>''}).alt,'Release v2.0')
 assert.equal(details.test.release,'v2.0')
 const example = {username:'user',projects:[{name:'user'},{name:'app'}]}
 const history = {user:{authored:'2026-12-15'},app:{authored:'2026-12-09'}}
 assert.equal(currentProject(example,history,afterMidnight).name,'app')
 assert.equal(currentProject(example,history,afterMidnight+31*86400000),undefined)
-console.log('Weather, trains, Easter eggs, milestones, circuit and project tracking passed.')
+console.log('Weather, trains, Easter eggs, circuit and project tracking passed.')
 
 const crossing = s => river(true, '#071328',()=>'',cfg.location,eveningMoon(afterMidnight),s,.75)
 const evening = crossing(night)
@@ -199,4 +207,56 @@ assert.equal(evening.match(/class="lamp"/g)?.length,14)
 assert.match(evening,/class="signal"/)
 assert.match(evening,/class="boat"/)
 assert.doesNotMatch(crossing(city('12:00')), /class="lamp"|class="signal"/)
-assert.doesNotMatch(crossing(city('21:00',95)), /class="boat"/)
+assert.match(crossing(city('21:00',95)), /class="moored"/)
+assert.match(evening,/class="boat-drift"/)
+assert.match(evening,/animation:chimney/)
+assert.match(evening,/animation:lightsOn/)
+assert.equal(evening.match(/class="house"/g)?.length,2)
+assert.equal(skyDetails(city('12:00')).match(/class="wing"/g)?.length,5)
+assert.doesNotMatch(skyDetails(city('12:00',95)),/class="flock"/)
+for (const [time, expected] of [['23:59',false],['00:00',true],['00:59',true],['01:00',false]]) {
+  const frame = city(time)
+  assert.equal(frame.midnight,expected)
+  assert.equal(crossing(frame).includes('class="midnight"'),expected)
+}
+const {riverbank} = await import('./bank.mjs')
+const seasons = ['01','04','07','10'].map(m=>city('15:00',0,6,'2027-'+m+'-15'))
+assert.equal(new Set(seasons.map(s=>s.season)).size,4)
+assert.equal(new Set(seasons.map(s=>riverbank(s).replace(/data-season="[^"]+"/,''))).size,4)
+const {constellation} = await import('./constellation.mjs')
+for (const n of [0,1,4,13,125]) {
+  const repos = Array.from({length:n},(_,i)=>({name:'r'+i,pushedAt:'2026-12-01'}))
+  const sky = constellation(repos,'#fff','#000')
+  assert.equal(sky.match(/class="repo-star"/g)?.length??0,n)
+  assert.equal(sky, constellation(repos.reverse(),'#fff','#000'))
+  assert.doesNotMatch(sky,/undefined|NaN/)
+  assert.equal((board(activity([['2026-12-12',1,1]],repos)).match(/class="repo-star"/g)??[]).length,n)
+}
+const {portraitTone,expressionFor} = await import('./blink.mjs')
+assert.deepEqual([0,1,2,3,4].map(expressionFor),['rest','focused','focused','smile','smile'])
+assert.equal(portraitTone('rest',37,27,6),6)
+assert.notEqual(portraitTone('focused',37,27,6),6)
+assert.notEqual(portraitTone('smile',38,49,6),6)
+for (const pose of ['rest','focused','smile']) {
+  for (const y of [0,31,32,33,34,35,36,57,87]) {
+    for (let x=0;x<88;x++) assert.equal(portraitTone(pose,x,y,5),5)
+  }
+}
+console.log('Responsive river scene, midnight boundaries, expressions and constellations passed.')
+
+
+const commit = (message, day, digit) => ({
+  sha:digit.repeat(40),
+  commit:{message,committer:{date:'2026-12-'+day+'T08:00:00Z'}},
+})
+const projects = [{name:'log'},{name:'app'}]
+const sources = projects.map(({name})=>({nameWithOwner:'a/'+name,pushedAt:'2026-12-16'}))
+const commits = await latestCommit('a',sources,projects,async url => ({
+  ok:true, json:async ()=>url.includes('/log/') ?
+    [commit('Refresh profile cards',16,'a'),commit('Adjust the header',12,'b')] :
+    [commit('Older title',11,'c'),commit('Ship the site\nDetails',15,'d')],
+}))
+assert.equal(commits.latest.title,'Ship the site')
+assert.deepEqual(commits.history.map(({repo,sha})=>[repo,sha[0]]),[['app','d'],['log','b']])
+assert.equal(commits.updates.get('log'),'2026-12-12T08:00:00Z')
+console.log('GitHub history uses real commit IDs and excludes auto-refresh commits.')

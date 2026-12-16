@@ -1,3 +1,5 @@
+import { constellation } from './constellation.mjs'
+import { bankStyle, riverbank, paperBoat, lanterns } from './bank.mjs'
 import { scenery } from './local.mjs'
 import { moonArt } from './moon.mjs'
 import { skyDetails, fireflies, currentOnWires, inscription, station } from './effects.mjs'
@@ -18,24 +20,16 @@ function platformLights() {
 const beacon = `<g transform="translate(294.5 10.5)"><g class="signal" opacity="0">
   <circle r="2.6" fill="#6ffaff" opacity=".35"/><circle r="1" fill="#fff"/></g></g>`
 
-const paperBoat = `<g transform="translate(0 59)"><g class="boat">
-  <g class="bob">
-    <path stroke="#88eaff" opacity=".65" stroke-width=".6" d="M-3 0h-6m3 2h-6M1 1h-5"/>
-    <path fill="#91c9ff" opacity=".28" d="M2 1h11v1H2zm2 2h7v1H4z"/>
-    <path fill="#87c8ff" d="M0 -4l4 4h7l4-4-7 2z"/>
-    <path fill="#fff9db" d="M3 -3L8 -8l4 5-4 1z"/>
-    <path fill="#398eff" d="M8 -8v6l4-1zM0 -4l8 2-4 2z"/>
-    <path fill="#d6ffff" d="M15 -4L8 -2l3 2z"/>
-  </g></g></g>`
-
 // A fictional riverside view inspired by Sambalpur. All geometry is drawn
 // on a 320-column pixel grid. Layers animate as units, including reflections.
-export function river(dark, bg, txt, location, moon, local, power = 0) {
+export function river(dark, bg, txt, location, moon, local, power = 0, repos = []) {
   const scene = scenery(local)
   const sky = [bg, ...scene.colors]
   const [far, mid, near, black, shine, glass] = scene.night || dark
     ? ['#3459aa', '#193d8c', '#0a2150', '#04122e', '#ffce76', '#72edff']
     : ['#6bafe0', '#427bc2', '#154394', '#072759', '#fff7bb', '#8ffaff']
+  const ridge = local.midnight ? '#55449d' : far
+  const waterColor = local.midnight ? '#452887' : mid
   const random = (i) => {
     const n = Math.sin(i * 341.4 + 548.9) * 4993
     return n - Math.floor(n)
@@ -69,10 +63,10 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
   }
   // Keep the four large stars in clear sky between the lettering and hills.
   const points = [
-    [54, 15, 2],
-    [110, 15, 2],
-    [149, 15, 2],
-    [196, 11, 3],
+    [40, 21, 2],
+    [129, 18, 2],
+    [146, 29, 2],
+    [196, 15, 3],
   ]
   const sparkles = points.map(([x, y, r], i) => {
     const tint = dark ? '#7edfff' : '#236bd5'
@@ -90,8 +84,9 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
   const stars = [layer(), layer(), layer()]
   for (let i = 0; i < 95; i++) {
     const x = 3 + random(i) * 314,
-      y = 2 + random(i + 729) * 24
+      y = 2 + random(i + 729) * 32
     if ((x < 151 && y < 14) || (x > 201 && y < 20)) continue
+    if (x >= 60 && x <= 121 && y < 33) continue
     if (points.some(([px, py]) => Math.hypot(x - px, y - py) < 6)) continue
     const s = stars[i % 3],
       color = dark ? '#c9f9ff' : '#fff'
@@ -108,7 +103,7 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
         2 * Math.sin(x * 0.15) +
         random(x) * 1.5,
     )
-    hills[0].rect(x, h, 1, 49 - h, far)
+    hills[0].rect(x, h, 1, 49 - h, ridge)
     const k = Math.round(
       33 + 4 * Math.sin(x * 0.059) + Math.sin(x * 0.28) + random(x + 86) * 2,
     )
@@ -224,10 +219,10 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
   // one tile upstream so its final frame matches the first at both edges.
   const currents = [0, 1, 2].map(depth => {
     const water = layer()
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 31; i++) {
       const seed = depth * 113 + i
       const x = Math.floor(random(seed + 710) * 160)
-      const y = 49 + 5 * depth + Math.floor(random(seed + 1000) * 5)
+      const y = 61 + 9 * depth + Math.floor(random(seed + 1000) * 9)
       const w = 1 + Math.floor(random(seed + 75) * (6 + depth))
       const color = random(seed + 32) > .76 ? glass : sky[2]
       for (let left = x - 320; left < 320; left += 160) {
@@ -238,9 +233,9 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
   }).join('')
   // Broken highlights remain directly below the moon as the current passes.
   const reflection = [layer(), layer(), layer()]
-  for (let i = 0; i < 28; i++) {
-    const y = 49 + Math.floor(random(i + 420) * 15)
-    const spread = 2 + (y - 48) * .86
+  for (let i = 0; i < 42; i++) {
+    const y = 61 + Math.floor(random(i + 420) * 27)
+    const spread = 2 + (y - 60) * .62
     const x = 174 + (random(i + 300) * 2 - 1) * spread
     const w = 1 + Math.floor(random(i + 580) * 7)
     reflection[i % 3].rect(x - w / 2, y, w, 1, i % 4 ? shine : glass)
@@ -266,16 +261,14 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
 
   return (
     `<defs>
- <clipPath id="rainArea"><rect y="13" width="320" height="52"/></clipPath>
- <clipPath id="land"><rect x="2" y="2" width="1276" height="606" rx="17"/></clipPath>
+ <clipPath id="rainArea"><rect y="13" width="320" height="76"/></clipPath>
+ <clipPath id="land"><rect x="2" y="2" width="1276" height="702" rx="17"/></clipPath>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${bg}" stop-opacity="0"/><stop offset=".18" stop-color="${sky[1]}"/><stop offset=".41" stop-color="${sky[2]}"/><stop offset="1" stop-color="${sky[3]}"/></linearGradient>
- <linearGradient id="water" x2="0" y2="1"><stop stop-color="${mid}"/><stop offset="1" stop-color="${black}"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="${waterColor}"/><stop offset="1" stop-color="${black}"/></linearGradient>
  </defs>
+ ${bankStyle}
  <style>
  .rail{transform:translateX(90px)}
- .boat{transform:translateX(67px)}
- @keyframes sail{from{transform:translateX(-18px)}to{transform:translateX(335px)}}
- @keyframes bob{0%,100%{transform:rotate(-3deg)}50%{transform:translateY(-1px) rotate(3deg)}}
  @keyframes lightPass{0%,100%{opacity:1}24%{opacity:.55}31%,98%{opacity:0}}
  @keyframes morse{0%,6%,24%,30%,36%{opacity:1}3%,15%,27%,33%,39%,100%{opacity:0}}
  @keyframes rail{from{transform:translateX(-155px)}to{transform:translateX(330px)}}
@@ -284,8 +277,6 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
  @keyframes glint{0%,100%{opacity:.28}45%{opacity:.96}70%{opacity:.46}}
  @keyframes starlight{0%,100%{opacity:.55;transform:scale(.72)}34%{opacity:1;transform:scale(1.14)}65%{opacity:.8;transform:scale(.93)}}
  @media(prefers-reduced-motion:no-preference){
- .boat{animation:sail 52s linear -12.5s infinite}
- .bob{transform-origin:7px 0;animation:bob 3.4s ease-in-out infinite}
  .lamp{animation:lightPass 14s linear infinite}
  .signal{animation:morse 8s step-end infinite}
  .sparkle{transform-box:fill-box;transform-origin:center;animation:starlight 5.2s ease-in-out infinite}
@@ -299,21 +290,30 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
  </style>
  <g clip-path="url(#land)"><g transform="translate(0 350) scale(4)" shape-rendering="crispEdges">
  ${local.credit ? '<desc>' + local.credit + '</desc>' : ''}
- <rect y="10" width="320" height="38" fill="url(#sky)"/>
- <g opacity="${scene.night ? 1 : .14}">${twinkle(stars)}${sparkles}</g>
- ${scene.night ? moonArt(moon, true) : scene.sun}
- ${scene.cloudLayer}${skyDetails(local)}
- ${hills[0].draw()}${hills[1].draw()}${wire.draw()}${currentOnWires(power)}${skyline.draw()}${lights.draw()}
- <rect y="48" width="320" height="18" fill="url(#water)"/>
- <g opacity=".23" transform="translate(0 80) scale(1 -.65)"><g class="rail">${loco}</g></g>
- ${currents}
+ <rect y="10" width="320" height="50" fill="url(#sky)"/>
+ <g opacity="${scene.night ? 1 : .08}">${twinkle(stars)}${sparkles}</g>
+ <g transform="translate(0 4)">${scene.night ? moonArt(moon, true) : scene.sun}</g>
+ ${scene.cloudLayer}
+ ${scene.night ? `<g transform="translate(64 16) scale(.42 .33)">${constellation(repos,'#9cdcff','#ffffff')}</g>` : ''}
+ ${skyDetails(local)}
+ <g transform="translate(0 12)">
+   ${hills[0].draw()}${hills[1].draw()}${wire.draw()}${currentOnWires(power)}${skyline.draw()}${lights.draw()}
+ </g>
+ ${riverbank(local)}
+ <rect y="60" width="320" height="30" fill="url(#water)"/>
+ <g opacity=".24" transform="translate(0 95) scale(1 -.78)"><g class="rail">${loco}</g></g>
+ <g opacity=".68">${currents}</g>
  <g class="reflection" opacity="${(scene.night ? Math.sqrt(moon.light) : .8).toFixed(3)}">${twinkle(reflection)}</g>
- ${bridge.draw()}${station(black)}
- <g class="rail" data-engine="${variant}">${loco}</g>
- ${scene.night ? platformLights() + beacon : ''}
- ${local.sky === 'Storm' ? '' : paperBoat}
- ${scene.lights}${fireflies(local)}${scene.showers}
- </g></g>` + txt(80, 393, location, 22, dark ? '#9beeff' : '#064bcd') +
-    txt(320, 393, local.event || local.reading, 20, dark ? '#eef8ff' : '#143d76', 'start', 270)
+ <g transform="translate(0 12)">
+   ${bridge.draw()}
+   <g class="rail" data-engine="${variant}">${loco}</g>
+   ${scene.night ? platformLights() + beacon : ''}
+   ${scene.lights}${fireflies(local)}
+ </g>
+ ${station(black)}
+ ${local.midnight ? lanterns() : ''}
+ ${paperBoat(local)}${scene.showers}
+ </g></g>` + txt(80, 393, location, 23, dark ? '#9beeff' : '#064bcd') +
+    txt(346, 393, local.event || local.reading, 22, dark ? '#eef8ff' : '#143d76', 'start', 270)
   )
 }

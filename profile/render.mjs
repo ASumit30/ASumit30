@@ -1,7 +1,8 @@
+import { alphabet } from './letters.mjs'
 import { sceneAt } from './local.mjs'
 import { eveningMoon } from './moon.mjs'
 import { contact, footer } from './signoff.mjs'
-import { blinkStyle, eyelids, winkStar, glint } from './blink.mjs'
+import { blinkStyle, eyelids, winkStar, glint, expressionFor, portraitTone } from './blink.mjs'
 import { birthdayCake } from './effects.mjs'
 import { currentProject } from './latest.mjs'
 import { activity, circuit, projectLine, semester } from './activity.mjs'
@@ -10,7 +11,6 @@ import { river } from './river.mjs'
 import { record } from './record.mjs'
 import { artwork } from './scenes.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
-import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import * as icons from 'simple-icons'
 import subset from 'subset-font'
@@ -21,7 +21,7 @@ const data = await metrics(cfg.username)
 const now = Date.now()
 const moon = eveningMoon(now)
 const local = sceneAt(now, data.weather)
-const state = activity(data.days)
+const state = activity(data.days, data.skyRepos)
 const term = semester(local.day, cfg.semesterStarts)
 const active = currentProject(cfg, data.projects, now)
 const building = active ? 'Currently building · ' + (active.title || active.name) : ''
@@ -38,35 +38,6 @@ const pixels = await sharp('profile/' + file)
   .ensureAlpha()
   .raw()
   .toBuffer()
-const alphabet = {
-  A: '0e11111f111111',
-  B: '1e11111e11111e',
-  C: '0f10101010100f',
-  D: '1e11111111111e',
-  E: '1f10101e10101f',
-  F: '1f10101e101010',
-  G: '0f10101711110f',
-  H: '1111111f111111',
-  I: '1f04040404041f',
-  J: '0702020212120c',
-  K: '11121418141211',
-  L: '1010101010101f',
-  M: '111b1515111111',
-  N: '11191513111111',
-  O: '0e11111111110e',
-  P: '1e11111e101010',
-  Q: '0e11111115120d',
-  R: '1e11111e141211',
-  S: '0f10100e01011e',
-  T: '1f040404040404',
-  U: '1111111111110e',
-  V: '11111111110a04',
-  W: '1111111515150a',
-  X: '11110a040a1111',
-  Y: '11110a04040404',
-  Z: '1f01020408101f',
-  ' ': '00000000000000',
-}
 const name = cfg.name.toUpperCase()
 if (
   !/^[A-Z ]{1,8}$/.test(name) ||
@@ -221,6 +192,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
   ]
   const blink =
     file === 'portrait.png' && left === 0 && top === 0 && width === 88 && height === 88
+  const expression = blink ? expressionFor(streaks(data.days).current) : 'rest'
   const portrait = many(88, (y) => {
     const paths = tones.map(() => '')
     for (let x = 0; x < 88; x++) {
@@ -229,7 +201,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       const edge = Math.min(x, 87 - x)
       if (edge < 9 && (x * 43 + y * 17) % 11 > edge + 1) continue
       const level = Math.max(0, Math.min(7, Math.floor((pixels[i] - 11) / 30)))
-      paths[level] += 'M' + x * 5 + ' 0h4.85v4.85h-4.85Z'
+      paths[portraitTone(expression,x,y,level)] += 'M' + x * 5 + ' 0h4.85v4.85h-4.85Z'
     }
     const row = paths
       .map((d, i) => (d ? '<path fill="' + tones[i] + '" d="' + d + '"/>' : ''))
@@ -359,12 +331,12 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
   await save(
     'header',
     1280,
-    610,
+    706,
     grid +
       instruments +
       ring +
       trace +
-      '<g clip-path="url(#hero)">' +
+      `<g data-expression="${expression}" clip-path="url(#hero)">` +
       portrait +
       (blink ? glint + winkStar(dark) : '') +
       '</g>' +
@@ -374,7 +346,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       letters +
       txt(50, 304, cfg.role, 29, ink, 'start', 733) +
       txt(50, 347, cfg.tagline, 25, muted, 'start', 750) +
-      river(dark, bg, txt, cfg.location, moon, local, state.power) +
+      river(dark, bg, txt, cfg.location, moon, local, state.power, state.repos) +
       (local.day.endsWith('-05-30') ? birthdayCake(blue) : sq(52, 379, 12, blue, 90, 'pulse')),
     [
       name,
@@ -446,62 +418,38 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     const space = cut.lastIndexOf(' ')
     return (space > limit / 2 ? cut.slice(0, space) : cut) + '...'
   }
-  const repoLabel = latest ? shorten(latest.repo, 26) + ' / ' : ''
-  const headline = latest ? repoLabel + shorten(latest.title, 88 - repoLabel.length) : ''
-  const recent = latest ? box(24, 69, 1232, 54, q[0], 9) +
-    txt(42,104,'Latest',21,blue) + txt(144,104,latest.sha.slice(0,7),20,blue) +
-    txt(256,104,headline,21,ink,'start',970) : ''
-  const offset = latest ? 67 : 0
-  const log = cfg.about
-    .map(([date, msg], i) => {
-      const y = 108 + i * 55
-      const hash = createHash('sha1').update(msg).digest('hex').slice(0, 7)
-      return group(
-        i * 220,
-        sq(i === 2 || i === 3 ? 63 : 39, y - 15, 18, i ? q[2] : blue) +
-          txt(102, y, hash, 20, blue) +
-          txt(
-            213,
-            y,
-            msg,
-            24,
-            /^(win|finalist):/.test(msg) ? blue : ink,
-            'start',
-            i ? 835 : 625,
-          ) +
-          (!i ? txt(870, y, '(HEAD -> main)', 20, blue) : '') +
-          txt(1240, y, date, 20, muted, 'end'),
-      )
+  // Keep one real commit per project. Hashes are from GitHub, never synthesized.
+  const history = data.history?.length ? data.history : latest ? [latest] : []
+  const summary = []
+  const log = history.map(({repo,sha,date,title:subject},i) => {
+    const y = 103 + i*96
+    const posted = new Date(date).toLocaleDateString('en-GB',{
+      timeZone:'Asia/Kolkata', day:'numeric',month:'short',year:'numeric',
     })
-    .join('')
+    const hash = sha.slice(0,7), message = shorten(subject,72)
+    summary.push([repo,hash,posted,message].join(' · '))
+    return (i ? '' : box(22,y-32,1236,88,q[0],11)) +
+      (i+1 < history.length ? box(49,y-3,4,96,q[2],1) : '') +
+      `<circle cx="51" cy="${y-4}" r="10" stroke="${i?q[3]:blue}" stroke-width="4" fill="${i?bg:blue}"/>` +
+      txt(88,y+5,repo,26,i?ink:blue,'start',730) +
+      txt(926,y+4,hash,22,blue,'end') + txt(1230,y+4,posted,22,muted,'end') +
+      txt(88,y+43,message,26,muted,'start',1140)
+  }).join('')
   await save(
     'about',
     1280,
-    150 + offset + 55 * (cfg.about.length - 1),
+    86 + Math.max(1,history.length)*96,
     title('git log --graph') +
-      txt(677,49,term,21,blue,'middle',490) +
-      txt(1242, 48, 'Personal milestones', 19, muted, 'end') +
-      recent + `<g transform="translate(0 ${offset})">` +
-      box(46, 102, 4, (cfg.about.length - 1) * 55, q[2], 0, anim(0, 'draw')) +
-      (cfg.about.length >= 5
-        ? group(
-            200,
-            '<path stroke="' +
-              blue +
-              '" fill="none" stroke-width="4" d="M48 157L72 181V298L48 322"/>',
-            'draw',
-          )
-        : '') +
-      log + '</g>',
-    (term ? term + ' · ' : '') + (latest ? 'Latest commit · ' + headline + ' · ' : '') +
-      cfg.about.map(([d, m]) => d + ' ' + m).join('. '),
+      txt(1242,49,'Latest commit per repository',22,muted,'end') +
+      (log || txt(40,126,'Public commit history unavailable',25,muted)),
+    latest ? 'Latest commit · ' + summary.join('. ') : 'Public commit history unavailable',
     latest ? 'https://github.com/' + cfg.username + '/' + latest.repo + '/commit/' + latest.sha : '',
   )
   await save(
     'stack',
     1280,
     90 + 152 * Math.ceil(cfg.stack.length / 8),
-    title('Tools & languages') +
+    title('Tools & languages') + txt(1240,49,term,22,blue,'end') +
       cfg.stack
         .map((s, i) => {
           const x = 33 + (i % 8) * 153,
@@ -516,23 +464,22 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
           )
         })
         .join(''),
-    cfg.stack.join(', '),
+    [term,cfg.stack.join(', ')].filter(Boolean).join(' · '),
   )
   const label = data.sample ? 'Sample data. ' : ''
   const stats = [
     ['Commits', data.commits],
     ['PRs', data.prs],
     ['Issues', data.issues],
-    ['Stars', data.stars],
     ['Repos', data.repos],
   ]
   const peak = Math.log1p(Math.max(1, ...stats.map((s) => s[1])))
   const towers = stats
     .map(([key, n], i) => {
-      const x = 85 + i * 115,
-        rows = n ? Math.max(1, Math.round((10 * Math.log1p(n)) / peak)) : 0
+      const x = 93 + i * 148,
+        rows = n ? Math.max(1, Math.round((9 * Math.log1p(n)) / peak)) : 0
       return (
-        many(30, (j) =>
+        many(27, (j) =>
           sq(x - 31 + (j % 3) * 22, 298 - Math.floor(j / 3) * 22, 19, q[0]),
         ) +
         many(rows * 3, (j) => {
@@ -551,7 +498,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
           box(x - 41, 274 - rows * 22, 82, 34, bg, 6) +
             txt(x, 300 - rows * 22, n, 27, ink, 'middle', 106),
         ) +
-        txt(x, 349, key, 20, muted, 'middle')
+        txt(x, 349, key, 22, muted, 'middle')
       )
     })
     .join('')
@@ -564,7 +511,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       txt(
         315,
         386,
-        'Yearly activity  /  Current stars & repos',
+        'Past year  /  Current public repos',
         17,
         muted,
         'middle',

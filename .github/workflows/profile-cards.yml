@@ -1,7 +1,8 @@
 name: Profile cards
 on:
   schedule:
-    - cron: '47 * * * *'
+    # Top of each hour in India, including the midnight scene.
+    - cron: '30 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
