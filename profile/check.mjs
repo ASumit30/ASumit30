@@ -192,3 +192,11 @@ const history = {user:{authored:'2026-12-15'},app:{authored:'2026-12-09'}}
 assert.equal(currentProject(example,history,afterMidnight).name,'app')
 assert.equal(currentProject(example,history,afterMidnight+31*86400000),undefined)
 console.log('Weather, trains, Easter eggs, milestones, circuit and project tracking passed.')
+
+const crossing = s => river(true, '#071328',()=>'',cfg.location,eveningMoon(afterMidnight),s,.75)
+const evening = crossing(night)
+assert.equal(evening.match(/class="lamp"/g)?.length,14)
+assert.match(evening,/class="signal"/)
+assert.match(evening,/class="boat"/)
+assert.doesNotMatch(crossing(city('12:00')), /class="lamp"|class="signal"/)
+assert.doesNotMatch(crossing(city('21:00',95)), /class="boat"/)

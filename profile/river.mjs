@@ -2,6 +2,32 @@ import { scenery } from './local.mjs'
 import { moonArt } from './moon.mjs'
 import { skyDetails, fireflies, currentOnWires, inscription, station } from './effects.mjs'
 
+// The train travels 485 columns in 14 seconds. Peak at the headlight,
+// then fade as the last coach clears each lamp.
+function platformLights() {
+  return Array.from({length:14}, (_,i) => {
+    const x = 5 + i*24
+    const delay = 14*(x+13)/485 - 7
+    return `<g transform="translate(${x} 36.5)"><g class="lamp" opacity="0" style="animation-delay:${delay.toFixed(3)}s">
+      <circle r="3.5" fill="#ffd888" opacity=".25"/>
+      <path fill="#fff7c7" d="M-1 -1h2v2h-2z"/></g></g>`
+  }).join('')
+}
+
+// One short, one long, then three short pulses spell A S in Morse.
+const beacon = `<g transform="translate(294.5 10.5)"><g class="signal" opacity="0">
+  <circle r="2.6" fill="#6ffaff" opacity=".35"/><circle r="1" fill="#fff"/></g></g>`
+
+const paperBoat = `<g transform="translate(0 59)"><g class="boat">
+  <g class="bob">
+    <path stroke="#88eaff" opacity=".65" stroke-width=".6" d="M-3 0h-6m3 2h-6M1 1h-5"/>
+    <path fill="#91c9ff" opacity=".28" d="M2 1h11v1H2zm2 2h7v1H4z"/>
+    <path fill="#87c8ff" d="M0 -4l4 4h7l4-4-7 2z"/>
+    <path fill="#fff9db" d="M3 -3L8 -8l4 5-4 1z"/>
+    <path fill="#398eff" d="M8 -8v6l4-1zM0 -4l8 2-4 2z"/>
+    <path fill="#d6ffff" d="M15 -4L8 -2l3 2z"/>
+  </g></g></g>`
+
 // A fictional riverside view inspired by Sambalpur. All geometry is drawn
 // on a 320-column pixel grid. Layers animate as units, including reflections.
 export function river(dark, bg, txt, location, moon, local, power = 0) {
@@ -247,12 +273,21 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
  </defs>
  <style>
  .rail{transform:translateX(90px)}
+ .boat{transform:translateX(67px)}
+ @keyframes sail{from{transform:translateX(-18px)}to{transform:translateX(335px)}}
+ @keyframes bob{0%,100%{transform:rotate(-3deg)}50%{transform:translateY(-1px) rotate(3deg)}}
+ @keyframes lightPass{0%,100%{opacity:1}24%{opacity:.55}31%,98%{opacity:0}}
+ @keyframes morse{0%,6%,24%,30%,36%{opacity:1}3%,15%,27%,33%,39%,100%{opacity:0}}
  @keyframes rail{from{transform:translateX(-155px)}to{transform:translateX(330px)}}
  @keyframes downstream{to{transform:translateX(160px)}}
  @keyframes ripple{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
  @keyframes glint{0%,100%{opacity:.28}45%{opacity:.96}70%{opacity:.46}}
  @keyframes starlight{0%,100%{opacity:.55;transform:scale(.72)}34%{opacity:1;transform:scale(1.14)}65%{opacity:.8;transform:scale(.93)}}
  @media(prefers-reduced-motion:no-preference){
+ .boat{animation:sail 52s linear -12.5s infinite}
+ .bob{transform-origin:7px 0;animation:bob 3.4s ease-in-out infinite}
+ .lamp{animation:lightPass 14s linear infinite}
+ .signal{animation:morse 8s step-end infinite}
  .sparkle{transform-box:fill-box;transform-origin:center;animation:starlight 5.2s ease-in-out infinite}
  .rail{animation:rail 14s linear -7s infinite}
  .current{animation:downstream 27s linear infinite}
@@ -275,6 +310,8 @@ export function river(dark, bg, txt, location, moon, local, power = 0) {
  <g class="reflection" opacity="${(scene.night ? Math.sqrt(moon.light) : .8).toFixed(3)}">${twinkle(reflection)}</g>
  ${bridge.draw()}${station(black)}
  <g class="rail" data-engine="${variant}">${loco}</g>
+ ${scene.night ? platformLights() + beacon : ''}
+ ${local.sky === 'Storm' ? '' : paperBoat}
  ${scene.lights}${fireflies(local)}${scene.showers}
  </g></g>` + txt(80, 393, location, 22, dark ? '#9beeff' : '#064bcd') +
     txt(320, 393, local.event || local.reading, 20, dark ? '#eef8ff' : '#143d76', 'start', 270)

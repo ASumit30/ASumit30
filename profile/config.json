@@ -44,7 +44,7 @@
       "name": "Audexify",
       "readmeVersion": true,
       "link": "https://github.com/ASumit30/Audexify",
-      "description": "Explore your Spotify history locally in your browser.",
+      "description": "See listening trends in your Spotify export, all on your device.",
       "language": "JavaScript",
       "tags": ["Spotify", "Privacy"],
       "title": "Audexify",
@@ -53,7 +53,7 @@
     {
       "name": "Nav2School-Public",
       "link": "https://github.com/ASumit30/Nav2School-Public",
-      "description": "Help families in Sambalpur see when their school van will arrive.",
+      "description": "Track school vans in Sambalpur and send delay alerts to families.",
       "language": "Dart (app)",
       "tags": ["Flutter", "Public docs"],
       "title": "Nav2School",
@@ -71,7 +71,7 @@
     {
       "name": "ASumit30",
       "link": "https://github.com/ASumit30/ASumit30",
-      "description": "My GitHub activity becomes a new vinyl pattern every day.",
+      "description": "Turn GitHub activity into a vinyl record and a live circuit.",
       "language": "JavaScript",
       "tags": ["SVG", "Actions"],
       "title": "ASumit30",
