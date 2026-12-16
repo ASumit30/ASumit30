@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make music. · Sambalpur, India · A train crosses the Mahanadi in pixel art. · day · 24°C · Clear"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make music. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · 24°C · Clear"></picture>
 </p>
 
 <p align="center">
@@ -7,13 +7,13 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Audexify"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="Audexify · See listening trends in your Spotify export, all on your device. · JavaScript · 1 star · 0 forks · Version 3.2 · Updated 16 Dec 26"></picture></a>
-<a href="https://github.com/ASumit30/Nav2School-Public"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="Nav2School-Public · Track school vans in Sambalpur and send delay alerts to families. · Dart (app) · 0 stars · 0 forks · Updated 13 May 26"></picture></a>
+<a href="https://github.com/ASumit30/Audexify"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="Audexify · See listening trends in your Spotify export, all on your device. · JavaScript · Updated 16 Dec 26 · Version 3.2"></picture></a>
+<a href="https://github.com/ASumit30/Nav2School-Public"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="Nav2School-Public · Track school vans in Sambalpur and send delay alerts to families. · Dart (app) · Updated 13 May 26"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/grid-substation-audit-visualizer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="grid-substation-audit-visualizer · Turn substation audit sheets into interactive dashboards. · HTML · 1 star · 0 forks · Updated 8 Dec 26"></picture></a>
-<a href="https://github.com/ASumit30/ASumit30"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="ASumit30 · Turn GitHub activity into a vinyl record and a live circuit. · JavaScript · 1 star · 0 forks · Updated 16 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/grid-substation-audit-visualizer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="grid-substation-audit-visualizer · Turn substation audit sheets into interactive dashboards. · HTML · Updated 8 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="ASumit30 · Turn GitHub activity into a vinyl record and a live circuit. · JavaScript · Updated 16 Dec 26"></picture></a>
 </p>
 
 <p align="center">
@@ -21,20 +21,20 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/ASumit30/commit/3165bf87c2cc1fb7e8c3837ac72fe26a09e54fbf"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="EEE at VSSUT · Semester 1 · Latest commit · ASumit30 / Float a paper boat down the Mahanadi and time the lights to the train · Dec 2026 feat: launch Audexify at audexify.in. Dec 2026 learn: practice data structures and algorithms. Dec 2026 ship: build a substation audit dashboard. Nov 2026 serve: attend the NSS state camp. Oct 2026 win: 1st solo at VSSUT ILLUMINATE with Nav2School. Oct 2026 learn: complete the ILLUMINATE entrepreneurship bootcamp. Sep 2026 finalist: reach the RE:GEN Top 12 with SAWiS. Aug 2026 start: study electrical and electronics engineering at VSSUT. May 2026 docs: share how Nav2School tracks school vans. Aug 2022 init: join GitHub as ASumit30"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30/commit/7285d2b745bf6add69e2a42b6ee5ea4ddd8ef0ee"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 7285d2b · 16 Dec 2026 · Redraw the Sambalpur riverbank and map public repositories in the sky. Audexify · b01599d · 16 Dec 2026 · Prevent mobile footer overlap and test the available space for the.... grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md. Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Python, C, C++, JavaScript, HTML5, CSS, Node.js, MATLAB, Flutter, Dart, Firebase, Git, GitHub, Vercel, Spotify, Arduino"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="EEE at VSSUT · Semester 1 · Python, C, C++, JavaScript, HTML5, CSS, Node.js, MATLAB, Flutter, Dart, Firebase, Git, GitHub, Vercel, Spotify, Arduino"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="43 Commits, 0 PRs, 0 Issues, 3 Stars, 4 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="44 Commits, 0 PRs, 0 Issues, 4 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 81%, CSS 11%, HTML 7%, Python 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 47 14 Dec 25 - 16 Dec 26. Current streak 3 14 Dec 26 - 16 Dec 26. Longest streak 3 14 Dec 26 - 16 Dec 26. 14-day circuit · 44 contributions. New best streak. Yearly milestones · 100 pending, 500 pending, 1000 pending"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 48 14 Dec 25 - 16 Dec 26. Current streak 3 14 Dec 26 - 16 Dec 26. Longest streak 3 14 Dec 26 - 16 Dec 26. 14-day circuit · 45 contributions. New best streak. Constellation · 4 public repos"></picture>
 </p>
 
 <p align="center">
