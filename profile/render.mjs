@@ -176,7 +176,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     })
     used = ''
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${esc(alt)}</title><style>@font-face{font-family:JB;font-weight:600;src:url(data:font/woff2;base64,${bytes.toString('base64')}) format('woff2')}${css}</style>${box(1, 1, w - 2, h - 2, bg, 20, 'stroke="' + line + '" stroke-width="2"')}${body}</svg>`
-    await writeFile('profile/cards/' + id + '-' + mode + '.svg', svg)
+    await writeFile('profile/cards/' + id + '-' + mode + '.svg', svg.replace(/[ \t]+$/gm, ''))
     if (!dark) cards.push({ id, percent, alt, url })
   }
   // Group portrait pixels by row and tone to keep the SVG lightweight.
@@ -356,7 +356,10 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       cfg.tagline,
       cfg.location,
       cfg.scene,
-      [local.stage, local.event || local.reading].filter(Boolean).join(' · '),
+      [local.midnight ? 'midnight' : local.stage, local.event || local.reading].filter(Boolean).join(' · '),
+      local.midnight ? 'Floating lanterns and the repository constellation' :
+        local.stage === 'night' ? 'Lit houses and the repository constellation' :
+        local.sky === 'Storm' ? 'Rain over the riverside houses' : 'A flock of birds above the riverside houses',
     ].join(' · '),
   )
   await save(
@@ -442,7 +445,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     title('git log --graph') +
       txt(1242,49,'Latest commit per repository',22,muted,'end') +
       (log || txt(40,126,'Public commit history unavailable',25,muted)),
-    latest ? 'Latest commit · ' + summary.join('. ') : 'Public commit history unavailable',
+    latest ? 'Latest commit · ' + summary.join(' / ') : 'Public commit history unavailable',
     latest ? 'https://github.com/' + cfg.username + '/' + latest.repo + '/commit/' + latest.sha : '',
   )
   await save(

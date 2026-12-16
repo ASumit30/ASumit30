@@ -11,6 +11,7 @@ assert.equal(md.match(/alt="[^"]+"/g).length, 17)
 for (const f of files) {
   const s = await readFile('profile/cards/' + f, 'utf8')
   assert.equal(XMLValidator.validate(s), true, f)
+  assert.doesNotMatch(s, /[ \t]+$/m, f)
   assert.match(s, /data:font\/woff2;base64,/)
   assert.match(s, /prefers-reduced-motion:no-preference/)
   assert.doesNotMatch(
