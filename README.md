@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make music. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · sunrise · 16°C · Clear · A flock of birds above the riverside houses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · 24°C · Cloudy · A flock of birds above the riverside houses"></picture>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Audexify/commit/041914ab9b1893d624a9d2f0f7d7500716783675"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / ASumit30 · 47e34b3 · 16 Dec 2026 · Describe the river scene and midnight lanterns for screen readers / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30/commit/ad170206191c6bf7691b98b585a87a9cc7cc71f9"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · ad17020 · 17 Dec 2026 · Change profile tagline from music to smiles / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
 </p>
 
 <p align="center">
@@ -29,12 +29,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="50 Commits, 0 PRs, 0 Issues, 4 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="51 Commits, 0 PRs, 0 Issues, 4 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 82%, CSS 10%, HTML 7%, Python 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 54 14 Dec 25 - 17 Dec 26. Current streak 4 14 Dec 26 - 17 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 51 contributions. New best streak. Constellation · 4 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 55 14 Dec 25 - 17 Dec 26. Current streak 4 14 Dec 26 - 17 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 52 contributions. New best streak. Constellation · 4 public repos"></picture>
 </p>
 
 <p align="center">
