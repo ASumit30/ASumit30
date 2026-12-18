@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · midnight · 17°C · Cloudy · Floating lanterns and the repository constellation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 15°C · Cloudy · Lit houses and the repository constellation"></picture>
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 
 <p align="center">
 <a href="https://github.com/ASumit30/grid-substation-audit-visualizer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="grid-substation-audit-visualizer · Turn substation audit sheets into interactive dashboards. · HTML · Updated 8 Dec 26"></picture></a>
-<a href="https://github.com/ASumit30/ASumit30"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="ASumit30 · Turn GitHub activity into a vinyl record and a live circuit. · JavaScript · Updated 18 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="ASumit30 · Turn GitHub activity into a vinyl record and a live circuit. · JavaScript · Updated 19 Dec 26"></picture></a>
 </p>
 
 <p align="center">
