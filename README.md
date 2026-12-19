@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Echo-Load/commit/f008361d61e7f1d604a4b8c5901e9035c92a6be7"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Echo-Load · f008361 · 19 Dec 2026 · Redesign Echo-Load with a simple monochrome recording experience / ASumit30 · ad17020 · 17 Dec 2026 · Change profile tagline from music to smiles / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30/commit/3211f20824594ac1447058dd6f4d99092720516f"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 3211f20 · 19 Dec 2026 · Preserve original portrait expression across contribution streaks / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
 </p>
 
 <p align="center">
@@ -29,12 +29,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="54 Commits, 0 PRs, 0 Issues, 5 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="55 Commits, 1 PRs, 1 Issues, 5 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 76%, HTML 14%, CSS 9%, Python 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 59 14 Dec 25 - 19 Dec 26. Current streak 1 19 Dec 26 - 19 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 56 contributions. New streak. Constellation · 5 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 62 14 Dec 25 - 19 Dec 26. Current streak 1 19 Dec 26 - 19 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 59 contributions. New streak. Constellation · 5 public repos"></picture>
 </p>
 
 <p align="center">
