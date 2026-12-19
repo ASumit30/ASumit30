@@ -30,9 +30,28 @@ function canvas(palette, w = 126, h = 30) {
   return { point, rect, line, render }
 }
 const sequence = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('')
+// Pixel layers run from backdrop to highlights, with separate daylight contrast.
+const projectColors = {
+  spectrum: {
+    dark: ['#062823','#104736','#107754','#0caa76','#25e78d','#94ffaf','#edffbb'],
+    light: ['#e1fbef','#b9ebd7','#80ceac','#1cb981','#00875f','#00694e','#054036'],
+  },
+  route: {
+    dark: ['#0a1e3b','#15385e','#235483','#55a8c6','#61bde2','#6dfff5','#ffce43'],
+    light: ['#e3f5ff','#bfdfef','#90bddc','#f5ffff','#34719c','#007489','#d6650a'],
+  },
+  grid: {
+    dark: ['#29152a','#572238','#bd5154','#ff8651','#ffb335','#ffe292','#fffbe0'],
+    light: ['#fff2dc','#f8d7af','#ce7665','#ac4648','#9c361e','#652742','#e44b12'],
+  },
+  acoustic: {
+    dark: ['#21113c','#402467','#754bb2','#9965ff','#d6a7ff','#ff84d5','#fff0ff'],
+    light: ['#f6edff','#e0cff8','#b488ea','#743ad4','#4c2292','#bb166c','#550734'],
+  },
+}
 export function artwork(art, dark, group, anim) {
   if (art === 'haunted') return diningRoom()
-  const colors = dark
+  const colors = projectColors[art]?.[dark ? 'dark' : 'light'] ?? (dark
     ? [
         '#0b2043',
         '#103672',
@@ -51,6 +70,7 @@ export function artwork(art, dark, group, anim) {
         '#1049ca',
         '#062563',
       ]
+  )
   const { point, rect, line, render } = canvas(colors)
   const noise = (i) => Math.abs(Math.sin(i * 173.37 + 42))
   let moving = ''
@@ -90,7 +110,7 @@ export function artwork(art, dark, group, anim) {
       const bar = canvas(colors)
       const peak = Math.round(2 + 21 * Math.exp(-((i-5)**2) / 4) +
         14 * Math.exp(-((i-12)**2) / 3) + 8 * Math.exp(-((i-19)**2) / 4))
-      for (let y = 0; y < peak; y++) bar.rect(0, 25-y, 1, 1, y > peak-4 ? 5 : 3)
+      for (let y = 0; y < peak; y++) bar.rect(0, 25-y, 1, 1, y > peak-4 ? 4 : 3)
       return '<g transform="translate(' + (340 + i*10) + ' 0)">' +
         group(i*35, bar.render(), 'pulse') + '</g>'
     })
@@ -119,12 +139,12 @@ export function artwork(art, dark, group, anim) {
       '" stroke-width="4" stroke-dasharray="8 6" ' +
       anim(0, 'flow') +
       '/>'
-    const van = canvas(colors)
+    const van = canvas(['#081429','#153356','#285476','#fff9c7','#f08319','#d5ecff','#ffcf41'])
     van.rect(2, 1, 24, 12, 6)
     van.rect(0, 3, 30, 10, 6)
     van.rect(29, 7, 4, 6, 6)
     van.rect(0, 8, 33, 4, 4)
-    van.rect(31, 9, 2, 2, 6)
+    van.rect(31, 9, 2, 2, 3)
     for (let x = 2; x <= 23; x += 5) van.rect(x, 3, 4, 4, 1)
     van.rect(22, 3, 6, 4, 2)
     for (const x of [4, 23]) {
