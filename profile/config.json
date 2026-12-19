@@ -64,6 +64,15 @@
       "tags": ["SVG", "Actions"],
       "title": "ASumit30",
       "art": "pixels"
+    },
+    {
+      "name": "Echo-Load",
+      "link": "https://github.com/ASumit30/Echo-Load",
+      "description": "Analyze machine sound using FFT for condition monitoring.",
+      "language": "HTML",
+      "tags": ["EEE", "DSP"],
+      "title": "Echo-Load",
+      "art": "acoustic"
     }
   ],
   "links": {

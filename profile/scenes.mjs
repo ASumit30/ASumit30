@@ -75,6 +75,24 @@ export function artwork(art, dark, group, anim) {
         '</g>'
       )
     })
+  } else if (art === 'acoustic') {
+    // Decorative waveform and spectrum: no implied measured values.
+    for (let x = 3; x < 58; x++) {
+      point(x, 15, 2)
+      const y = 15 + 9 * Math.sin(x * 0.53) * (0.55 + 0.45 * Math.cos(x * 0.18))
+      const next = 15 + 9 * Math.sin((x+1) * 0.53) * (0.55 + 0.45 * Math.cos((x+1) * 0.18))
+      line(x, y, x+1, next, 5)
+    }
+    rect(63, 3, 1, 24, 2)
+    for (let x = 68; x < 124; x++) point(x, 26, 3)
+    moving = sequence(26, (i) => {
+      const bar = canvas(colors)
+      const peak = Math.round(2 + 21 * Math.exp(-((i-5)**2) / 4) +
+        14 * Math.exp(-((i-12)**2) / 3) + 8 * Math.exp(-((i-19)**2) / 4))
+      for (let y = 0; y < peak; y++) bar.rect(0, 25-y, 1, 1, y > peak-4 ? 5 : 3)
+      return '<g transform="translate(' + (340 + i*10) + ' 0)">' +
+        group(i*35, bar.render(), 'pulse') + '</g>'
+    })
   } else if (art === 'route') {
     for (let i = 0; i < 23; i++) {
       const n = 4 + Math.floor(noise(i) * 11)

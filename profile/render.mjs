@@ -42,7 +42,7 @@ const name = cfg.name.toUpperCase()
 if (
   !/^[A-Z ]{1,8}$/.test(name) ||
   cfg.stack.length > 16 ||
-  cfg.projects.length !== 4
+  cfg.projects.length < 1
 )
   throw Error('Check name, stack or projects in config.json')
 const themes = {
@@ -681,7 +681,9 @@ const lines = cards.map(({ id, percent, alt, url }) => {
   const picture = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}dark.svg"><img src="${prefix}light.svg" width="${percent}%" alt="${esc(alt)}"></picture>`
   return url ? `<a href="${esc(url)}">${picture}</a>` : picture
 })
-const layout = [1, 1, 2, 2, 1, 1, 1, 2, 1, 4, 1]
+const projectRows = Array.from({ length: Math.ceil(cfg.projects.length / 2) },
+  (_, i) => Math.min(2, cfg.projects.length - i * 2))
+const layout = [1, 1, ...projectRows, 1, 1, 1, 2, 1, 4, 1]
 const readme = layout
   .map((n) => '<p align="center">\n' + lines.splice(0, n).join('\n') + '\n</p>')
   .join('\n\n')

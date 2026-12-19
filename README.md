@@ -17,6 +17,10 @@
 </p>
 
 <p align="center">
+<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-dark.svg"><img src="profile/cards/project-5-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 19 Dec 26"></picture></a>
+</p>
+
+<p align="center">
 <a href="https://www.audexify.in/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/demo-dark.svg"><img src="profile/cards/demo-light.svg" width="100%" alt="Try Audexify · Your music, decoded. · audexify.in"></picture></a>
 </p>
 

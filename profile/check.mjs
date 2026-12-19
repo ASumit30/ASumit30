@@ -6,9 +6,10 @@ import { breakdown, streaks } from './metrics.mjs'
 import { phaseAt, eveningMoon, moonArt } from './moon.mjs'
 import cfg from './config.json' with { type: 'json' }
 const files = await readdir('profile/cards')
-assert.equal(files.length, 34)
+const cardCount = 13 + cfg.projects.length
+assert.equal(files.length, cardCount * 2)
 const md = await readFile('README.md', 'utf8')
-assert.equal(md.match(/alt="[^"]+"/g).length, 17)
+assert.equal(md.match(/alt="[^"]+"/g).length, cardCount)
 for (const f of files) {
   const s = await readFile('profile/cards/' + f, 'utf8')
   assert.equal(XMLValidator.validate(s), true, f)
@@ -31,7 +32,7 @@ assert.deepEqual(streaks([1, 1, 0, 1].map((n) => ['', n])), {
   current: 1,
   end: 1,
 })
-console.log('All 34 SVGs, README references and metric checks passed.')
+console.log('All '+files.length+' SVGs, README references and metric checks passed.')
 const { record } = await import('./record.mjs')
 for (const first of [0, 1, 6]) {
   const days = Array.from({ length: 367 }, (_, i) => ['', i % 3, i % 3])
@@ -40,7 +41,10 @@ for (const first of [0, 1, 6]) {
   assert.equal(cells.length, days.length)
   assert.equal(new Set(cells).size, days.length)
 }
-assert.equal(md.match(/<a href="/g).length, md.includes('Latest commit · ') ? 10 : 9)
+assert.equal(md.match(/<a href="/g).length, cfg.projects.length + 5 + Number(md.includes('Latest commit · ')))
+for (const [i, project] of cfg.projects.entries()) {
+  assert(md.includes('<a href="' + project.link + '"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-' + (i+1) + '-dark.svg">'))
+}
 for (const theme of ['light', 'dark']) {
   const header = await readFile(
     'profile/cards/header-' + theme + '.svg',
@@ -93,7 +97,7 @@ for (const theme of ['light', 'dark']) {
   assert.doesNotMatch(log,/Personal milestones|HEAD -&gt; main/)
   const stats = await readFile('profile/cards/stats-'+theme+'.svg','utf8')
   assert.doesNotMatch(stats,/>Stars<|current stars/i)
-  for (let i=1;i<=4;i++) {
+  for (let i=1;i<=cfg.projects.length;i++) {
     const project = await readFile('profile/cards/project-'+i+'-'+theme+'.svg','utf8')
     assert.doesNotMatch(project,/\d+ (stars?|forks?)\b/i)
   }
