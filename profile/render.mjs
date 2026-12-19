@@ -2,7 +2,7 @@ import { alphabet } from './letters.mjs'
 import { sceneAt } from './local.mjs'
 import { eveningMoon } from './moon.mjs'
 import { contact, footer } from './signoff.mjs'
-import { blinkStyle, eyelids, winkStar, glint, expressionFor, portraitTone } from './blink.mjs'
+import { blinkStyle, eyelids, winkStar, glint } from './blink.mjs'
 import { birthdayCake } from './effects.mjs'
 import { currentProject } from './latest.mjs'
 import { activity, circuit, projectLine, semester } from './activity.mjs'
@@ -192,7 +192,6 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
   ]
   const blink =
     file === 'portrait.png' && left === 0 && top === 0 && width === 88 && height === 88
-  const expression = blink ? expressionFor(streaks(data.days).current) : 'rest'
   const portrait = many(88, (y) => {
     const paths = tones.map(() => '')
     for (let x = 0; x < 88; x++) {
@@ -201,7 +200,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       const edge = Math.min(x, 87 - x)
       if (edge < 9 && (x * 43 + y * 17) % 11 > edge + 1) continue
       const level = Math.max(0, Math.min(7, Math.floor((pixels[i] - 11) / 30)))
-      paths[portraitTone(expression,x,y,level)] += 'M' + x * 5 + ' 0h4.85v4.85h-4.85Z'
+      paths[level] += 'M' + x * 5 + ' 0h4.85v4.85h-4.85Z'
     }
     const row = paths
       .map((d, i) => (d ? '<path fill="' + tones[i] + '" d="' + d + '"/>' : ''))
@@ -336,7 +335,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
       instruments +
       ring +
       trace +
-      `<g data-expression="${expression}" clip-path="url(#hero)">` +
+      `<g data-expression="rest" clip-path="url(#hero)">` +
       portrait +
       (blink ? glint + winkStar(dark) : '') +
       '</g>' +

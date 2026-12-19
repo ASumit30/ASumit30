@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { XMLValidator } from 'fast-xml-parser'
+import sharp from 'sharp'
 import { breakdown, streaks } from './metrics.mjs'
 import { phaseAt, eveningMoon, moonArt } from './moon.mjs'
 import cfg from './config.json' with { type: 'json' }
@@ -233,17 +234,30 @@ for (const n of [0,1,4,13,125]) {
   assert.doesNotMatch(sky,/undefined|NaN/)
   assert.equal((board(activity([['2026-12-12',1,1]],repos)).match(/class="repo-star"/g)??[]).length,n)
 }
-const {portraitTone,expressionFor} = await import('./blink.mjs')
-assert.deepEqual([0,1,2,3,4].map(expressionFor),['rest','focused','focused','smile','smile'])
-assert.equal(portraitTone('rest',37,27,6),6)
-assert.notEqual(portraitTone('focused',37,27,6),6)
-assert.notEqual(portraitTone('smile',38,49,6),6)
-for (const pose of ['rest','focused','smile']) {
-  for (const y of [0,31,32,33,34,35,36,57,87]) {
-    for (let x=0;x<88;x++) assert.equal(portraitTone(pose,x,y,5),5)
+// Verify both generated base portraits use the source tones, never streak-based retouching.
+const [left, top, width, height] = cfg.photo.crop
+const portraitPixels = await sharp('profile/' + cfg.photo.file)
+  .extract({ left, top, width, height }).resize(88, 88).ensureAlpha().raw().toBuffer()
+const portraitTones = ['#031432','#072761','#0f47ae','#1464e5','#258cf9','#67beff','#b1e6ff','#f2fcff']
+for (const theme of ['light', 'dark']) {
+  const header = await readFile('profile/cards/header-' + theme + '.svg', 'utf8')
+  assert.match(header, /data-expression="rest"/)
+  const rows = new Map([...header.matchAll(/<g transform="translate\(814 (-?\d+)\)"><g opacity="[^"]+"><g class="a scan" style="[^"]+">((?:<path fill="#[0-9a-f]+" d="[^"]+"\/>)+)/g)]
+    .map(m => [(Number(m[1]) + 5) / 5, m[2]]))
+  for (let y = 0; y < 88; y++) {
+    const paths = portraitTones.map(() => '')
+    for (let x = 0; x < 88; x++) {
+      const i = 4 * (y * 88 + x)
+      const edge = Math.min(x, 87 - x)
+      if (portraitPixels[i + 3] < 120 || (edge < 9 && (x * 43 + y * 17) % 11 > edge + 1)) continue
+      const level = Math.max(0, Math.min(7, Math.floor((portraitPixels[i] - 11) / 30)))
+      paths[level] += 'M' + x * 5 + ' 0h4.85v4.85h-4.85Z'
+    }
+    const expected = paths.map((d, i) => d ? '<path fill="' + portraitTones[i] + '" d="' + d + '"/>' : '').join('')
+    assert.equal(rows.get(y) || '', expected, theme + ' portrait row ' + y)
   }
 }
-console.log('Responsive river scene, midnight boundaries, expressions and constellations passed.')
+console.log('Responsive river scene, midnight boundaries, original portrait tones and constellations passed.')
 
 
 const commit = (message, day, digit) => ({

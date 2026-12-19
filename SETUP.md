@@ -32,6 +32,6 @@ Seasonal details include winter mist, summer fireflies, green monsoon accents an
 
 ## The riverbank
 
-The constellation next to the circuit has one star per owned public repository, with a halo for the latest push. The same pattern shines above the station after dark. The portrait uses the streak at the end of the GitHub contribution calendar. It keeps the original face on quiet days, changes the brows on days one and two, and smiles from day three onward. The blink and wink masks are independent.
+The constellation next to the circuit has one star per owned public repository, with a halo for the latest push. The same pattern shines above the station after dark. The portrait always uses the original photo's pixel tones, regardless of the GitHub contribution streak. Existing blink and wink animations are independent; the eyebrows and resting expression are never redrawn.
 
 The trees change with the season. The paper boat stays in frame and rests near the bank in a storm. Birds fly in daylight and perch by the towers at night. The midnight palette and lanterns appear on builds rendered from 00:00 through 00:59 in India. GitHub scheduling and image caching can delay the transition in either direction. All these scenes have a static pose for reduced motion.
