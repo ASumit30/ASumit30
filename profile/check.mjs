@@ -43,7 +43,7 @@ for (const first of [0, 1, 6]) {
 }
 assert.equal(md.match(/<a href="/g).length, cfg.projects.length + 5 + Number(md.includes('Latest commit · ')))
 for (const [i, project] of cfg.projects.entries()) {
-  assert(md.includes('<a href="' + project.link + '"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-' + (i+1) + '-dark.svg">'))
+  assert(md.includes('<a href="' + project.link + '"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-' + (i+1) + '-' + project.art + '-dark.svg">'))
 }
 for (const theme of ['light', 'dark']) {
   const header = await readFile(
@@ -98,7 +98,7 @@ for (const theme of ['light', 'dark']) {
   const stats = await readFile('profile/cards/stats-'+theme+'.svg','utf8')
   assert.doesNotMatch(stats,/>Stars<|current stars/i)
   for (let i=1;i<=cfg.projects.length;i++) {
-    const project = await readFile('profile/cards/project-'+i+'-'+theme+'.svg','utf8')
+    const project = await readFile('profile/cards/project-'+i+'-'+cfg.projects[i-1].art+'-'+theme+'.svg','utf8')
     assert.doesNotMatch(project,/\d+ (stars?|forks?)\b/i)
   }
 }

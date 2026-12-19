@@ -389,7 +389,7 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
     const desc = wrap(p.description, 36)
     const meta = projectLine(data.projects?.[p.name],theme)
     await save(
-      'project-' + (i + 1),
+      'project-' + (i + 1) + '-' + p.art,
       630,
       data.projects ? 418 : 366,
       artwork(p.art, dark, group, anim) +

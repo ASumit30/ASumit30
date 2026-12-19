@@ -7,17 +7,17 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Audexify"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="Audexify · See listening trends in your Spotify export, all on your device. · JavaScript · Updated 17 Dec 26 · Version 3.2"></picture></a>
-<a href="https://github.com/ASumit30/Nav2School-Public"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="Nav2School-Public · Track school vans in Sambalpur and send delay alerts to families. · Dart (app) · Updated 13 May 26"></picture></a>
+<a href="https://github.com/ASumit30/Audexify"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-spectrum-dark.svg"><img src="profile/cards/project-1-spectrum-light.svg" width="49%" alt="Audexify · See listening trends in your Spotify export, all on your device. · JavaScript · Updated 17 Dec 26 · Version 3.2"></picture></a>
+<a href="https://github.com/ASumit30/Nav2School-Public"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-route-dark.svg"><img src="profile/cards/project-2-route-light.svg" width="49%" alt="Nav2School-Public · Track school vans in Sambalpur and send delay alerts to families. · Dart (app) · Updated 13 May 26"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/grid-substation-audit-visualizer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="grid-substation-audit-visualizer · Turn substation audit sheets into interactive dashboards. · HTML · Updated 8 Dec 26"></picture></a>
-<a href="https://github.com/ASumit30/The-Fifth-Plate"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="The-Fifth-Plate · First-person browser horror set in India, 2006. · In development · Updated 19 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/grid-substation-audit-visualizer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-grid-dark.svg"><img src="profile/cards/project-3-grid-light.svg" width="49%" alt="grid-substation-audit-visualizer · Turn substation audit sheets into interactive dashboards. · HTML · Updated 8 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/The-Fifth-Plate"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-haunted-dark.svg"><img src="profile/cards/project-4-haunted-light.svg" width="49%" alt="The-Fifth-Plate · First-person browser horror set in India, 2006. · In development · Updated 19 Dec 26"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-dark.svg"><img src="profile/cards/project-5-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 19 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 19 Dec 26"></picture></a>
 </p>
 
 <p align="center">
