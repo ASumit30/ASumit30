@@ -1,9 +1,9 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · midnight · 16°C · Clear · Floating lanterns and the repository constellation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 15°C · Cloudy · Lit houses and the repository constellation"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects · Currently building · The Fifth Plate"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects · Currently building · Echo-Load"></picture>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 19 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 20 Dec 26"></picture></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/ASumit30/commit/eccd65f97a1240f1489ceadb5a9e48b4c1c34607"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · eccd65f · 20 Dec 2026 · Use artwork-specific project image paths to refresh cached profile cards / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials / Echo-Load · f008361 · 19 Dec 2026 · Redesign Echo-Load with a simple monochrome recording experience / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
+<a href="https://github.com/ASumit30/Echo-Load/commit/35bf84b180d9f0990da4c38b464391103e13f296"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
 </p>
 
 <p align="center">
