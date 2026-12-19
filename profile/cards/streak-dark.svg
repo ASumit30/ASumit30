@@ -106,17 +106,17 @@ text{font-family:JB,monospace;font-weight:600}
     <style>@keyframes halo{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.84;transform:scale(1.2)}}
     @media(prefers-reduced-motion:no-preference){.orbit-light{animation:halo 4s ease-in-out infinite}}</style>
     <path d="M37 4L0 34M77 45L37 4M117 15L77 45M62 18L37 4" stroke="#66D9FF" stroke-width="1.8" opacity=".65" fill="none"/>
-    <g class="repo-star" transform="translate(0 34) scale(1.00)">
+    <g class="repo-star" transform="translate(0 34) scale(1.25)">
       <title>ASumit30</title>
-
+      <circle class="orbit-light" r="8" fill="none" stroke="#66D9FF" stroke-width="1.4" opacity=".55"/>
       <path fill="#66D9FF" d="M-2 -6h4v4h4v4H2v4h-4V2h-4v-4h4z"/>
       <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(37 4) scale(1.00)">
       <title>Audexify</title>
 
       <path fill="#66D9FF" d="M-2 -6h4v4h4v4H2v4h-4V2h-4v-4h4z"/>
-      <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(77 45) scale(1.25)">
+      <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(77 45) scale(1.00)">
       <title>Echo-Load</title>
-      <circle class="orbit-light" r="8" fill="none" stroke="#66D9FF" stroke-width="1.4" opacity=".55"/>
+
       <path fill="#66D9FF" d="M-2 -6h4v4h4v4H2v4h-4V2h-4v-4h4z"/>
       <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(117 15) scale(1.00)">
       <title>grid-substation-audit-visualizer</title>
