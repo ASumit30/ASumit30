@@ -31,6 +31,7 @@ function canvas(palette, w = 126, h = 30) {
 }
 const sequence = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('')
 export function artwork(art, dark, group, anim) {
+  if (art === 'haunted') return diningRoom()
   const colors = dark
     ? [
         '#0b2043',
@@ -202,4 +203,49 @@ export function artwork(art, dark, group, anim) {
     moving +
     '</g>'
   )
+}
+
+function diningRoom() {
+  const plates = [[315,98,21],[247,111,27],[383,111,27],[210,135,34],[420,135,34]]
+  return `<defs>
+    <clipPath id="room"><rect x="2" y="2" width="626" height="150" rx="14"/></clipPath>
+    <radialGradient id="glow"><stop stop-color="#ff442e"/><stop offset=".38" stop-color="#8b2032"/><stop offset="1" stop-color="#091328"/></radialGradient>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#883442"/><stop offset="1" stop-color="#170f21"/></linearGradient>
+    <pattern id="tape" width="6" height="4" patternUnits="userSpaceOnUse"><path stroke="#000" opacity=".32" d="M0 0H6"/></pattern>
+    <style>
+    @keyframes visitor{0%,64%,68%,91%,100%{opacity:0}65%,67%,75%,90%{opacity:1}}
+    @keyframes hum{0%,60%,64%,68%,100%{opacity:1}62%,66%{opacity:.54}}
+    @keyframes tracking{0%,88%,100%{transform:translateY(-10px)}96%{transform:translateY(156px)}}
+    @media(prefers-reduced-motion:no-preference){.visitor{animation:visitor 10s infinite}.bulb{animation:hum 10s infinite}.tracking{animation:tracking 10s linear infinite}}
+    </style></defs>
+    <g clip-path="url(#room)" shape-rendering="crispEdges">
+    <rect width="630" height="152" fill="#050918"/>
+    <path fill="#101d35" d="M0 0H630L459 34H171Z"/>
+    <rect x="124" width="382" height="125" fill="url(#glow)"/>
+    ${[0,1].map(side=>`<g transform="${side?'translate(630 0) scale(-1 1)':'translate(0 0)'}">
+      <path fill="#10192e" d="M0 0L176 20V94L0 156Z"/>
+      <path fill="#080e20" d="M0 100L176 73V94L0 156Z"/>
+      <path stroke="#394667" stroke-width="3" d="M0 99L176 73M0 1L176 20M176 21V94"/>
+      <path fill="#040a14" stroke="#32547c" stroke-width="3" d="M66 20L145 27V75L66 86Z"/>
+      <path fill="#23507a" d="M72 26L139 32V70L72 79Z"/>
+      <path stroke="#081325" stroke-width="5" d="M94 25V79M117 26V77M70 51H142"/>
+      <path stroke="#7faacf" stroke-width="2" d="M76 33l-3 9m15 16l-4 12m24-36l-3 9m23 13l-3 10"/>
+      <path fill="#05091a" d="M0 0H65L59 39L45 67L58 145H0Z"/>
+      <path fill="#19223e" d="M31 0H46L34 60L43 126L27 135Z"/>
+      <path fill="#070b1a" stroke="#a5474b" stroke-width="3" d="M158 143V87H207V128H194V97H171V143Z M219 107V74H253V99H246V81H226V107Z"/>
+      <path fill="#120e1e" stroke="#ae5360" stroke-width="2" d="M205 27H240V60H205Z"/>
+      <path fill="#613240" d="M212 52v-8h6V33h9v11h6v8Z"/>
+    </g>`).join('')}
+    <rect x="272" y="7" width="86" height="86" fill="#1b0a19" stroke="#c34b43" stroke-width="3"/>
+    <g class="bulb"><path fill="#fe513b" d="M280 14H350V90H280Z"/><path fill="#ff9360" d="M284 18H346V83H284Z"/>
+    <path fill="#73182e" d="M280 14L305 23V91H280Z"/><path fill="#ffce90" d="M299 54h4v4h-4Z"/></g>
+    <path class="visitor" fill="#140b18" d="M306 87L310 55L317 50V45H315V33H318V30H329V34H331V45H328V50L336 55L340 87Z"/>
+    <path fill="url(#wood)" stroke="#ff785e" stroke-width="2" d="M249 88H381L521 157H109Z"/>
+    <path stroke="#d05a53" opacity=".48" d="M270 90L184 152M300 90L272 152M330 90L358 152M360 90L446 152M234 102H396M180 126H450"/>
+    ${plates.map(([x,y,r],i)=>`<g transform="translate(${x} ${y})"><ellipse cy="3" rx="${r+2}" ry="${r/4}" fill="#09091a"/><ellipse rx="${r}" ry="${r/4}" fill="${i?'#a5bfd9':'#ff7855'}"/><ellipse rx="${r-5}" ry="${r/4-2}" fill="${i?'#38415f':'#8c1524'}"/><path stroke="#fff0db" stroke-width="2" d="M-${r/2} -${Math.round(r/6)}h${r}"/></g>`).join('')}
+    <rect width="630" height="152" fill="url(#tape)"/>
+    <path stroke="#d1e6fa" fill="none" stroke-width="3" d="M17 35V16H38M592 16H613V35M17 117V136H38M592 136H613V117"/>
+    <circle class="bulb" cx="36" cy="34" r="7" fill="#ff3e3e"/>
+    <path class="tracking" stroke="#c6ecff" opacity=".38" stroke-width="2" d="M0 0H630M15 4H218M465 6H581"/>
+    </g>`
 }

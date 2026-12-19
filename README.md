@@ -13,7 +13,7 @@
 
 <p align="center">
 <a href="https://github.com/ASumit30/grid-substation-audit-visualizer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="grid-substation-audit-visualizer · Turn substation audit sheets into interactive dashboards. · HTML · Updated 8 Dec 26"></picture></a>
-<a href="https://github.com/ASumit30/ASumit30"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="ASumit30 · Turn GitHub activity into a vinyl record and a live circuit. · JavaScript · Updated 19 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/The-Fifth-Plate"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="The-Fifth-Plate · First-person browser horror set in India, 2006. · In development · Updated 19 Dec 26"></picture></a>
 </p>
 
 <p align="center">
