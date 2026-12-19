@@ -110,9 +110,9 @@ text{font-family:JB,monospace;font-weight:600}
       <title>anarlog</title>
 
       <path fill="#66D9FF" d="M-2 -6h4v4h4v4H2v4h-4V2h-4v-4h4z"/>
-      <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(37 4) scale(1.25)">
+      <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(37 4) scale(1.00)">
       <title>ASumit30</title>
-      <circle class="orbit-light" r="8" fill="none" stroke="#66D9FF" stroke-width="1.4" opacity=".55"/>
+
       <path fill="#66D9FF" d="M-2 -6h4v4h4v4H2v4h-4V2h-4v-4h4z"/>
       <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(77 45) scale(1.00)">
       <title>Audexify</title>
@@ -130,8 +130,8 @@ text{font-family:JB,monospace;font-weight:600}
       <title>Nav2School-Public</title>
 
       <path fill="#66D9FF" d="M-2 -6h4v4h4v4H2v4h-4V2h-4v-4h4z"/>
-      <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(104 45) scale(1.00)">
+      <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g><g class="repo-star" transform="translate(104 45) scale(1.25)">
       <title>The-Fifth-Plate</title>
-
+      <circle class="orbit-light" r="8" fill="none" stroke="#66D9FF" stroke-width="1.4" opacity=".55"/>
       <path fill="#66D9FF" d="M-2 -6h4v4h4v4H2v4h-4V2h-4v-4h4z"/>
       <rect x="-2" y="-2" width="4" height="4" fill="#EDF6FF"/></g></g></g></svg>
