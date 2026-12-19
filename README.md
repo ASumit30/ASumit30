@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/ASumit30/commit/0a2f194cf8ff8a6b63c9ba0a283b9d8b9ecdd215"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 0a2f194 · 20 Dec 2026 · Feature The Fifth Plate with an animated VHS dining room in place of... / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials / Echo-Load · f008361 · 19 Dec 2026 · Redesign Echo-Load with a simple monochrome recording experience / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30/commit/12c763a851a70bab19c2e85638b7e86cd669c585"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 12c763a · 20 Dec 2026 · Give four project illustrations distinct light and dark palettes / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials / Echo-Load · f008361 · 19 Dec 2026 · Redesign Echo-Load with a simple monochrome recording experience / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
 </p>
 
 <p align="center">

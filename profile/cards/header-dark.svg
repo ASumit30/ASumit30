@@ -534,7 +534,7 @@ text{font-family:JB,monospace;font-weight:600}
     @media(prefers-reduced-motion:no-preference){
       .season{animation:driftLeaf 7s linear infinite}
       .rain{animation:rainFall .85s linear infinite}
-      .clouds{animation:cloudDrift 22.3s ease-in-out infinite alternate}
+      .clouds{animation:cloudDrift 21.7s ease-in-out infinite alternate}
       .party{transform-box:fill-box;transform-origin:center;animation:celebrate 3.8s linear infinite}
     }</style><g clip-path="url(#rainArea)"></g>
  </g></g><text x="80" y="393" font-size="23.00" fill="#9beeff" text-anchor="start">Sambalpur, India</text><text x="346" y="393" font-size="22.00" fill="#eef8ff" text-anchor="start">16°C · Clear</text><rect x="52" y="379" width="12" height="12" rx="3" fill="#66D9FF" class="a pulse" style="--d:-9160ms;--k:pulse"/></svg>
