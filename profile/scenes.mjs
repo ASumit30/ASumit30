@@ -50,6 +50,7 @@ const projectColors = {
   },
 }
 export function artwork(art, dark, group, anim) {
+  if (art === 'bridge') return bridgeScene(dark)
   if (art === 'haunted') return diningRoom()
   const colors = projectColors[art]?.[dark ? 'dark' : 'light'] ?? (dark
     ? [
@@ -268,4 +269,35 @@ function diningRoom() {
     <circle class="bulb" cx="36" cy="34" r="7" fill="#ff3e3e"/>
     <path class="tracking" stroke="#c6ecff" opacity=".38" stroke-width="2" d="M0 0H630M15 4H218M465 6H581"/>
     </g>`
+}
+
+// Separate radio links for upstream Wi-Fi and the local hotspot.
+function bridgeScene(dark) {
+  const [bg, grid, shell, ice, lime] = dark
+    ? ['#031f2c','#154552','#137485','#51f2ef','#d4ff58']
+    : ['#e0faf7','#afe1dc','#69bbba','#006d79','#537700']
+  const waves = (color) => [0,1,2,3].map(i =>
+    `<path class="radio" style="animation-delay:${-2.4+i*.28}s" stroke="${color}" stroke-width="8" fill="none" d="M${166+i*24} ${62-i*9}q${11+i*6} ${14+i*9} 0 ${28+i*18}"/>`).join('')
+  return `<defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="${grid}"/></pattern>
+    <style>@keyframes broadcast{0%,85%,100%{opacity:.28}35%,50%{opacity:1}}
+    @media(prefers-reduced-motion:no-preference){.radio{animation:broadcast 2.4s ease-in-out infinite}}</style>
+  </defs>
+  <rect x="2" y="2" width="626" height="150" rx="14" fill="${bg}"/>
+  <rect x="2" y="2" width="626" height="150" rx="14" fill="url(#dots)"/>
+  <g shape-rendering="crispEdges">
+    <path fill="${grid}" d="M16 124h146v6H16zM458 124h155v6H458z"/>
+    <path stroke="${ice}" stroke-width="8" d="M45 39V88M125 39V88"/>
+    <rect x="27" y="81" width="116" height="32" rx="6" fill="${shell}" stroke="${ice}" stroke-width="5"/>
+    <path fill="${lime}" d="M40 93h8v8h-8zM56 93h8v8h-8zM72 93h8v8h-8z"/>
+    <path fill="${bg}" d="M99 93h30v8H99z"/>
+    <rect x="276" y="12" width="78" height="128" rx="12" fill="${bg}" stroke="${ice}" stroke-width="6"/>
+    <path stroke="${shell}" stroke-width="6" d="M303 25h24M303 127h24"/>
+    <path fill="${lime}" d="M311 93h8v8h-8z"/>
+    <path fill="none" stroke="${lime}" stroke-width="7" d="M289 67q26-24 52 0M297 79q18-17 36 0M305 89q10-10 20 0"/>
+    <rect x="484" y="34" width="110" height="73" rx="6" stroke="${lime}" stroke-width="6" fill="${bg}"/>
+    <path fill="${shell}" d="M470 112h138l-9 8H479z"/>
+    <path fill="${ice}" d="M514 80h9v10h-9zM528 69h9v21h-9zM542 58h9v32h-9zM556 47h9v43h-9z"/>
+  </g>
+  ${waves(ice)}<g transform="translate(630 0) scale(-1 1)">${waves(lime)}</g>`
 }

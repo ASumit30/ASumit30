@@ -18,6 +18,7 @@
 
 <p align="center">
 <a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 20 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/WiFiBridge"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-bridge-dark.svg"><img src="profile/cards/project-6-bridge-light.svg" width="49%" alt="WiFiBridge · Test whether Wi-Fi stays connected while a local hotspot runs. · Kotlin · Updated 20 Dec 26"></picture></a>
 </p>
 
 <p align="center">

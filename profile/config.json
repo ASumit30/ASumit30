@@ -73,6 +73,15 @@
       "tags": ["EEE", "DSP"],
       "title": "Echo-Load",
       "art": "acoustic"
+    },
+    {
+      "name": "WiFiBridge",
+      "link": "https://github.com/ASumit30/WiFiBridge",
+      "description": "Test whether Wi-Fi stays connected while a local hotspot runs.",
+      "language": "Kotlin",
+      "tags": ["Android", "Hotspot"],
+      "title": "WiFiBridge",
+      "art": "bridge"
     }
   ],
   "links": {
