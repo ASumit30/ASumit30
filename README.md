@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 15°C · Cloudy · Lit houses and the repository constellation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · sunrise · 14°C · Clear · A flock of birds above the riverside houses"></picture>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Echo-Load/commit/35bf84b180d9f0990da4c38b464391103e13f296"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
+<a href="https://github.com/ASumit30/Echo-Load/commit/35bf84b180d9f0990da4c38b464391103e13f296"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / ASumit30 · eccd65f · 20 Dec 2026 · Use artwork-specific project image paths to refresh cached profile cards / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks / grid-substation-audit-visualizer · c126173 · 8 Dec 2026 · Update README.md / Nav2School-Public · 25b889b · 13 May 2026 · Update README.md"></picture></a>
 </p>
 
 <p align="center">
@@ -33,12 +33,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="59 Commits, 1 PRs, 7 Issues, 7 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="63 Commits, 1 PRs, 7 Issues, 7 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 76%, HTML 14%, CSS 9%, Python 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 74 14 Dec 25 - 19 Dec 26. Current streak 1 19 Dec 26 - 19 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 71 contributions. New streak. Constellation · 7 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 78 21 Dec 25 - 20 Dec 26. Current streak 2 19 Dec 26 - 20 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 75 contributions. New streak. Constellation · 7 public repos"></picture>
 </p>
 
 <p align="center">
