@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · 23°C · Cloudy · A flock of birds above the riverside houses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 15°C · Clear · Lit houses and the repository constellation"></picture>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 <p align="center">
 <a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 21 Dec 26"></picture></a>
-<a href="https://github.com/ASumit30/WiFiBridge"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-bridge-dark.svg"><img src="profile/cards/project-6-bridge-light.svg" width="49%" alt="WiFiBridge · Test whether Wi-Fi stays connected while a local hotspot runs. · Kotlin · Updated 20 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/WiFiBridge"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-bridge-dark.svg"><img src="profile/cards/project-6-bridge-light.svg" width="49%" alt="WiFiBridge · Test whether Wi-Fi stays connected while a local hotspot runs. · Kotlin · Updated 21 Dec 26"></picture></a>
 </p>
 
 <p align="center">
@@ -34,12 +34,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="86 Commits, 2 PRs, 10 Issues, 8 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="86 Commits, 4 PRs, 13 Issues, 7 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 70%, HTML 13%, CSS 8%, Kotlin 8%, Other 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 106 21 Dec 25 - 21 Dec 26. Current streak 3 19 Dec 26 - 21 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 103 contributions. Constellation · 8 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 110 21 Dec 25 - 21 Dec 26. Current streak 3 19 Dec 26 - 21 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 107 contributions. Constellation · 7 public repos"></picture>
 </p>
 
 <p align="center">
