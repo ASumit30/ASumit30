@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 16°C · Cloudy · Lit houses and the repository constellation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · 16°C · Cloudy · A flock of birds above the riverside houses"></picture>
 </p>
 
 <p align="center">
@@ -34,12 +34,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="86 Commits, 2 PRs, 9 Issues, 8 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="86 Commits, 2 PRs, 10 Issues, 8 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 70%, HTML 13%, CSS 8%, Kotlin 8%, Other 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 105 21 Dec 25 - 20 Dec 26. Current streak 2 19 Dec 26 - 20 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 102 contributions. New streak. Constellation · 8 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 106 21 Dec 25 - 21 Dec 26. Current streak 3 19 Dec 26 - 21 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 103 contributions. Constellation · 8 public repos"></picture>
 </p>
 
 <p align="center">
