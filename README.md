@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 17°C · Cloudy · Lit houses and the repository constellation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 16°C · Cloudy · Lit houses and the repository constellation"></picture>
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 
 <p align="center">
 <a href="https://github.com/ASumit30/grid-substation-audit-visualizer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-grid-dark.svg"><img src="profile/cards/project-3-grid-light.svg" width="49%" alt="grid-substation-audit-visualizer · Turn substation audit sheets into interactive dashboards. · HTML · Updated 22 Dec 26"></picture></a>
-<a href="https://github.com/ASumit30/The-Fifth-Plate"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-haunted-dark.svg"><img src="profile/cards/project-4-haunted-light.svg" width="49%" alt="The-Fifth-Plate · First-person browser horror set in India, 2006. · In development · Updated 20 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/The-Fifth-Plate"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-haunted-dark.svg"><img src="profile/cards/project-4-haunted-light.svg" width="49%" alt="The-Fifth-Plate · First-person browser horror set in India, 2006. · In development · Updated 22 Dec 26"></picture></a>
 </p>
 
 <p align="center">
