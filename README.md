@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · sunset · 22°C · Cloudy · A flock of birds above the riverside houses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · midnight · Merry Christmas · Floating lanterns and the repository constellation"></picture>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/ASumit30/commit/21471dadfcfced860ead982d7445a8a4efe6feac"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 21471da · 22 Dec 2026 · Update README.md / grid-substation-audit-visualizer · b12627d · 22 Dec 2026 · Update README.md / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks"></picture></a>
+<a href="https://github.com/ASumit30/EV-Regenerative-Braking/commit/93c13054f19e5d03462a9fc8867b79e1886b06a7"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · EV-Regenerative-Braking · 93c1305 · 25 Dec 2026 · Add original V0.1 Simulink baseline model / grid-substation-audit-visualizer · b12627d · 22 Dec 2026 · Update README.md / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials / Audexify · 041914a · 17 Dec 2026 · Validate against the live main ref before and after CI checks"></picture></a>
 </p>
 
 <p align="center">
@@ -34,12 +34,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="90 Commits, 5 PRs, 13 Issues, 7 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="90 Commits, 5 PRs, 13 Issues, 8 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 70%, HTML 13%, CSS 8%, Kotlin 8%, Other 1%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 115 21 Dec 25 - 24 Dec 26. Current streak 0 No active days. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 104 contributions. Constellation · 7 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 116 21 Dec 25 - 24 Dec 26. Current streak 1 24 Dec 26 - 24 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 105 contributions. New streak. Constellation · 8 public repos"></picture>
 </p>
 
 <p align="center">
