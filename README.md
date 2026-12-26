@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Project index · 07 builds · Currently building · EV Regenerative Braking"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Project index · 07 BUILDS · Currently building · EV Regenerative Braking"></picture>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/ASumit30/commit/d9a6dd49ef6d4b318d2574fade890c546a51c7cb"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · d9a6dd4 · 26 Dec 2026 · Add EV regenerative braking research to profile / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / grid-substation-audit-visualizer · b12627d · 22 Dec 2026 · Update README.md / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30/commit/4b4335640405de4d02edd551c8ba673f0eaf33a3"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 4b43356 · 26 Dec 2026 · Redesign selected projects title card / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / grid-substation-audit-visualizer · b12627d · 22 Dec 2026 · Update README.md / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials"></picture></a>
 </p>
 
 <p align="center">
@@ -38,12 +38,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="118 Commits, 7 PRs, 14 Issues, 8 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="119 Commits, 7 PRs, 14 Issues, 8 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 69%, HTML 13%, CSS 8%, Kotlin 8%, Other 2%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 147 21 Dec 25 - 26 Dec 26. Current streak 3 24 Dec 26 - 26 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 136 contributions. Constellation · 8 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 148 21 Dec 25 - 26 Dec 26. Current streak 3 24 Dec 26 - 26 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 137 contributions. Constellation · 8 public repos"></picture>
 </p>
 
 <p align="center">
