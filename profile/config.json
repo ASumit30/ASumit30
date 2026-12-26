@@ -4,10 +4,18 @@
   "fullName": "A Sumit Ranjan",
   "role": "Founder @ Nav2School / EEE @ VSSUT",
   "location": "Sambalpur, India",
-  "semesterStarts": ["2026-08-18", "2027-01-04"],
+  "semesterStarts": [
+    "2026-08-18",
+    "2027-01-04"
+  ],
   "photo": {
     "file": "portrait.png",
-    "crop": [0, 0, 88, 88]
+    "crop": [
+      0,
+      0,
+      88,
+      88
+    ]
   },
   "stack": [
     "Python",
@@ -34,7 +42,10 @@
       "link": "https://github.com/ASumit30/Audexify",
       "description": "See listening trends in your Spotify export, all on your device.",
       "language": "JavaScript",
-      "tags": ["Spotify", "Privacy"],
+      "tags": [
+        "Spotify",
+        "Privacy"
+      ],
       "title": "Audexify",
       "art": "spectrum"
     },
@@ -43,7 +54,10 @@
       "link": "https://github.com/ASumit30/Nav2School-Public",
       "description": "Track school vans in Sambalpur and send delay alerts to families.",
       "language": "Dart (app)",
-      "tags": ["Flutter", "Public docs"],
+      "tags": [
+        "Flutter",
+        "Public docs"
+      ],
       "title": "Nav2School",
       "art": "route"
     },
@@ -52,7 +66,10 @@
       "link": "https://github.com/ASumit30/grid-substation-audit-visualizer",
       "description": "Turn substation audit sheets into interactive dashboards.",
       "language": "HTML",
-      "tags": ["EEE", "Data viz"],
+      "tags": [
+        "EEE",
+        "Data viz"
+      ],
       "title": "Grid Substation Audit",
       "art": "grid"
     },
@@ -61,7 +78,10 @@
       "link": "https://github.com/ASumit30/The-Fifth-Plate",
       "description": "First-person browser horror set in India, 2006.",
       "language": "In development",
-      "tags": ["3D", "Analog horror"],
+      "tags": [
+        "3D",
+        "Analog horror"
+      ],
       "title": "The Fifth Plate",
       "art": "haunted"
     },
@@ -70,7 +90,10 @@
       "link": "https://github.com/ASumit30/Echo-Load",
       "description": "Analyze machine sound using FFT for condition monitoring.",
       "language": "HTML",
-      "tags": ["EEE", "DSP"],
+      "tags": [
+        "EEE",
+        "DSP"
+      ],
       "title": "Echo-Load",
       "art": "acoustic"
     },
@@ -79,9 +102,24 @@
       "link": "https://github.com/ASumit30/WiFiBridge",
       "description": "Test whether Wi-Fi stays connected while a local hotspot runs.",
       "language": "Kotlin",
-      "tags": ["Android", "Hotspot"],
+      "tags": [
+        "Android",
+        "Hotspot"
+      ],
       "title": "WiFiBridge",
       "art": "bridge"
+    },
+    {
+      "name": "EV-Regenerative-Braking",
+      "link": "https://github.com/ASumit30/EV-Regenerative-Braking",
+      "description": "Model and optimize regenerative braking energy recovery for EVs.",
+      "language": "MATLAB",
+      "tags": [
+        "EV systems",
+        "Simulink"
+      ],
+      "title": "EV Regenerative Braking",
+      "art": "ev"
     }
   ],
   "links": {

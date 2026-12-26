@@ -22,6 +22,10 @@
 </p>
 
 <p align="center">
+<a href="https://github.com/ASumit30/EV-Regenerative-Braking"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-7-ev-dark.svg"><img src="profile/cards/project-7-ev-light.svg" width="49%" alt="EV-Regenerative-Braking · Model and optimize EV energy recovery for EVs. · MATLAB · Updated 26 Dec 26"></picture></a>
+</p>
+
+<p align="center">
 <a href="https://www.audexify.in/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/demo-dark.svg"><img src="profile/cards/demo-light.svg" width="100%" alt="Try Audexify · Your music, decoded. · audexify.in"></picture></a>
 </p>
 

@@ -44,12 +44,51 @@ const projectColors = {
     dark: ['#29152a','#572238','#bd5154','#ff8651','#ffb335','#ffe292','#fffbe0'],
     light: ['#fff2dc','#f8d7af','#ce7665','#ac4648','#9c361e','#652742','#e44b12'],
   },
+  ev: {
+    dark: ['#24132e','#4a2456','#823b67','#c65a55','#f49b4a','#5ee6c0','#e7fff4'],
+    light: ['#fff1e4','#f6d4bd','#e9a28b','#c95e59','#9e3b56','#007f78','#25334f'],
+  },
   acoustic: {
     dark: ['#21113c','#402467','#754bb2','#9965ff','#d6a7ff','#ff84d5','#fff0ff'],
     light: ['#f6edff','#e0cff8','#b488ea','#743ad4','#4c2292','#bb166c','#550734'],
   },
 }
 export function artwork(art, dark, group, anim) {
+  if (art === 'ev') {
+    const c = dark
+      ? ['#24132e','#4a2456','#823b67','#c65a55','#f49b4a','#5ee6c0','#e7fff4']
+      : ['#fff1e4','#f6d4bd','#e9a28b','#c95e59','#9e3b56','#007f78','#25334f']
+    return `<defs>
+      <linearGradient id="evsky" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
+      <pattern id="evgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path stroke="${c[2]}" d="M20 0H0V20" fill="none" stroke-width="1"/></pattern>
+      <style>@keyframes charge{0%,100%{stroke-dashoffset:80;opacity:.2}50%{stroke-dashoffset:0;opacity:1}}
+      @media(prefers-reduced-motion:no-preference){.charge{animation:charge 2.6s linear infinite}}</style>
+    </defs>
+    <rect x="2" y="2" width="626" height="150" rx="14" fill="url(#evsky)"/>
+    <rect x="2" y="2" width="626" height="150" rx="14" fill="url(#evgrid)" opacity=".75"/>
+    <path stroke="${c[4]}" stroke-width="3" fill="none" stroke-dasharray="10 8" class="charge" d="M64 52H210M417 52h145"/>
+    <path fill="${c[5]}" d="M197 46l16 6-16 6 5-6zM425 46l-16 6 16 6-5-6z"/>
+    <g transform="translate(230 30)">
+      <rect x="0" y="0" width="170" height="91" rx="8" fill="${c[0]}" stroke="${c[6]}" stroke-width="4"/>
+      <rect x="13" y="13" width="144" height="44" rx="4" fill="${c[1]}" stroke="${c[5]}" stroke-width="3"/>
+      <path fill="${c[5]}" d="M30 44h14V30h8v14h14v8H30zM111 44h18v8h-18z"/>
+      <rect x="22" y="68" width="126" height="10" rx="3" fill="${c[2]}"/>
+      <rect class="charge" x="24" y="70" width="56" height="6" rx="2" fill="${c[4]}"/>
+      <path fill="${c[6]}" d="M78 8h14v9H78z"/>
+    </g>
+    <g transform="translate(43 77)">
+      <path fill="${c[6]}" stroke="${c[5]}" stroke-width="3" d="M0 39V23l18-18h63l18 18v16z"/>
+      <path fill="${c[2]}" d="M21 10h57l12 16H8z"/>
+      <circle cx="25" cy="41" r="11" fill="${c[0]}" stroke="${c[5]}" stroke-width="4"/>
+      <circle cx="76" cy="41" r="11" fill="${c[0]}" stroke="${c[5]}" stroke-width="4"/>
+      <path stroke="${c[4]}" stroke-width="3" d="M15 28h68"/>
+    </g>
+    <g transform="translate(483 77)">
+      <rect x="0" y="0" width="95" height="51" rx="4" fill="${c[0]}" stroke="${c[6]}" stroke-width="3"/>
+      <path stroke="${c[5]}" stroke-width="3" d="M13 37h69M13 37V12"/>
+      <path fill="none" stroke="${c[4]}" stroke-width="4" d="M20 34l12-8 12 3 13-14 12 5"/>
+    </g>`
+  }
   if (art === 'bridge') return bridgeScene(dark)
   if (art === 'haunted') return diningRoom()
   const colors = projectColors[art]?.[dark ? 'dark' : 'light'] ?? (dark
