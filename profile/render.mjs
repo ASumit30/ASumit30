@@ -361,16 +361,26 @@ for (const [mode, [bg, line, ink, muted, ...q]] of Object.entries(themes)) {
         local.sky === 'Storm' ? 'Rain over the riverside houses' : 'A flock of birds above the riverside houses',
     ].join(' · '),
   )
+  const projectCount = String(cfg.projects.length).padStart(2, '0') + ' BUILDS'
   await save(
     'projects',
     1280,
     82,
-    title('Selected projects') +
+    box(24,18,52,52,q[0],13,'stroke="' + q[1] + '" stroke-width="2"') +
+      '<path d="M37 44h34M54 27v34M41 31l26 26M67 31L41 57" stroke="' + blue + '" stroke-width="2" opacity=".75"/>' +
+      '<circle cx="50" cy="44" r="6" fill="' + blue + '"/>' +
+      '<circle cx="37" cy="44" r="3" fill="' + ink + '"/><circle cx="71" cy="44" r="3" fill="' + ink + '"/>' +
+      txt(96,35,'PROJECT INDEX',15,muted) +
+      txt(96,72,'Selected projects',29,ink) +
+      box(319,29,119,35,q[0],17,'stroke="' + q[1] + '" stroke-width="2"') +
+      txt(378,52,projectCount,16,blue,'middle') +
+      '<path d="M490 19V78" stroke="' + line + '" stroke-width="2"/>' +
+      txt(520,34,'CURRENTLY BUILDING',14,muted) +
       (building
-        ? '<g transform="translate(475 18)">' + weave(q, 48) + '</g>' +
-          sq(710,34,13,blue,0,'pulse') + txt(740,49,building,23,blue,'start',504)
-        : '<g transform="translate(600 18)">' + weave(q, 160) + '</g>'),
-    ['Selected projects',building].filter(Boolean).join(' · '),
+        ? txt(520,66,building.replace('Currently building · ',''),22,blue,'start',700)
+        : txt(520,66,'Open to the next build',22,blue,'start',700)) +
+      '<circle cx="1218" cy="48" r="6" fill="' + blue + '" ' + anim(0,'pulse') + '/>',
+    ['Project index',projectCount,building].filter(Boolean).join(' · '),
   )
   for (const [i, p] of cfg.projects.entries()) {
     let x = 30
