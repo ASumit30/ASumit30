@@ -1,9 +1,9 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · sunrise · 17°C · Cloudy · A flock of birds above the riverside houses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · 26°C · Clear · A flock of birds above the riverside houses"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects · Currently building · Grid Substation Audit"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects · Currently building · EV Regenerative Braking"></picture>
 </p>
 
 <p align="center">
@@ -18,11 +18,11 @@
 
 <p align="center">
 <a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 22 Dec 26"></picture></a>
-<a href="https://github.com/ASumit30/WiFiBridge"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-bridge-dark.svg"><img src="profile/cards/project-6-bridge-light.svg" width="49%" alt="WiFiBridge · Test whether Wi-Fi stays connected while a local hotspot runs. · Kotlin · Updated 22 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/WiFiBridge"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-bridge-dark.svg"><img src="profile/cards/project-6-bridge-light.svg" width="49%" alt="WiFiBridge · Test whether Wi-Fi stays connected while a local hotspot runs. · Kotlin · Updated 26 Dec 26"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/EV-Regenerative-Braking"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-7-ev-dark.svg"><img src="profile/cards/project-7-ev-light.svg" width="49%" alt="EV-Regenerative-Braking · Model and optimize EV energy recovery for EVs. · MATLAB · Updated 26 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/EV-Regenerative-Braking"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-7-ev-dark.svg"><img src="profile/cards/project-7-ev-light.svg" width="49%" alt="EV-Regenerative-Braking · Model and optimize regenerative braking energy recovery for EVs. · MATLAB · Updated 25 Dec 26 · Release v0.1.0"></picture></a>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/EV-Regenerative-Braking/commit/3995d952e78c8e7c43ace9fcd7c79c6824e9a88c"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / ASumit30 · 21471da · 22 Dec 2026 · Update README.md / grid-substation-audit-visualizer · b12627d · 22 Dec 2026 · Update README.md / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30/commit/d9a6dd49ef6d4b318d2574fade890c546a51c7cb"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · d9a6dd4 · 26 Dec 2026 · Add EV regenerative braking research to profile / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / grid-substation-audit-visualizer · b12627d · 22 Dec 2026 · Update README.md / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials"></picture></a>
 </p>
 
 <p align="center">
@@ -38,12 +38,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="117 Commits, 5 PRs, 13 Issues, 8 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="118 Commits, 7 PRs, 14 Issues, 8 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 69%, HTML 13%, CSS 8%, Kotlin 8%, Other 2%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 143 21 Dec 25 - 26 Dec 26. Current streak 0 No active days. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 132 contributions. Constellation · 8 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 147 21 Dec 25 - 26 Dec 26. Current streak 3 24 Dec 26 - 26 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 136 contributions. Constellation · 8 public repos"></picture>
 </p>
 
 <p align="center">
