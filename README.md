@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 20°C · Cloudy · Lit houses and the repository constellation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 19°C · Cloudy · Lit houses and the repository constellation"></picture>
 </p>
 
 <p align="center">
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Audexify"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-spectrum-dark.svg"><img src="profile/cards/project-1-spectrum-light.svg" width="49%" alt="Audexify · See listening trends in your Spotify export, all on your device. · JavaScript · Updated 22 Dec 26 · Version 3.2"></picture></a>
+<a href="https://github.com/ASumit30/Audexify"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-spectrum-dark.svg"><img src="profile/cards/project-1-spectrum-light.svg" width="49%" alt="Audexify · See listening trends in your Spotify export, all on your device. · JavaScript · Updated 26 Dec 26 · Version 3.2"></picture></a>
 <a href="https://github.com/ASumit30/Nav2School-Public"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-route-dark.svg"><img src="profile/cards/project-2-route-light.svg" width="49%" alt="Nav2School-Public · Track school vans in Sambalpur and send delay alerts to families. · Dart (app) · Updated 13 May 26"></picture></a>
 </p>
 
@@ -38,12 +38,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="119 Commits, 7 PRs, 14 Issues, 8 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="119 Commits, 8 PRs, 14 Issues, 8 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 69%, HTML 13%, CSS 8%, Kotlin 8%, Other 2%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 148 21 Dec 25 - 26 Dec 26. Current streak 3 24 Dec 26 - 26 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 137 contributions. Constellation · 8 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 149 21 Dec 25 - 26 Dec 26. Current streak 3 24 Dec 26 - 26 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 138 contributions. Constellation · 8 public repos"></picture>
 </p>
 
 <p align="center">
