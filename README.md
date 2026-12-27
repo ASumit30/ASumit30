@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · midnight · 19°C · Cloudy · Floating lanterns and the repository constellation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 19°C · Cloudy · Lit houses and the repository constellation"></picture>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Sambalpur-City-Guide/commit/5be59bcc5b6eeb353240f375228b657d72f30c52"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Sambalpur-City-Guide · 5be59bc · 27 Dec 2026 · Archive Sambalpur research and community guide / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / grid-substation-audit-visualizer · b12627d · 22 Dec 2026 · Update README.md / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status / The-Fifth-Plate · 939b625 · 19 Dec 2026 · chore: exclude local confidential founder materials"></picture></a>
+<a href="https://github.com/ASumit30/Sambalpur-City-Guide/commit/5be59bcc5b6eeb353240f375228b657d72f30c52"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Sambalpur-City-Guide · 5be59bc · 27 Dec 2026 · Archive Sambalpur research and community guide / ASumit30 · 4b43356 · 26 Dec 2026 · Redesign selected projects title card / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / grid-substation-audit-visualizer · b12627d · 22 Dec 2026 · Update README.md / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status"></picture></a>
 </p>
 
 <p align="center">
