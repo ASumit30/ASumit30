@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · sunset · 26°C · Clear · A flock of birds above the riverside houses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 23°C · Clear · Lit houses and the repository constellation"></picture>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 22 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 29 Dec 26"></picture></a>
 <a href="https://github.com/ASumit30/WiFiBridge"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-bridge-dark.svg"><img src="profile/cards/project-6-bridge-light.svg" width="49%" alt="WiFiBridge · Test whether Wi-Fi stays connected while a local hotspot runs. · Kotlin · Updated 26 Dec 26"></picture></a>
 </p>
 
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/ASumit30/commit/52b99dfd564d65836a02f38991331636b05e121e"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 52b99df · 29 Dec 2026 · Pin EV Regenerative Braking as the current profile build / Audexify · 33f6456 · 29 Dec 2026 · Merge pull request #7 from ASumit30/codex/website-essentials / grid-substation-audit-visualizer · 3a6656c · 29 Dec 2026 · Merge pull request #1 from ASumit30/fix/audit-correctness-and-imports / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status"></picture></a>
+<a href="https://github.com/ASumit30/Juhar_Sambalpur/commit/2681d77ba86b8deba2daf917f71238eb586b24c5"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Juhar_Sambalpur · 2681d77 · 29 Dec 2026 · Expand Phase 10 shopping research and verification / Audexify · 33f6456 · 29 Dec 2026 · Merge pull request #7 from ASumit30/codex/website-essentials / grid-substation-audit-visualizer · 3a6656c · 29 Dec 2026 · Merge pull request #1 from ASumit30/fix/audit-correctness-and-imports / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status"></picture></a>
 </p>
 
 <p align="center">
@@ -38,12 +38,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="132 Commits, 10 PRs, 14 Issues, 9 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="139 Commits, 10 PRs, 14 Issues, 9 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 69%, HTML 13%, CSS 8%, Kotlin 8%, Other 2%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 165 28 Dec 25 - 29 Dec 26. Current streak 1 29 Dec 26 - 29 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 123 contributions. New streak. Constellation · 9 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 172 28 Dec 25 - 29 Dec 26. Current streak 1 29 Dec 26 - 29 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 130 contributions. New streak. Constellation · 9 public repos"></picture>
 </p>
 
 <p align="center">
