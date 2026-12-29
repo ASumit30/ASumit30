@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Project index · 07 BUILDS · Currently building · Audexify"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Project index · 07 BUILDS · Currently building · EV Regenerative Braking"></picture>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/ASumit30/commit/93591e8ef9d2cc26b446878b43758704d3b69f26"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 93591e8 · 29 Dec 2026 · Redesign EV regenerative braking card artwork / Audexify · 33f6456 · 29 Dec 2026 · Merge pull request #7 from ASumit30/codex/website-essentials / grid-substation-audit-visualizer · 3a6656c · 29 Dec 2026 · Merge pull request #1 from ASumit30/fix/audit-correctness-and-imports / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status"></picture></a>
+<a href="https://github.com/ASumit30/ASumit30/commit/52b99dfd564d65836a02f38991331636b05e121e"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · ASumit30 · 52b99df · 29 Dec 2026 · Pin EV Regenerative Braking as the current profile build / Audexify · 33f6456 · 29 Dec 2026 · Merge pull request #7 from ASumit30/codex/website-essentials / grid-substation-audit-visualizer · 3a6656c · 29 Dec 2026 · Merge pull request #1 from ASumit30/fix/audit-correctness-and-imports / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status"></picture></a>
 </p>
 
 <p align="center">
@@ -38,12 +38,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="131 Commits, 10 PRs, 14 Issues, 9 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="132 Commits, 10 PRs, 14 Issues, 9 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 69%, HTML 13%, CSS 8%, Kotlin 8%, Other 2%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 164 28 Dec 25 - 29 Dec 26. Current streak 1 29 Dec 26 - 29 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 122 contributions. New streak. Constellation · 9 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 165 28 Dec 25 - 29 Dec 26. Current streak 1 29 Dec 26 - 29 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 123 contributions. New streak. Constellation · 9 public repos"></picture>
 </p>
 
 <p align="center">
