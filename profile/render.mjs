@@ -23,7 +23,9 @@ const moon = eveningMoon(now)
 const local = sceneAt(now, data.weather)
 const state = activity(data.days, data.skyRepos)
 const term = semester(local.day, cfg.semesterStarts)
-const active = currentProject(cfg, data.projects, now)
+const active = cfg.currentProject
+  ? cfg.projects.find(p => p.name === cfg.currentProject)
+  : currentProject(cfg, data.projects, now)
 const building = active ? 'Currently building · ' + (active.title || active.name) : ''
 const font = await readFile(
   'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2',
