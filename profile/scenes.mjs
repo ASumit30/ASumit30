@@ -56,38 +56,50 @@ const projectColors = {
 export function artwork(art, dark, group, anim) {
   if (art === 'ev') {
     const c = dark
-      ? ['#24132e','#4a2456','#823b67','#c65a55','#f49b4a','#5ee6c0','#e7fff4']
-      : ['#fff1e4','#f6d4bd','#e9a28b','#c95e59','#9e3b56','#007f78','#25334f']
+      ? ['#071a2b','#102e47','#1c5366','#5ee6c0','#ffb45e','#d9f7ff','#8b63d8']
+      : ['#eef9f8','#cbe8e5','#86bebd','#007e78','#d46a28','#153d5a','#6b42a6']
     return `<defs>
-      <linearGradient id="evsky" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
-      <pattern id="evgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path stroke="${c[2]}" d="M20 0H0V20" fill="none" stroke-width="1"/></pattern>
-      <style>@keyframes charge{0%,100%{stroke-dashoffset:80;opacity:.2}50%{stroke-dashoffset:0;opacity:1}}
-      @media(prefers-reduced-motion:no-preference){.charge{animation:charge 2.6s linear infinite}}</style>
+      <linearGradient id="evbg" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
+      <pattern id="evscan" width="18" height="12" patternUnits="userSpaceOnUse"><path d="M0 11H18" stroke="${c[2]}" opacity=".32"/></pattern>
+      <style>
+        @keyframes regenflow{0%{stroke-dashoffset:110;opacity:.25}45%,85%{opacity:1}100%{stroke-dashoffset:0;opacity:.25}}
+        @keyframes cellpulse{0%,100%{opacity:.35}50%{opacity:1}}
+        @media(prefers-reduced-motion:no-preference){.regenflow{animation:regenflow 2.8s linear infinite}.cellpulse{animation:cellpulse 1.8s ease-in-out infinite}}
+      </style>
     </defs>
-    <rect x="2" y="2" width="626" height="150" rx="14" fill="url(#evsky)"/>
-    <rect x="2" y="2" width="626" height="150" rx="14" fill="url(#evgrid)" opacity=".75"/>
-    <path stroke="${c[4]}" stroke-width="3" fill="none" stroke-dasharray="10 8" class="charge" d="M64 52H210M417 52h145"/>
-    <path fill="${c[5]}" d="M197 46l16 6-16 6 5-6zM425 46l-16 6 16 6-5-6z"/>
-    <g transform="translate(230 30)">
-      <rect x="0" y="0" width="170" height="91" rx="8" fill="${c[0]}" stroke="${c[6]}" stroke-width="4"/>
-      <rect x="13" y="13" width="144" height="44" rx="4" fill="${c[1]}" stroke="${c[5]}" stroke-width="3"/>
-      <path fill="${c[5]}" d="M30 44h14V30h8v14h14v8H30zM111 44h18v8h-18z"/>
-      <rect x="22" y="68" width="126" height="10" rx="3" fill="${c[2]}"/>
-      <rect class="charge" x="24" y="70" width="56" height="6" rx="2" fill="${c[4]}"/>
-      <path fill="${c[6]}" d="M78 8h14v9H78z"/>
+    <rect x="2" y="2" width="626" height="150" rx="14" fill="url(#evbg)"/>
+    <rect x="2" y="2" width="626" height="150" rx="14" fill="url(#evscan)"/>
+    <path d="M20 126H610" stroke="${c[2]}" stroke-width="3"/>
+    <path d="M20 132H610" stroke="${c[2]}" stroke-width="1" stroke-dasharray="4 10"/>
+    <g transform="translate(66 58)">
+      <path d="M0 56V39L22 16H118L145 39V56Z" fill="${c[5]}" stroke="${c[3]}" stroke-width="4"/>
+      <path d="M30 20H113L132 40H14Z" fill="${c[2]}" stroke="${c[5]}" stroke-width="3"/>
+      <path d="M70 21V40M113 21L125 40" stroke="${c[5]}" stroke-width="2"/>
+      <path d="M8 47H139" stroke="${c[4]}" stroke-width="4"/>
+      <circle cx="33" cy="58" r="16" fill="${c[0]}" stroke="${c[5]}" stroke-width="5"/>
+      <circle cx="112" cy="58" r="16" fill="${c[0]}" stroke="${c[5]}" stroke-width="5"/>
+      <circle cx="33" cy="58" r="5" fill="${c[4]}"/>
+      <circle cx="112" cy="58" r="5" fill="${c[4]}"/>
+      <path d="M141 38h17" stroke="${c[4]}" stroke-width="4"/>
     </g>
-    <g transform="translate(43 77)">
-      <path fill="${c[6]}" stroke="${c[5]}" stroke-width="3" d="M0 39V23l18-18h63l18 18v16z"/>
-      <path fill="${c[2]}" d="M21 10h57l12 16H8z"/>
-      <circle cx="25" cy="41" r="11" fill="${c[0]}" stroke="${c[5]}" stroke-width="4"/>
-      <circle cx="76" cy="41" r="11" fill="${c[0]}" stroke="${c[5]}" stroke-width="4"/>
-      <path stroke="${c[4]}" stroke-width="3" d="M15 28h68"/>
+    <path class="regenflow" d="M218 82C260 38 306 37 350 67" fill="none" stroke="${c[4]}" stroke-width="5" stroke-dasharray="12 9"/>
+    <path d="M344 58l17 9-17 9 5-9z" fill="${c[3]}"/>
+    <g transform="translate(384 25)">
+      <rect x="0" y="0" width="164" height="92" rx="10" fill="${c[0]}" stroke="${c[5]}" stroke-width="4"/>
+      <rect x="14" y="13" width="136" height="18" rx="4" fill="${c[1]}" stroke="${c[3]}" stroke-width="2"/>
+      <rect class="cellpulse" x="20" y="18" width="20" height="8" rx="2" fill="${c[4]}"/>
+      <rect class="cellpulse" x="45" y="18" width="20" height="8" rx="2" fill="${c[4]}" style="animation-delay:.2s"/>
+      <rect class="cellpulse" x="70" y="18" width="20" height="8" rx="2" fill="${c[4]}" style="animation-delay:.4s"/>
+      <rect class="cellpulse" x="95" y="18" width="20" height="8" rx="2" fill="${c[4]}" style="animation-delay:.6s"/>
+      <rect class="cellpulse" x="120" y="18" width="20" height="8" rx="2" fill="${c[4]}" style="animation-delay:.8s"/>
+      <path d="M24 67h116" stroke="${c[2]}" stroke-width="4"/>
+      <path d="M34 67V49M61 67V43M88 67V53M115 67V37" stroke="${c[3]}" stroke-width="5"/>
+      <path d="M22 78h28M62 78h38M112 78h28" stroke="${c[6]}" stroke-width="3"/>
+      <path d="M77 37l-12 18h11l-6 15 20-24H78z" fill="${c[4]}"/>
     </g>
-    <g transform="translate(483 77)">
-      <rect x="0" y="0" width="95" height="51" rx="4" fill="${c[0]}" stroke="${c[6]}" stroke-width="3"/>
-      <path stroke="${c[5]}" stroke-width="3" d="M13 37h69M13 37V12"/>
-      <path fill="none" stroke="${c[4]}" stroke-width="4" d="M20 34l12-8 12 3 13-14 12 5"/>
-    </g>`
+    <path d="M28 20H170" stroke="${c[3]}" stroke-width="3" stroke-dasharray="5 8" opacity=".7"/>
+    <path d="M460 137H602" stroke="${c[3]}" stroke-width="3" stroke-dasharray="5 8" opacity=".7"/>
+  `
   }
   if (art === 'bridge') return bridgeScene(dark)
   if (art === 'haunted') return diningRoom()
