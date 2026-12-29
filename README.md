@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 19°C · Clear · Lit houses and the repository constellation"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · 24°C · Clear · A flock of birds above the riverside houses"></picture>
 </p>
 
 <p align="center">
@@ -43,7 +43,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 152 28 Dec 25 - 28 Dec 26. Current streak 0 No active days. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 137 contributions. Constellation · 9 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 152 28 Dec 25 - 29 Dec 26. Current streak 0 No active days. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 110 contributions. Constellation · 9 public repos"></picture>
 </p>
 
 <p align="center">
