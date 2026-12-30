@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · 27°C · Clear · A flock of birds above the riverside houses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · night · 20°C · Clear · Lit houses and the repository constellation"></picture>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Juhar_Sambalpur/commit/f0533b18ba36dc49a3ec1237eaf3be7134de3a7c"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Juhar_Sambalpur · f0533b1 · 30 Dec 2026 · Reconcile research gaps and add school and bus datasets / Audexify · 33f6456 · 29 Dec 2026 · Merge pull request #7 from ASumit30/codex/website-essentials / grid-substation-audit-visualizer · 3a6656c · 29 Dec 2026 · Merge pull request #1 from ASumit30/fix/audit-correctness-and-imports / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status"></picture></a>
+<a href="https://github.com/ASumit30/Juhar_Sambalpur/commit/aa26d975cb764b65f5836f62bd2a69b5f8d16230"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Juhar_Sambalpur · aa26d97 · 30 Dec 2026 · Add Phase 16 jobs, skills and local enterprise research / Audexify · 33f6456 · 29 Dec 2026 · Merge pull request #7 from ASumit30/codex/website-essentials / grid-substation-audit-visualizer · 3a6656c · 29 Dec 2026 · Merge pull request #1 from ASumit30/fix/audit-correctness-and-imports / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status"></picture></a>
 </p>
 
 <p align="center">
@@ -38,12 +38,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="143 Commits, 10 PRs, 14 Issues, 9 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="148 Commits, 10 PRs, 14 Issues, 9 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language bytes: JavaScript 69%, HTML 13%, CSS 8%, Kotlin 7%, Other 3%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 176 28 Dec 25 - 30 Dec 26. Current streak 2 29 Dec 26 - 30 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 127 contributions. New streak. Constellation · 9 public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="My year on vinyl. Each ring shows one weekday. Contributions 181 28 Dec 25 - 30 Dec 26. Current streak 2 29 Dec 26 - 30 Dec 26. Longest streak 4 14 Dec 26 - 17 Dec 26. 14-day circuit · 132 contributions. New streak. Constellation · 9 public repos"></picture>
 </p>
 
 <p align="center">
