@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · Happy New Year · A flock of birds above the riverside houses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · sunset · Happy New Year · A flock of birds above the riverside houses"></picture>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Juhar_Sambalpur/commit/ef6b4b5bc1976a3c625ffe0d88f653f349565e87"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Juhar_Sambalpur · ef6b4b5 · 1 Jan 2027 · Expand official-source checks across research phases / Audexify · 33f6456 · 29 Dec 2026 · Merge pull request #7 from ASumit30/codex/website-essentials / grid-substation-audit-visualizer · 3a6656c · 29 Dec 2026 · Merge pull request #1 from ASumit30/fix/audit-correctness-and-imports / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag... / Echo-Load · 35bf84b · 20 Dec 2026 · docs: present unified Echo-Load vision and research status"></picture></a>
+<a href="https://github.com/ASumit30/Juhar_Sambalpur/commit/ef6b4b5bc1976a3c625ffe0d88f653f349565e87"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest commit · Juhar_Sambalpur · ef6b4b5 · 1 Jan 2027 · Expand official-source checks across research phases / ASumit30 · 52b99df · 29 Dec 2026 · Pin EV Regenerative Braking as the current profile build / Audexify · 33f6456 · 29 Dec 2026 · Merge pull request #7 from ASumit30/codex/website-essentials / grid-substation-audit-visualizer · 3a6656c · 29 Dec 2026 · Merge pull request #1 from ASumit30/fix/audit-correctness-and-imports / EV-Regenerative-Braking · 3995d95 · 25 Dec 2026 · chore: consolidate V01 baseline and prepare v0.1.0 / WiFiBridge · 77b2b28 · 20 Dec 2026 · Merge pull request #2 from ASumit30/feature/phase2-local-hotspot-diag..."></picture></a>
 </p>
 
 <p align="center">
