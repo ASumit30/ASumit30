@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · sunrise · 16°C · Clear · A flock of birds above the riverside houses"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="A SUMIT · A Sumit Ranjan · @ASumit30 · Founder @ Nav2School / EEE @ VSSUT · I study circuits, ship code and make smiles. · Sambalpur, India · A train passes Sambalpur station and a paper boat floats on the Mahanadi. · day · 26°C · Clear · A flock of birds above the riverside houses"></picture>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 29 Dec 26"></picture></a>
+<a href="https://github.com/ASumit30/Echo-Load"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-acoustic-dark.svg"><img src="profile/cards/project-5-acoustic-light.svg" width="49%" alt="Echo-Load · Analyze machine sound using FFT for condition monitoring. · HTML · Updated 2 Jan 27"></picture></a>
 <a href="https://github.com/ASumit30/WiFiBridge"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-bridge-dark.svg"><img src="profile/cards/project-6-bridge-light.svg" width="49%" alt="WiFiBridge · Test whether Wi-Fi stays connected while a local hotspot runs. · Kotlin · Updated 2 Jan 27"></picture></a>
 </p>
 
